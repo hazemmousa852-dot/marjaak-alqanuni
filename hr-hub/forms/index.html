@@ -3,11 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="مكتبة نماذج شؤون العاملين بالعربي والإنجليزي، مع نموذجي لتجهيز استمارات التأمينات س1 وس2 وس6.">
-<title>نموذجي | مكتبة نماذج شؤون العاملين — حازم موسى</title>
+<meta name="description" content="مكتبة نماذج شؤون العاملين بالعربي والإنجليزي.">
+<title>مكتبة نماذج شؤون العاملين — حازم موسى</title>
 <link rel="canonical" href="https://hazemmousa852-dot.github.io/marjaak-alqanuni/hr-hub/forms/">
 <link rel="stylesheet" href="forms.css?v=2">
-<script src="forms.js?v=2" defer></script>
+<script>
+  function redirectLegacyInsuranceLink() {
+    if (location.hash === '#insurance') location.replace('https://hazemmousa852-dot.github.io/taamin-batch-pdf-generator/');
+  }
+  redirectLegacyInsuranceLink();
+  window.addEventListener('hashchange', redirectLegacyInsuranceLink);
+</script>
+<script src="forms.js?v=3" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap top-inner">
@@ -18,15 +25,11 @@
   </div>
 </div></header>
 <main class="wrap">
-  <div class="intro"><p class="brand-line" data-ar="نموذجي" data-en="Namozagy">نموذجي</p>
+  <div class="intro">
     <h1 data-ar="مكتبة نماذج شؤون العاملين" data-en="Personnel Forms Library">مكتبة نماذج شؤون العاملين</h1>
-    <p data-ar="جهّز خطابات الموظفين ونماذج التأمينات من مكان واحد." data-en="Prepare employee letters and social insurance forms in one place.">جهّز خطابات الموظفين ونماذج التأمينات من مكان واحد.</p>
+    <p data-ar="جهّز خطابات ونماذج الموظفين بالعربي أو الإنجليزي." data-en="Prepare employee forms and letters in Arabic or English.">جهّز خطابات ونماذج الموظفين بالعربي أو الإنجليزي.</p>
   </div>
-  <div class="sections" role="tablist" aria-label="أقسام المكتبة" id="sections">
-    <button type="button" role="tab" id="personnel-tab" aria-controls="personnel" aria-selected="true" data-ar="نماذج الموظفين" data-en="Employee forms">نماذج الموظفين</button>
-    <button type="button" role="tab" id="insurance-tab" aria-controls="insurance" aria-selected="false" tabindex="-1" data-ar="التأمينات · س1 وس2 وس6" data-en="Social insurance · S1, S2 & S6">التأمينات · س1 وس2 وس6</button>
-  </div>
-  <section id="personnel" class="workspace" role="tabpanel" aria-labelledby="personnel-tab">
+  <section id="personnel" class="workspace">
     <div class="editor">
       <section class="panel">
         <h2 id="catalog-title" data-ar="اختر النموذج" data-en="Choose a template">اختر النموذج</h2>
@@ -71,19 +74,6 @@
       </article>
       <p class="footnote" data-ar="مقاس A4 · بيانات النموذج واللوجو داخل المتصفح، وتتم إزالتها عند إعادة تحميل الصفحة." data-en="A4 · Form entries and the logo stay in this browser and clear when the page reloads.">مقاس A4 · بيانات النموذج واللوجو داخل المتصفح، وتتم إزالتها عند إعادة تحميل الصفحة.</p>
     </section>
-  </section>
-  <section id="insurance" class="panel insurance" role="tabpanel" aria-labelledby="insurance-tab" hidden>
-    <div class="insurance-head">
-      <div>
-        <h2 id="insurance-title" data-ar="نموذجي للتأمينات الاجتماعية" data-en="Namozagy for social insurance">نموذجي للتأمينات الاجتماعية</h2>
-        <p data-ar="وفّر وقت تجهيز نماذج التأمينات س1 وس2 وس6، وراجع ملفات PDF قبل الطباعة، مع «نموذجي» من حازم موسى." data-en="Prepare social insurance forms S1, S2 and S6 faster and review the PDFs before printing with Hazem Moussa’s Namozagy.">وفّر وقت تجهيز نماذج التأمينات س1 وس2 وس6، وراجع ملفات PDF قبل الطباعة، مع «نموذجي» من حازم موسى.</p>
-      </div>
-      <div class="controls">
-        <a id="insurance-launch" class="primary" href="https://hazemmousa852-dot.github.io/taamin-batch-pdf-generator/" target="_blank" rel="noopener" data-ar="فتح الأداة في صفحة مستقلة" data-en="Open tool in a separate page">فتح الأداة في صفحة مستقلة</a>
-        <a href="https://youtu.be/M8ZcSEDCSOY" target="_blank" rel="noopener" data-ar="شرح استخدام الأداة" data-en="Watch the tutorial">شرح استخدام الأداة</a>
-      </div>
-    </div>
-    <iframe id="insurance-frame" title="أداة نموذجي لتجهيز نماذج التأمينات" allow="clipboard-write"></iframe>
   </section>
 </main>
 </body>
