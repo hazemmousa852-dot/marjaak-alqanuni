@@ -58,7 +58,6 @@ const templates = [
 ];
 
 const root = document.documentElement;
-const frameTitle = ['أداة نموذجي لتجهيز نماذج التأمينات','Namozagy social insurance forms generator'];
 
 function preference(key, value) {
   try {
@@ -201,53 +200,11 @@ function renderLanguage() {
   $('language').textContent = tr(['English','العربية']);
   $('language').lang = language === 'ar' ? 'en' : 'ar';
   $('search').placeholder = tr(['ابحث عن نموذج أو خطاب','Search for a form or letter']);
-  $('sections').setAttribute('aria-label', tr(['أقسام المكتبة','Library sections']));
-  $('insurance-frame').title = tr(frameTitle);
   $('document-language').value = documentLanguage;
   renderTheme();
   renderCatalog();
   renderFields();
   renderPaper();
-}
-
-const sectionTabs = Array.from($('sections').querySelectorAll('[role="tab"]'));
-
-function renderSection() {
-  const insuranceActive = location.hash === '#insurance';
-  $('insurance').hidden = !insuranceActive;
-  $('personnel').hidden = insuranceActive;
-  for (const tab of sectionTabs) {
-    const selected = tab.id === (insuranceActive ? 'insurance-tab' : 'personnel-tab');
-    tab.setAttribute('aria-selected', String(selected));
-    tab.tabIndex = selected ? 0 : -1;
-  }
-  if (insuranceActive && !$('insurance-frame').hasAttribute('src')) {
-    $('insurance-frame').src = $('insurance-launch').href;
-  }
-}
-
-function selectSection(tab) {
-  const hash = '#' + tab.getAttribute('aria-controls');
-  if (location.hash !== hash) history.pushState(null, '', hash);
-  renderSection();
-}
-
-for (const [index, tab] of sectionTabs.entries()) {
-  tab.addEventListener('click', () => selectSection(tab));
-  tab.addEventListener('keydown', (event) => {
-    const step = root.dir === 'rtl' ? -1 : 1;
-    const next = {
-      Home: 0,
-      End: sectionTabs.length - 1,
-      ArrowLeft: (index - step + sectionTabs.length) % sectionTabs.length,
-      ArrowRight: (index + step + sectionTabs.length) % sectionTabs.length
-    }[event.key];
-    if (!Number.isInteger(next)) return;
-    event.preventDefault();
-    const nextTab = sectionTabs[next];
-    selectSection(nextTab);
-    nextTab.focus();
-  });
 }
 
 function replaceLogo(url) {
@@ -310,7 +267,4 @@ $('clear').addEventListener('click', () => {
   renderPaper();
 });
 $('print').addEventListener('click', () => window.print());
-window.addEventListener('hashchange', renderSection);
-window.addEventListener('popstate', renderSection);
 renderLanguage();
-renderSection();
