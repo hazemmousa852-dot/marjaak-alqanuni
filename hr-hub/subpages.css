@@ -3151,3 +3151,33 @@ body[data-page="videos"] .featured-video-card + .featured-video-card {
     padding-bottom: 56px;
   }
 }
+
+
+/* --- phone: a compact WhatsApp button that keeps clear of the card controls --- */
+@media (max-width: 760px) {
+  body[data-page="videos"] .floating-contact {
+    gap: 8px;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  body[data-page="videos"] .floating-contact__whatsapp {
+    width: 46px;
+    min-width: 46px;
+    height: 46px;
+    min-height: 46px;
+    padding: 0;
+    border-radius: 50%;
+    gap: 0;
+    justify-content: center;
+  }
+
+  body[data-page="videos"] .floating-contact__whatsapp span {
+    display: none;
+  }
+
+  body[data-page="videos"] .floating-contact__whatsapp svg {
+    width: 24px;
+    height: 24px;
+  }
+}
