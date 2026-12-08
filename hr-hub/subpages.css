@@ -2845,3 +2845,309 @@ html[data-theme="light"]{--muted:#4b5c6b}
     margin-top: -10px;
   }
 }
+
+
+/* ==========================================================================
+   Videos pages - one layout system for bands, cards and the four controls.
+   Everything is scoped to body[data-page="videos"], so the rest of the Hub
+   keeps its current styles. Appended after the existing rules on purpose:
+   the videos pages link subpages.css last (the index also loads its own
+   inline block), so these declarations need to win on equal specificity.
+   ========================================================================== */
+
+body[data-page="videos"] {
+  --vid-gap: 18px;
+  --vid-card-pad: 20px;
+  --vid-card-min: 160px;
+  --vid-band-gap: 56px;
+  --vid-head-gap: 18px;
+  --vid-ctrl-h: 46px;
+  --vid-rule: 1px solid var(--line);
+}
+
+/* --- one padding scale for hero, sections and the closing panel --- */
+body[data-page="videos"] .page-hero {
+  padding-block: clamp(28px, 4vw, 52px);
+}
+
+body[data-page="videos"] .page-hero h1 {
+  font-size: clamp(34px, 4.4vw, 54px);
+  line-height: 1.2;
+}
+
+body[data-page="videos"] .page-section {
+  padding-block: 56px;
+}
+
+body[data-page="videos"] #library {
+  padding-block: 44px 56px;
+}
+
+body[data-page="videos"] main > section:last-of-type {
+  padding-bottom: 72px;
+}
+
+/* --- band headings: one rule above, one label, one gap below --- */
+body[data-page="videos"] .video-topics-heading,
+body[data-page="videos"] .video-latest-heading,
+body[data-page="videos"] .page-section-heading {
+  margin: var(--vid-band-gap) 0 var(--vid-head-gap);
+  padding-top: 26px;
+  border-top: var(--vid-rule);
+}
+
+body[data-page="videos"] .video-topics-heading.is-first {
+  margin-top: var(--vid-band-gap);
+  padding-top: 26px;
+  border-top: var(--vid-rule);
+}
+
+body[data-page="videos"] .video-topics-heading h2,
+body[data-page="videos"] .video-topics-heading h3,
+body[data-page="videos"] .video-latest-heading h2,
+body[data-page="videos"] .video-library-feature h2 {
+  margin: 0;
+  font-size: clamp(23px, 2.5vw, 31px);
+  line-height: 1.35;
+}
+
+/* the playlist pages I built carry their list heading as a bare h2 */
+body[data-page="videos"] #plListTitle,
+body[data-page="videos"] #excelPlaylistTitle {
+  margin: 0 0 var(--vid-head-gap);
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.3;
+}
+
+body[data-page="videos"] .page-section-heading h2 {
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.3;
+}
+
+body[data-page="videos"] .video-topics-heading .eyebrow,
+body[data-page="videos"] .video-latest-heading .eyebrow,
+body[data-page="videos"] .page-section-heading .eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+
+/* a section that opens with its own heading needs no second rule above it */
+body[data-page="videos"] .page-section-heading:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+body[data-page="videos"] .video-library-feature {
+  margin-block: 0;
+}
+
+body[data-page="videos"] .video-library-feature h2 + .featured-video-card {
+  margin-top: var(--vid-head-gap);
+}
+
+body[data-page="videos"] .cta-panel h2 {
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.3;
+}
+
+/* --- card grid: 4 topic cards and 9 playlist cards, no orphan row --- */
+body[data-page="videos"] .video-library-overview .video-category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--vid-gap);
+  margin-block: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+body[data-page="videos"] #topics + .video-category-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+body[data-page="videos"] #playlists + .video-category-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* --- category cards: equal height, one padding, title and count on one line --- */
+body[data-page="videos"] .video-library-overview .video-category-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  border-radius: 18px;
+}
+
+body[data-page="videos"] .video-library-overview .video-category-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: var(--vid-card-min);
+  padding: var(--vid-card-pad);
+}
+
+body[data-page="videos"] .video-library-overview .video-category-body h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+body[data-page="videos"] .video-library-overview .video-category-body p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+body[data-page="videos"] .video-library-overview .category-count {
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+/* --- the four controls: same box, same height, same two-by-two grid --- */
+body[data-page="videos"] .featured-video-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+body[data-page="videos"] .featured-video-actions > *,
+body[data-page="videos"] .featured-video-actions .primary-cta,
+body[data-page="videos"] .featured-video-actions .secondary-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--vid-ctrl-h);
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 13px;
+  font-size: 12.5px;
+  font-weight: 900;
+  line-height: 1.4;
+  text-align: center;
+}
+
+body[data-page="videos"] .featured-video-actions .video-channel-link {
+  border: 1px solid var(--accent-text);
+  background: rgba(7, 24, 39, .45);
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+html[data-theme="light"] body[data-page="videos"] .featured-video-actions .video-channel-link {
+  background: rgba(255, 255, 255, .56);
+  color: #79520e;
+}
+
+/* --- video cards: copy drives the height, so no empty band under it --- */
+body[data-page="videos"] .featured-video-card + .featured-video-card {
+  margin-top: 32px;
+}
+
+@media (min-width: 1021px) {
+  body[data-page="videos"] .featured-video-card {
+    grid-template-columns: minmax(0, 1.1fr) minmax(390px, .9fr);
+    align-items: stretch;
+  }
+
+  body[data-page="videos"] .featured-video-player:not(.video-external-player) {
+    min-height: clamp(300px, 31vw, 396px);
+  }
+
+  body[data-page="videos"] .featured-video-copy {
+    padding: 30px 32px 32px;
+  }
+
+  body[data-page="videos"] .featured-video-copy h3 {
+    font-size: clamp(23px, 2.3vw, 32px);
+    line-height: 1.32;
+  }
+
+  body[data-page="videos"] .featured-video-copy > p {
+    margin-top: 12px;
+    font-size: 14.5px;
+    line-height: 1.8;
+  }
+}
+
+@media (max-width: 1020px) and (min-width: 761px) {
+  body[data-page="videos"] #topics + .video-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* --- phone: one column, same control grid, tighter rhythm --- */
+@media (max-width: 760px) {
+  body[data-page="videos"] {
+    --vid-band-gap: 40px;
+    --vid-head-gap: 14px;
+    --vid-ctrl-h: 44px;
+    --vid-card-pad: 18px;
+  }
+
+  body[data-page="videos"] .video-library-overview .video-category-grid,
+  body[data-page="videos"] #topics + .video-category-grid,
+  body[data-page="videos"] #playlists + .video-category-grid {
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  body[data-page="videos"] .video-library-overview .video-category-card {
+    flex: 0 0 auto;
+    height: auto;
+  }
+
+  body[data-page="videos"] .video-library-overview .video-category-body {
+    min-height: 124px;
+  }
+
+  body[data-page="videos"] .video-library-overview .category-count {
+    padding-top: 10px;
+  }
+
+  body[data-page="videos"] .video-topics-heading,
+  body[data-page="videos"] .video-latest-heading,
+  body[data-page="videos"] .page-section-heading {
+    margin-block: var(--vid-band-gap) var(--vid-head-gap);
+    padding-top: 20px;
+  }
+
+  body[data-page="videos"] .video-topics-heading.is-first {
+    margin-top: var(--vid-band-gap);
+    padding-top: 20px;
+  }
+
+  body[data-page="videos"] .featured-video-actions {
+    margin-top: 18px;
+    gap: 8px;
+  }
+
+  body[data-page="videos"] .featured-video-actions .primary-cta,
+  body[data-page="videos"] .featured-video-actions .secondary-cta,
+  body[data-page="videos"] .featured-video-actions .video-channel-link {
+    grid-column: auto;
+    width: 100%;
+    min-height: var(--vid-ctrl-h);
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  body[data-page="videos"] .featured-video-card + .featured-video-card {
+    margin-top: 24px;
+  }
+
+  body[data-page="videos"] .page-section {
+    padding-block: 40px;
+  }
+
+  body[data-page="videos"] main > section:last-of-type {
+    padding-bottom: 56px;
+  }
+}
