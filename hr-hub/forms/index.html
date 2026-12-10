@@ -39,7 +39,7 @@
 #insurance-modal iframe {display:block;width:100%;height:min(70dvh,730px);border:0;background:white}
 @media print {#forms-library,#insurance-modal {display:none!important}}
 
-.forms-tabs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,16px);margin-block:20px}
+.forms-tabs {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:clamp(8px,2vw,16px);margin-block:20px}
 .forms-tab {display:flex;align-items:center;gap:12px;width:100%;min-height:76px;padding:clamp(9px,2vw,16px);text-align:start;border-radius:14px;background:var(--panel)}
 .forms-tab:hover {border-color:var(--gold)}
 .forms-tab[aria-selected="true"] {border-color:var(--gold);box-shadow:inset 0 -3px var(--gold);color:var(--gold)}
@@ -47,6 +47,18 @@
 .forms-tab strong,.forms-tab small {display:block;line-height:1.4}
 .forms-tab small {color:var(--muted);margin-block-start:4px}
 #forms-library {margin-block-start:0}
+#regulations {margin-block:2rem 0;scroll-margin-top:2rem;padding:0;overflow:hidden}
+#regulations .library-banner h2 {font-size:clamp(1.25rem,2.6vw,1.9rem)}
+.reg-summary {list-style:none;display:grid;gap:8px;margin:0 0 4px;padding:0}
+.reg-summary li {position:relative;padding-inline-start:1.35rem;color:var(--text)}
+.reg-summary li::before {content:'•';position:absolute;inset-inline-start:.3rem;color:var(--gold);font-weight:700}
+.reg-files {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-block:16px}
+.reg-file {display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:66px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--control);color:var(--text);text-decoration:none;font-weight:700}
+.reg-file:hover,.reg-file:focus-visible {border-color:var(--gold)}
+.reg-file small {color:var(--muted);font-weight:400;font-size:.85rem}
+.reg-deadlines {list-style:none;display:grid;gap:8px;margin:16px 0;padding:14px 16px;border-inline-start:3px solid var(--gold);border-radius:12px;background:var(--control);color:var(--text)}
+.reg-open {display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;background:var(--accent-bg);color:var(--accent-text);font-weight:700;text-decoration:none}
+.reg-open:hover,.reg-open:focus-visible {filter:brightness(1.06)}
 @media(max-width:480px) {.forms-tab {align-items:flex-start;flex-direction:column;gap:5px}.forms-tab svg {width:20px;height:20px}}
 @media print {.forms-tabs {display:none!important}}
 
@@ -99,6 +111,10 @@
     <button type="button" class="forms-tab" role="tab" id="insurance-library-tab" aria-controls="forms-library" aria-selected="false" tabindex="-1">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3 8 8 10 5-2 8-5 8-10V6zM8 12l3 3 5-6"/></svg>
       <span><strong data-ar="نماذج التأمينات" data-en="Social insurance forms">نماذج التأمينات</strong><small data-ar="٧٥ نموذج PDF للمعاينة والتحميل" data-en="75 PDFs to preview and download">٧٥ نموذج PDF للمعاينة والتحميل</small></span>
+    </button>
+    <button type="button" class="forms-tab" role="tab" id="regulations-tab" aria-controls="regulations" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7"/><path d="M9 16h7"/></svg>
+      <span><strong data-ar="اللوائح الاسترشادية" data-en="Model work regulations">اللوائح الاسترشادية</strong><small data-ar="دليل اللائحة وملفات التحميل" data-en="The guide and its downloadable files">دليل اللائحة وملفات التحميل</small></span>
     </button>
   </div>
   <section id="personnel" class="workspace" role="tabpanel" aria-labelledby="personnel-tab">
@@ -288,6 +304,34 @@
     </details>
     </div>
   </section>
+  <section id="regulations" class="panel" role="tabpanel" aria-labelledby="regulations-tab" hidden>
+    <header class="library-banner">
+      <h2 data-ar="اللائحة الاسترشادية لتنظيم العمل والجزاءات 2026" data-en="Model work regulations and disciplinary penalties 2026">اللائحة الاسترشادية لتنظيم العمل والجزاءات 2026</h2>
+      <p data-ar="ملخص سريع لملفات اللائحة: مين ملزم بإعدادها، والمواعيد القانونية للتصديق، والملفات الجاهزة للتحميل." data-en="A quick summary of the regulation files: who must prepare them, the legal deadlines, and the files ready to download.">ملخص سريع لملفات اللائحة: مين ملزم بإعدادها، والمواعيد القانونية للتصديق، والملفات الجاهزة للتحميل.</p>
+    </header>
+    <div class="library-body">
+      <ul class="reg-summary">
+        <li data-ar="مين ملزم بإعدادها: صاحب العمل اللي بيستخدم 10 عمال فأكثر، بلائحة تناسب نشاط المنشأة (المادة 2 من قرار وزير العمل 162 لسنة 2026)." data-en="Who must prepare it: an employer with 10 or more workers, with rules that fit the establishment's activity (Article 2, Minister of Labour Decree 162 of 2026).">مين ملزم بإعدادها: صاحب العمل اللي بيستخدم 10 عمال فأكثر، بلائحة تناسب نشاط المنشأة (المادة 2 من قرار وزير العمل 162 لسنة 2026).</li>
+        <li data-ar="إيه اللي تغطيه: التعيين والعقود والأجور وساعات العمل والإجازات والتقييم والسلامة والتحقيق والجزاءات (المواد 2 إلى 6)." data-en="What it must cover: hiring, contracts, wages, working hours, leave, appraisal, safety, investigations and penalties (Articles 2 to 6).">إيه اللي تغطيه: التعيين والعقود والأجور وساعات العمل والإجازات والتقييم والسلامة والتحقيق والجزاءات (المواد 2 إلى 6).</li>
+        <li data-ar="طريقة التقديم: للمديرية المختصة بثلاث نسخ موقعة ومختومة وصورة اللائحة السارية، مع إيصال الاستلام المثبت للتاريخ وعدد الصفحات (المادة 7)." data-en="How to submit: to the competent directorate, with three signed and stamped copies, a copy of the current regulations, and a receipt showing the date and page count (Article 7).">طريقة التقديم: للمديرية المختصة بثلاث نسخ موقعة ومختومة وصورة اللائحة السارية، مع إيصال الاستلام المثبت للتاريخ وعدد الصفحات (المادة 7).</li>
+        <li data-ar="التحميل مش تصديق: تنزيل النموذج أو توقيعه داخليًا مش معناه إنه نافذ؛ النفاذ بيتم باستيفاء إجراءات التصديق أو بانقضاء المدة القانونية." data-en="Downloading is not approval: downloading the model or signing it internally does not make it effective; it takes effect through the approval steps or the expiry of the legal period.">التحميل مش تصديق: تنزيل النموذج أو توقيعه داخليًا مش معناه إنه نافذ؛ النفاذ بيتم باستيفاء إجراءات التصديق أو بانقضاء المدة القانونية.</li>
+      </ul>
+      <div class="reg-files">
+        <a class="reg-file" href="../../penalties-search.html"><strong data-ar="ابحث في لائحة الجزاءات" data-en="Search the penalties schedule">ابحث في لائحة الجزاءات</strong><small data-ar="فهرس المخالفات والبحث برقم البند أو باسمه" data-en="Violation index, search by item number or name">فهرس المخالفات والبحث برقم البند أو باسمه</small></a>
+        <a class="reg-file" href="../../law-files/Laihat-Al-Jazaat-2025.docx" download><strong data-ar="لائحة الجزاءات (Word)" data-en="Penalties schedule (Word)">لائحة الجزاءات (Word)</strong><small data-ar="قانون العمل 14 لسنة 2025" data-en="Labour Law 14 of 2025">قانون العمل 14 لسنة 2025</small></a>
+        <a class="reg-file" href="https://drive.google.com/uc?export=download&amp;id=1NKV3aVbnQzVaR3ofQoXLw7h41057DnVU"><strong data-ar="اللائحة النموذجية من مكتب العمل (PDF)" data-en="Standard model from the labour office (PDF)">اللائحة النموذجية من مكتب العمل (PDF)</strong><small data-ar="تحميل PDF" data-en="PDF download">تحميل PDF</small></a>
+        <a class="reg-file" href="../../decisions/قرار لائحة تنظيم العمل رقم ١٦٢ لسنة ٢٠٢٦ قانون العمل الجديد.pdf" download><strong data-ar="قرار وزير العمل 162 لسنة 2026 (PDF)" data-en="Minister of Labour Decree 162 of 2026 (PDF)">قرار وزير العمل 162 لسنة 2026 (PDF)</strong><small data-ar="تحميل PDF" data-en="PDF download">تحميل PDF</small></a>
+        <a class="reg-file" data-regulation-docx download="Hazem-Moussa-Work-Regulations.docx" hidden><strong data-ar="لائحة حازم موسى القابلة للتعديل (Word)" data-en="Hazem Moussa's editable regulations (Word)">لائحة حازم موسى القابلة للتعديل (Word)</strong><small data-ar="تحميل Word" data-en="Word download">تحميل Word</small></a>
+      </div>
+      <ul class="reg-deadlines">
+        <li data-ar="3 أيام عمل: المديرية ترسل المشروع للجهة النقابية أو المفوض العمالي بحسب الأحوال (المادة 8)." data-en="3 working days: the directorate sends the draft to the union or the labour delegate, as applicable (Article 8).">3 أيام عمل: المديرية ترسل المشروع للجهة النقابية أو المفوض العمالي بحسب الأحوال (المادة 8).</li>
+        <li data-ar="15 يومًا: مهلة المنظمة النقابية لإبداء رأيها كتابة، وعدم الرد خلال المدة يعد موافقة منها (المادة 8)." data-en="15 days: the union's window to comment in writing; no reply within the period counts as approval (Article 8).">15 يومًا: مهلة المنظمة النقابية لإبداء رأيها كتابة، وعدم الرد خلال المدة يعد موافقة منها (المادة 8).</li>
+        <li data-ar="5 أيام عمل: مهلة المنشأة لمعالجة أسباب الاعتراض المكتوب من المديرية (المادة 9)." data-en="5 working days: the establishment's window to address a written objection from the directorate (Article 9).">5 أيام عمل: مهلة المنشأة لمعالجة أسباب الاعتراض المكتوب من المديرية (المادة 9).</li>
+        <li data-ar="30 يومًا: لو انتهت المدة من غير تصديق أو اعتراض، يبدأ نفاذ اللائحة في اليوم التالي لانقضائها (المادة 9)." data-en="30 days: if the period ends without approval or objection, the regulations take effect the day after it expires (Article 9).">30 يومًا: لو انتهت المدة من غير تصديق أو اعتراض، يبدأ نفاذ اللائحة في اليوم التالي لانقضائها (المادة 9).</li>
+      </ul>
+      <a class="reg-open" href="../../work-regulations.html" data-ar="افتح الدليل الكامل" data-en="Open the full guide">افتح الدليل الكامل</a>
+    </div>
+  </section>
   <dialog id="insurance-modal" aria-labelledby="insurance-preview-title">
     <div class="insurance-modal-head">
       <h2 id="insurance-preview-title"></h2>
@@ -344,11 +388,22 @@
   <script>
     const formsTabs = [...document.querySelectorAll('.forms-tab')];
     const formsTablist = formsTabs[0].parentElement;
+    const formsPanelIds = formsTabs.map(tab => tab.getAttribute('aria-controls'));
+    let regulationDownloadsLoaded = false;
+    function loadRegulationDownloads() {
+      if (regulationDownloadsLoaded) return;
+      regulationDownloadsLoaded = true;
+      const script = document.createElement('script');
+      script.src = '../../law-files/hazem-work-regulations-download.js';
+      script.defer = true;
+      document.body.appendChild(script);
+    }
     function syncFormsTabLabel() {
       formsTablist.setAttribute('aria-label', document.documentElement.lang === 'en' ? formsTablist.dataset.labelEn : formsTablist.dataset.labelAr);
     }
     function renderFormsTabs() {
-      const activeId = location.hash === '#forms-library' ? 'forms-library' : 'personnel';
+      const requested = location.hash.slice(1);
+      const activeId = formsPanelIds.includes(requested) ? requested : 'personnel';
       for (const tab of formsTabs) {
         const panel = document.getElementById(tab.getAttribute('aria-controls'));
         const selected = panel.id === activeId;
@@ -356,6 +411,7 @@
         tab.tabIndex = selected ? 0 : -1;
         panel.hidden = !selected;
       }
+      if (activeId === 'regulations') loadRegulationDownloads();
     }
     function activateFormsTab(tab) {
       const hash = '#' + tab.getAttribute('aria-controls');
@@ -369,7 +425,7 @@
     formsTablist.addEventListener('keydown', event => {
       const index = formsTabs.indexOf(event.target);
       if (index < 0) return;
-      const targets = {Home: 0, End: 1, ArrowLeft: 1 - index, ArrowRight: 1 - index};
+      const targets = {Home: 0, End: formsTabs.length - 1, ArrowLeft: (index + 1) % formsTabs.length, ArrowRight: (index + formsTabs.length - 1) % formsTabs.length};
       if (!Object.hasOwn(targets, event.key)) return;
       event.preventDefault();
       const tab = formsTabs[targets[event.key]];
@@ -383,4 +439,4 @@
     renderFormsTabs();
   </script>
 </body>
-</html>
+                                                   </html>
