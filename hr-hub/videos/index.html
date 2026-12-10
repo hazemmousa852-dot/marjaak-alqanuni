@@ -53,6 +53,69 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* --- Decision 214 card: photo poster (artwork = hero photo, navy scrim, title at the bottom) --- */
+    #videoDecision214 .video-external-poster {
+      padding: 0;
+      place-items: stretch;
+      background-color: #0b1a3a;
+    }
+    #videoDecision214 .video-external-poster::before {
+      background: #0b1a3a url("../assets/videos-hero-hazem-v1.webp") center center / cover no-repeat;
+      transform: scale(1.02);
+    }
+    #videoDecision214 .video-external-poster::after {
+      background: linear-gradient(180deg, rgba(11, 26, 58, 0) 0%, rgba(11, 26, 58, .3) 40%, rgba(11, 26, 58, .9) 100%);
+    }
+    #videoDecision214 .video-external-poster:hover::before,
+    #videoDecision214 .video-external-poster:focus-visible::before {
+      filter: saturate(1.06);
+      transform: scale(1.05);
+    }
+    #videoDecision214 .video-external-number {
+      display: none;
+    }
+    #videoDecision214 .video-external-content {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      max-width: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: clamp(14px, 2.6vw, 26px);
+      text-align: center;
+      text-shadow: 0 2px 12px rgba(3, 10, 24, .85);
+    }
+    #videoDecision214 .video-external-content strong {
+      max-width: 34ch;
+      color: #fff;
+      font-size: clamp(20px, 3.2vw, 32px);
+      font-weight: 900;
+      line-height: 1.28;
+    }
+    #videoDecision214 .video-external-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 3;
+      transform: translate(-50%, -50%);
+    }
+    @media (max-width: 760px) {
+      #videoDecision214 .video-external-kicker,
+      #videoDecision214 .video-external-action {
+        display: none;
+      }
+      #videoDecision214 .video-external-content {
+        gap: 0;
+        padding: 12px 14px 15px;
+      }
+      #videoDecision214 .video-external-content strong {
+        font-size: clamp(18px, 4.8vw, 22px);
+      }
+    }
   </style>
 </head>
 <body data-page="videos">
