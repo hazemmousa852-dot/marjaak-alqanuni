@@ -1,0 +1,38 @@
+name: og-cards
+on: push
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write cards
+        run: |
+          mkdir -p brand/og
+          python3 - <<'PY'
+          import base64
+          lines = open('ogtmp/cards.txt').read().splitlines()
+          name = None
+          buf = []
+          def flush(n, b):
+              if n and b:
+                  open('brand/og/' + n, 'wb').write(base64.b64decode(''.join(b)))
+          for line in lines:
+              if line.startswith('#FILE '):
+                  flush(name, buf)
+                  name = line[6:].strip()
+                  buf = []
+              else:
+                  s = line.strip()
+                  if s:
+                      buf.append(s)
+          flush(name, buf)
+          PY
+          rm -rf ogtmp
+          rm -f .github/workflows/og-cards.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add og preview cards to brand/og"
+          git push
