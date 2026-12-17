@@ -106,7 +106,7 @@
   });
   $('print').addEventListener('click',()=>{if(!$('result').hidden)window.print();});
   $('share').addEventListener('click',async()=>{
-    const url='https://hazemmousa852-dot.github.io/marjaak-alqanuni/hr-hub/tools/pension-estimator/';
+    const url='https://hazem-moussa.eu.cc/hr-hub/tools/pension-estimator/';
     const message='افهم حساب معاشك خطوة بخطوة، وافحص شروط المعاش المبكر مبدئيًا مع حاسبة حازم موسى. نتائج تقديرية تعليمية.';
     try{if(navigator.share){await navigator.share({title:'حاسبة المعاش التقديري | حازم موسى',text:message,url});$('shareStatus').textContent='';}else{await navigator.clipboard.writeText(message+'\n'+url);$('shareStatus').textContent='تم نسخ رسالة المشاركة والرابط.';}}catch(e){if(e.name!=='AbortError')$('shareStatus').textContent='يمكنك نسخ رابط الأداة من شريط العنوان.';}
   });

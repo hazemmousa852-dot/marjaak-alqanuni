@@ -5,8 +5,8 @@
   var root = document.documentElement;
   var body = document.body;
   if (!body) return;
-  var hub = 'https://hazemmousa852-dot.github.io/marjaak-alqanuni/hr-hub/tools/';
-  var logo = 'https://hazemmousa852-dot.github.io/marjaak-alqanuni/brand/logo-512.png';
+  var hub = 'https://hazem-moussa.eu.cc/hr-hub/tools/';
+  var logo = 'https://hazem-moussa.eu.cc/brand/logo-512.png';
   var originalPadding = getComputedStyle(body).paddingTop;
   root.style.setProperty('--hm-header-original-padding', originalPadding);
   var css = document.createElement('style');

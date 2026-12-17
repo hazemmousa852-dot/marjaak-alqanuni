@@ -4,15 +4,15 @@
   if (!document.getElementById('hm-tool-header-loader')) {
     var headerLoader=document.createElement('script');
     headerLoader.id='hm-tool-header-loader';
-    headerLoader.src='https://hazemmousa852-dot.github.io/marjaak-alqanuni/hr-hub/tool-header.js?v=20261101';
+    headerLoader.src='https://hazem-moussa.eu.cc/hr-hub/tool-header.js?v=20261101';
     document.head.appendChild(headerLoader);
   }
 
   if (window.__hazemToolsHubLinkLoaded) return;
   window.__hazemToolsHubLinkLoaded = true;
 
-  var HUB_URL = 'https://hazemmousa852-dot.github.io/marjaak-alqanuni/hr-hub/tools/';
-  var BRAND = 'https://hazemmousa852-dot.github.io/marjaak-alqanuni/brand';
+  var HUB_URL = 'https://hazem-moussa.eu.cc/hr-hub/tools/';
+  var BRAND = 'https://hazem-moussa.eu.cc/brand';
   var LOGO = BRAND + '/logo-512.png';
   var documentElement = document.documentElement;
   var body = document.body;
