@@ -1,6 +1,6 @@
 # مغامرة التأمينات — اتعلّم والعب
 
-Public game entry point: `https://hazemmousa852-dot.github.io/marjaak-alqanuni/hr-hub/tools/insurance-adventure/`.
+Public game entry point: `https://hazem-moussa.eu.cc/hr-hub/tools/insurance-adventure/`.
 
 This static game retains all five certificate levels and their original 40 questions, non-repeating quick-round cycles, mistake review, browser-local progress and named PDF/PNG achievement certificates. A further 32 sick-leave questions bring the training bank to 72. They are available through a dedicated sick-leave challenge and the general quick rounds; each topic round selects up to eight unused questions before restarting its topic cycle. Its source was copied from the published Insurance Mission source commit `f9ce22017adeefc87d595d5e05eea324e305b85e`; changes include branding, public-page metadata, the link back to the tools hub, and sick-leave training. No player names or progress are uploaded. Browser-local progress belongs to the origin; progress on the original Sites URL remains there.
 

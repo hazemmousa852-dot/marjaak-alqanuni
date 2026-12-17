@@ -36,7 +36,7 @@ function prepareWhatsApp_(){const x=selected_(),v=x.v;if(v[5]!=='واتساب')t
 function updateSelectedTracking_(){const x=selected_();x.sheet.getRange(x.row,17).setValue(trackingUrl_(x.v[15]));}
 
 // The website owns the UI; this endpoint only transports bounded public API calls.
-function trackingUrl_(token){return 'https://hazemmousa852-dot.github.io/marjaak-alqanuni/hr-hub/ask/?token='+encodeURIComponent(token);}
+function trackingUrl_(token){return 'https://hazem-moussa.eu.cc/hr-hub/ask/?token='+encodeURIComponent(token);}
 function doPost(e){
  const p=e&&e.parameter||{};let response={type:'ask-hazem-response',requestId:String(p.requestId||''),ok:false};
  try{
