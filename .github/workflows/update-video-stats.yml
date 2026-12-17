@@ -1,0 +1,37 @@
+name: تحديث أرقام فيديوهات القناة
+
+on:
+  schedule:
+    - cron: '17 3 * * *' # كل يوم 03:17 UTC = 05:17 بتوقيت القاهرة
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-video-stats
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: قراءة أرقام القوائم وتحديث الملف
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: node scripts/update-video-stats.mjs
+      - name: كوميت لو فيه تغيير
+        run: |
+          if git diff --quiet -- hr-hub/videos/video-stats.js; then
+            echo "مفيش تغيير في الأرقام."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hr-hub/videos/video-stats.js
+          git commit -m "تحديث أرقام فيديوهات القناة تلقائيًا"
+          git push
