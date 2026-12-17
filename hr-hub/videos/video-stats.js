@@ -19,7 +19,7 @@
     source: 'https://www.youtube.com/@hazemmosa/playlists',
     playlists: {
       'PLKQQ2bHv89gQ': { ar: 'شئون عاملين', en: 'Personnel Affairs', count: 4 },
-      'PLLleq_5YAFnU': { ar: 'إجراءات HR', en: 'HR Procedures', count: 2 },
+      'PLLleq_5YAFnU': { ar: 'إجراءات HR', en: 'HR Procedures', count: 3 },
       'PLdLhyGr1UGuQ': { ar: 'ادوات ال HR', en: 'HR Tools', count: 4 },
       'PLVXs_jcxkrVU': { ar: 'نصائح HR', en: 'HR Tips', count: 5 },
       'PLAn3-xK8b6yg': { ar: 'قانون العمل ببساطة', en: 'Labor Law Made Simple', count: 51 },
