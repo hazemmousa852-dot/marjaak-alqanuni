@@ -4,10 +4,11 @@
   أي رقم فيديو في صفحة «فيديوهات مجانية» أو في صفحات التصنيفات بيتقرأ من هنا،
   فالتحديث بيحصل في مكان واحد بس.
 
-  إزاي تحدّث الأرقام:
-  1) افتح قوائم التشغيل: https://www.youtube.com/@hazemmosa/playlists
-  2) خد عدد الفيديوهات المكتوب على كل قائمة (مثال: "51 videos").
-  3) عدّل count في القائمة اللي اتغيرت، وحدّث تاريخ updated.
+  الأرقام بتتحدّث أوتوماتيك كل يوم عن طريق GitHub Actions:
+  .github/workflows/update-video-stats.yml بيشغّل scripts/update-video-stats.mjs،
+  واللي بيقرأ عدد فيديوهات كل قائمة تشغيل من يوتيوب وبيعدّل count وتاريخ updated.
+  التعديل اليدوي لسه شغال لو احتجت (نفس الخطوات: https://www.youtube.com/@hazemmosa/playlists).
+  ملحوظة: بلوك latest (أحدث فيديو) لسه بيتحدّث يدوي لأن فيه عنوان ووصف بالإنجليزي.
 
   في الصفحات: العنصر اللي عليه data-video-count="PLAYLIST_ID" بيتكتب فيه العدد
   بالعربي والإنجليزي أوتوماتيك، والعنصر اللي عليه data-video-playlist-link="PLAYLIST_ID"
