@@ -18,7 +18,7 @@
     updated: '2026-12-17',
     source: 'https://www.youtube.com/@hazemmosa/playlists',
     playlists: {
-      'PLKQQ2bHv89gQ': { ar: 'شئون عاملين', en: 'Personnel Affairs', count: 2 },
+      'PLKQQ2bHv89gQ': { ar: 'شئون عاملين', en: 'Personnel Affairs', count: 4 },
       'PLLleq_5YAFnU': { ar: 'إجراءات HR', en: 'HR Procedures', count: 2 },
       'PLdLhyGr1UGuQ': { ar: 'ادوات ال HR', en: 'HR Tools', count: 4 },
       'PLVXs_jcxkrVU': { ar: 'نصائح HR', en: 'HR Tips', count: 5 },
@@ -29,6 +29,19 @@
       'PLa1qAswKiIOI': { ar: 'ضريبة المرتبات', en: 'Payroll Tax', count: 3 },
       'PLBd8COSotTi8': { ar: 'Excel For HR', en: 'Excel For HR', count: 136 }
     }
+  };
+
+
+  // أحدث فيديو على القناة: حدّثه من https://www.youtube.com/@hazemmosa/videos (أول فيديو)
+  var latest = {
+    id: 'nfZC4jypuXY',
+    arTitle: 'مراجعة الملف قبل التفتيش: checklist | Excel For HR - الحلقة 130',
+    enTitle: 'Auditing an Employee File Before an Inspection: a checklist | Excel For HR - Episode 130',
+    arDesc: 'الحلقة 130 من سلسلة Excel For HR: تشيك ليست لمراجعة ملف العامل قبل التفتيش، بنودها وموادها القانونية، وإزاي تطلع نسبة اكتمال لكل ملف وقايمة نواقص مرتبة بالأثر.',
+    enDesc: 'Episode 130 of Excel For HR: a checklist for auditing an employee file before an inspection, with its legal articles and a completion score per file.',
+    page: './excel-training/',
+    arPageLabel: 'كل فيديوهات Excel للـHR',
+    enPageLabel: 'All Excel For HR videos'
   };
 
   var formatCount = function (count, language) {
@@ -46,6 +59,24 @@
       var entry = stats.playlists[nodes[i].getAttribute('data-video-count')];
       if (!entry || typeof entry.count !== 'number') continue;
       nodes[i].textContent = formatCount(entry.count, language);
+    }
+    var frame = document.querySelector('[data-latest-video-frame]');
+    if (frame && latest.id) {
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + latest.id + '?rel=0&playsinline=1';
+      frame.setAttribute('title', language === 'en' ? latest.enTitle : latest.arTitle);
+    }
+    var title = document.querySelector('[data-latest-video-title]');
+    if (title) title.textContent = language === 'en' ? latest.enTitle : latest.arTitle;
+    var desc = document.querySelector('[data-latest-video-desc]');
+    if (desc) desc.textContent = language === 'en' ? latest.enDesc : latest.arDesc;
+    var watch = document.querySelector('[data-latest-video-link]');
+    if (watch) watch.href = 'https://youtu.be/' + latest.id;
+    var share = document.querySelector('[data-latest-video-share]');
+    if (share) share.setAttribute('data-share-url', 'https://hazem-moussa.eu.cc/hr-hub/videos/#video' + latest.id);
+    var page = document.querySelector('[data-latest-video-page]');
+    if (page) {
+      page.href = latest.page;
+      page.textContent = language === 'en' ? latest.enPageLabel : latest.arPageLabel;
     }
     var links = document.querySelectorAll('[data-video-playlist-link]');
     for (var j = 0; j < links.length; j += 1) {
