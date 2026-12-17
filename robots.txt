@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hazemmousa852-dot.github.io/marjaak-alqanuni/sitemap.xml
+Sitemap: https://hazem-moussa.eu.cc/sitemap.xml
