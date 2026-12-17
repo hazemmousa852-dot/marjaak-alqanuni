@@ -2,76 +2,194 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://hazem-moussa.eu.cc/hr-hub/</loc>
-    <lastmod>2026-09-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://hazem-moussa.eu.cc/hr-hub/about/</loc>
-    <lastmod>2026-09-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hazem-moussa.eu.cc/hr-hub/ask/</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hazem-moussa.eu.cc/hr-hub/tools/</loc>
-    <lastmod>2026-09-12</lastmod>
+    <loc>https://hazem-moussa.eu.cc/hr-hub/contact/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hazem-moussa.eu.cc/hr-hub/cv-search/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hazem-moussa.eu.cc/hr-hub/forms/</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://hazem-moussa.eu.cc/hr-hub/training/</loc>
-    <lastmod>2026-09-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://hazem-moussa.eu.cc/hr-hub/gallery/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://hazem-moussa.eu.cc/hr-hub/videos/</loc>
-    <lastmod>2026-09-13</lastmod>
+    <loc>https://hazem-moussa.eu.cc/hr-hub/jobs/</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hazem-moussa.eu.cc/hr-hub/videos/personnel/</loc>
-    <lastmod>2026-09-13</lastmod>
+    <loc>https://hazem-moussa.eu.cc/hr-hub/reels/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hazem-moussa.eu.cc/hr-hub/tools/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://hazem-moussa.eu.cc/hr-hub/tools/attendance-payroll/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hazem-moussa.eu.cc/hr-hub/tools/hr-quiz/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hazem-moussa.eu.cc/hr-hub/tools/insurance-adventure/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hazem-moussa.eu.cc/hr-hub/tools/payroll-sheet-builder/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hazem-moussa.eu.cc/hr-hub/tools/pension-estimator/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hazem-moussa.eu.cc/hr-hub/training/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hazem-moussa.eu.cc/hr-hub/videos/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://hazem-moussa.eu.cc/hr-hub/videos/career-development/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hazem-moussa.eu.cc/hr-hub/videos/excel-training/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hazem-moussa.eu.cc/hr-hub/videos/hr-procedures/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hazem-moussa.eu.cc/hr-hub/videos/hr-tools/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hazem-moussa.eu.cc/hr-hub/videos/insurance-forms/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hazem-moussa.eu.cc/hr-hub/videos/labor-law-insurance/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hazem-moussa.eu.cc/hr-hub/videos/labor-law-simply/</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://hazem-moussa.eu.cc/hr-hub/videos/labor-law/</loc>
-    <lastmod>2026-09-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://hazem-moussa.eu.cc/hr-hub/jobs/</loc>
-    <lastmod>2026-09-12</lastmod>
+    <loc>https://hazem-moussa.eu.cc/hr-hub/videos/personnel/</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hazem-moussa.eu.cc/hr-hub/contact/</loc>
-    <lastmod>2026-09-12</lastmod>
-    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://hazem-moussa.eu.cc/scenarios.html</loc>
-    <lastmod>2026-09-12</lastmod>
+    <loc>https://hazem-moussa.eu.cc/hr-hub/videos/social-insurance-simply/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hazem-moussa.eu.cc/decisions.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hazem-moussa.eu.cc/laws.html</loc>
-    <lastmod>2026-09-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://hazem-moussa.eu.cc/decisions.html</loc>
-    <lastmod>2026-09-12</lastmod>
+    <loc>https://hazem-moussa.eu.cc/penalties-search.html</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
-  <url><loc>https://hazem-moussa.eu.cc/work-regulations.html</loc><lastmod>2026-09-15</lastmod></url>
-  <url><loc>https://hazem-moussa.eu.cc/hr-hub/tools/pension-estimator/</loc><lastmod>2026-11-01</lastmod></url>
+  <url>
+    <loc>https://hazem-moussa.eu.cc/scenarios.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hazem-moussa.eu.cc/work-regulations.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
