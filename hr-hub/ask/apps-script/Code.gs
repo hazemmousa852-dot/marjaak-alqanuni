@@ -37,6 +37,10 @@ function updateSelectedTracking_(){const x=selected_();x.sheet.getRange(x.row,17
 
 // The website owns the UI; this endpoint only transports bounded public API calls.
 function trackingUrl_(token){return 'https://hazem-moussa.eu.cc/hr-hub/ask/?token='+encodeURIComponent(token);}
+// The response iframe may only talk to these site origins. A postMessage whose
+// target origin does not match the parent page is dropped by the browser, so
+// listing several origins is safe: only the one serving the page receives it.
+const ALLOWED_ORIGINS_ = ['https://hazem-moussa.eu.cc','https://hazemmousa852-dot.github.io'];
 function doPost(e){
  const p=e&&e.parameter||{};let response={type:'ask-hazem-response',requestId:String(p.requestId||''),ok:false};
  try{
@@ -52,7 +56,8 @@ function doPost(e){
   response.ok=true;
  }catch(err){response.error=String(err.message||'تعذر تنفيذ الطلب.');}
  const json=JSON.stringify(response).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');
- return HtmlService.createHtmlOutput('<!doctype html><html><body><script>window.top.postMessage('+json+',"https://hazemmousa852-dot.github.io");<\/script></body></html>').setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+ const post='var t=window.top,m='+json+',o='+JSON.stringify(ALLOWED_ORIGINS_)+';for(var i=0;i<o.length;i++){t.postMessage(m,o[i]);}';
+ return HtmlService.createHtmlOutput('<!doctype html><html><body><script>'+post+'<\/script></body></html>').setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
 
