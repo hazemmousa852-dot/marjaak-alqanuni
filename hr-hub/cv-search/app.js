@@ -1,6 +1,6 @@
 'use strict';
 (() => {
- const $=id=>document.getElementById(id), mailbox='hazem.mousa852@gmail.com', pageSize=12;
+ const $=id=>document.getElementById(id), mailbox='info@hazem-moussa.eu.cc', pageSize=12;
  const labels={job:'كل المجالات',level:'كل المستويات',governorate:'كل المحافظات'};
  const jobCategories=new Map([
   ['CNC programmer by (power mill and Edgecam) and fabrication work and','الهندسة'],
