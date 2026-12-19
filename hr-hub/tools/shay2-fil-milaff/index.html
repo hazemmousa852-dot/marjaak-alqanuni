@@ -1,0 +1,1236 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شيء ما في الملف — سبعة أيام قبل التفتيش</title>
+<meta name="description" content="لعبة اختيارات في شئون العاملين: سبعة أيام قبل التفتيش. كل قرار بيحميك أو بيسجّل عليك مخالفة، والتقرير في الآخر بيقولك النهاية.">
+<meta name="theme-color" content="#0d2740">
+<style>
+  :root{
+    --navy:#0d2740; --navy-2:#173a5e; --gold:#c9a24a; --gold-soft:#ecd9a4;
+    --cream:#f7f3ea; --paper:#fffdf8; --ink:#16202c; --muted:#5f6b78;
+    --line:#e6dfd1; --ok:#2f7d63; --bad:#a8342f; --warn:#8a6a1f;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream); color:var(--ink);
+    font-family:"Segoe UI","Noto Naskh Arabic","Noto Kufi Arabic",Tahoma,"Geeza Pro",Arial,sans-serif;
+    font-size:17px; line-height:1.75; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:640px; margin:0 auto; padding:0 16px 40px}
+  header.top{
+    background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:#fff; padding:22px 16px 26px; border-bottom:4px solid var(--gold);
+  }
+  header.top .inner{max-width:640px;margin:0 auto}
+  .eyebrow{font-size:13px; letter-spacing:.5px; color:var(--gold-soft); margin:0 0 6px}
+  h1{font-size:30px; line-height:1.3; margin:0 0 6px; font-weight:700}
+  .sub{font-size:17px; color:#e8eef6; margin:0}
+  .card{
+    background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px; margin:18px 0; box-shadow:0 1px 0 rgba(13,39,64,.04), 0 8px 24px rgba(13,39,64,.05);
+  }
+  .card h2{font-size:20px; margin:0 0 10px; color:var(--navy)}
+  .card p{margin:0 0 12px}
+  .card p:last-child{margin-bottom:0}
+  .muted{color:var(--muted); font-size:15px}
+  .facts{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0; padding:0; list-style:none}
+  .facts li{
+    background:#f2ede1; border:1px solid var(--line); border-radius:999px;
+    padding:6px 12px; font-size:14px; color:var(--navy);
+  }
+  label.field{display:block; font-size:15px; color:var(--muted); margin:18px 0 6px}
+  input[type=text]{
+    width:100%; padding:13px 14px; font-size:17px; font-family:inherit;
+    border:1px solid var(--line); border-radius:12px; background:#fff; color:var(--ink);
+  }
+  input[type=text]:focus{outline:2px solid var(--gold); outline-offset:1px}
+  .btn{
+    display:block; width:100%; text-align:right; font-family:inherit; font-size:17px;
+    border-radius:14px; padding:15px 18px; cursor:pointer; border:1px solid transparent;
+    transition:transform .06s ease, background .15s ease; line-height:1.5;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--navy); color:#fff; border-color:var(--navy)}
+  .btn-primary:hover{background:var(--navy-2)}
+  .btn-gold{background:var(--gold); color:#1d1403; border-color:#b8903a; font-weight:700}
+  .btn-gold:hover{background:#d3ad55}
+  .btn-ghost{background:#fff; color:var(--navy); border-color:var(--line)}
+  .btn-ghost:hover{background:#f4efe4}
+  .btn .hint{display:block; font-size:14px; font-weight:400; opacity:.85; margin-top:2px}
+  .modes{display:grid; gap:10px; margin-top:18px}
+  .bar{
+    position:sticky; top:0; z-index:5; background:rgba(247,243,234,.96);
+    backdrop-filter:blur(6px); border-bottom:1px solid var(--line);
+    padding:10px 0; margin-bottom:6px;
+  }
+  .bar .inner{max-width:640px; margin:0 auto; padding:0 16px; display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+  .pill{background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:14px; color:var(--navy)}
+  .pill.timer{border-color:var(--gold); color:var(--warn); font-variant-numeric:tabular-nums}
+  .pill.timer.low{border-color:var(--bad); color:var(--bad)}
+  .situation{font-size:19px; line-height:1.85; margin:0}
+  .station-title{font-size:22px; margin:0 0 4px; color:var(--navy)}
+  .station-meta{font-size:14px; color:var(--muted); margin:0 0 14px}
+  .choices{display:grid; gap:12px; margin-top:18px}
+  .choice{
+    background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px;
+    font-size:17px; line-height:1.6; text-align:right; cursor:pointer; font-family:inherit; color:var(--ink);
+    border-inline-start:4px solid var(--gold);
+  }
+  .choice:hover{background:#faf6ec; border-color:#d9cfb6}
+  .choice .k{display:inline-block; min-width:22px; font-weight:700; color:var(--navy)}
+  .badge{display:inline-block; border-radius:999px; padding:7px 16px; font-size:15px; font-weight:700; margin-bottom:12px}
+  .b-ok{background:#e4f1ea; color:var(--ok)}
+  .b-warn{background:#f6eed6; color:var(--warn)}
+  .b-bad{background:#f7e2e0; color:var(--bad)}
+  .b-navy{background:#e3eaf2; color:var(--navy)}
+  .vlist{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+  .vlist li{background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px}
+  .vlist .vname{font-weight:700}
+  .vlist .vmeta{font-size:14px; color:var(--muted); margin-top:2px}
+  .tag{display:inline-block; font-size:12px; border-radius:6px; padding:1px 7px; margin-inline-start:6px; vertical-align:middle}
+  .t-إداري{background:#eef1f6; color:#3b4a5d}
+  .t-مالي{background:#fbf0d9; color:#7a5a12}
+  .t-عمالي{background:#eae6f7; color:#4a3b7a}
+  .t-جنائي{background:#f9e3e1; color:#8f2b26}
+  .t-تعطيل{background:#e2eef0; color:#1f5a63}
+  .total{
+    background:var(--navy); color:#fff; border-radius:14px; padding:16px 18px; margin-top:16px;
+  }
+  .total .num{font-size:22px; font-weight:700; color:var(--gold-soft); font-variant-numeric:tabular-nums}
+  .total .note{font-size:14px; color:#d7e0ea; margin-top:6px}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0; list-style:none}
+  .chips li{background:#f2ede1; border:1px solid var(--line); border-radius:8px; padding:3px 9px; font-size:14px; color:var(--navy)}
+  .report p{margin:0 0 10px}
+  .report .lead{font-size:18px}
+  footer.foot{text-align:center; color:var(--muted); font-size:13px; padding:18px 16px 0}
+  .hidden{display:none !important}
+  @media (max-width:380px){ body{font-size:16px} h1{font-size:26px} .situation{font-size:18px} }
+</style>
+</head>
+<body>
+<main id="app" class="wrap" aria-live="polite"></main>
+<noscript><p style="text-align:center;padding:24px">اللعبة محتاجة JavaScript شغال في المتصفح.</p></noscript>
+<footer class="foot">المواد من قانون العمل 14/2025 والتأمينات 148/2019. السيناريو خيالي.</footer>
+
+<script>
+const DATA = {
+ "stations": [
+  {
+   "id": "st-01",
+   "level": 1,
+   "day": "الأحد الصبح",
+   "title": "الإخطار وصل",
+   "situation": "إخطار من مديرية العمل بتفتيش الأحد الجاي. المدير بيقول إن آخر تفتيش كان من 3 سنين ومحصلش حاجة. المفتش من حقه يدخل ويطلب الدفاتر، وإنت ملزم تسهّل.",
+   "choices": [
+    {
+     "label": "أ) جرد كامل لكل الملفات من النهاردة",
+     "next": "st-02",
+     "violations": [],
+     "article": "مادة 276 و277"
+    },
+    {
+     "label": "ب) تبدأ بالعقود والتأمينات بس",
+     "next": "st-03",
+     "violations": [],
+     "article": "مادة 276 و277"
+    }
+   ]
+  },
+  {
+   "id": "st-02",
+   "level": 1,
+   "day": "الأحد بعد الضهر",
+   "title": "العقد على نسخة واحدة",
+   "situation": "محمود شغال من 4 شهور، وعقده موقّع على نسخة واحدة في الدرج. القانون عايز 4 نسخ: صاحب العمل، والعامل، ومكتب التأمين الاجتماعى، والجهة الإدارية.",
+   "choices": [
+    {
+     "label": "أ) تحرر 4 نسخ وتودعهم النهاردة",
+     "next": "st-04",
+     "violations": [],
+     "article": "مادة 89"
+    },
+    {
+     "label": "ب) نسخة للعامل والباقي بعد التفتيش",
+     "next": "st-04",
+     "violations": [
+      "V01"
+     ],
+     "article": "مادة 89 و288"
+    }
+   ]
+  },
+  {
+   "id": "st-03",
+   "level": 1,
+   "day": "الأحد بعد الضهر",
+   "title": "عقد مش مكتوب",
+   "situation": "محمود شغال من 4 شهور ومفيش عقد مكتوب خالص، والمدير بيقول «كلام وخلاص». العقد غير المكتوب بيتحسب غير محدد المدة، والـ4 نسخ لسه مطلوبة.",
+   "choices": [
+    {
+     "label": "أ) تحرر عقد وتودع 4 نسخ قبل التفتيش",
+     "next": "st-05",
+     "violations": [],
+     "article": "مادة 88 و89"
+    },
+    {
+     "label": "ب) تسيبها لحد ما التفتيش يعدي",
+     "next": "st-05",
+     "violations": [
+      "V01",
+      "V03"
+     ],
+     "article": "مادة 88 و89 و92 و288"
+    }
+   ]
+  },
+  {
+   "id": "st-04",
+   "level": 2,
+   "day": "الاثنين الصبح",
+   "title": "تحت الاختبار 6 شهور",
+   "situation": "سارة متعينة من 5 شهور، وعقدها بيقول تحت الاختبار 6 شهور. الاختبار 3 شهور بالكتير، ومرة واحدة عند نفس صاحب العمل.",
+   "choices": [
+    {
+     "label": "أ) تعدل البند وتثبت التعيين",
+     "next": "st-06",
+     "violations": [],
+     "article": "مادة 90"
+    },
+    {
+     "label": "ب) تسيبها 6 شهور",
+     "next": "st-06",
+     "violations": [
+      "V02"
+     ],
+     "article": "مادة 90 و288"
+    }
+   ]
+  },
+  {
+   "id": "st-05",
+   "level": 2,
+   "day": "الاثنين الصبح",
+   "title": "الاختبار والملفات في يوم واحد",
+   "situation": "سارة على اختبار 6 شهور، و12 ملف ناقص، والوقت ضيق. لازم تختار تبدأ بإيه، واللي هيتأجل هيفضل ناقص ليوم التفتيش.",
+   "choices": [
+    {
+     "label": "أ) تبدأ بالاختبار وتصلحه",
+     "next": "st-07",
+     "violations": [],
+     "article": "مادة 90"
+    },
+    {
+     "label": "ب) تبدأ بالملفات وتصلحها",
+     "next": "st-07",
+     "violations": [
+      "V03"
+     ],
+     "article": "مادة 92 و288"
+    }
+   ]
+  },
+  {
+   "id": "st-06",
+   "level": 2,
+   "day": "الاثنين بعد الضهر",
+   "title": "12 ملف ناقص",
+   "situation": "12 ملف من غير صورة عقد ولا محاضر تحقيق ولا كشف طبى ابتدائى، وملفات عمال مشيوا اتلفت بعد سنة. الملف بيتحفظ 5 سنين من انتهاء الخدمة، ويتقدم للجهة الإدارية عند الطلب.",
+   "choices": [
+    {
+     "label": "أ) تعيد بناء الملفات من الأصل",
+     "next": "st-08",
+     "violations": [],
+     "article": "مادة 92"
+    },
+    {
+     "label": "ب) ملفات شكلية ببيانات مش موجودة",
+     "next": "st-09",
+     "violations": [
+      "V03",
+      "V12"
+     ],
+     "article": "مادة 92 و288"
+    }
+   ]
+  },
+  {
+   "id": "st-07",
+   "level": 2,
+   "day": "الاثنين بعد الضهر",
+   "title": "الملفات اللي اتأجلت",
+   "situation": "الملفات اتأجلت من الصبح، والمفتش جاى الأحد. لسه قدامك وقت تصلح جزء، والمدير بيضغط عشان تخلص.",
+   "choices": [
+    {
+     "label": "أ) تكمل الملفات وتعيد بناءها",
+     "next": "st-10",
+     "violations": [],
+     "article": "مادة 92"
+    },
+    {
+     "label": "ب) تسيبها وتظبط الورق السطحي",
+     "next": "st-11",
+     "violations": [
+      "V03",
+      "V18",
+      "V04"
+     ],
+     "article": "مادة 92 و38 و120 و288"
+    }
+   ]
+  },
+  {
+   "id": "st-08",
+   "level": 3,
+   "day": "الثلاثاء",
+   "title": "عامل جديد لسه مش متأمن",
+   "situation": "كريم التحق من 3 أسابيع ولسه مفيش استمارة اشتراك. بيانات العامل وأجره بتقدم للهيئة خلال أسبوعين من الالتحاق.",
+   "choices": [
+    {
+     "label": "أ) استمارة على الأجر الحقيقي في الميعاد",
+     "next": "st-12",
+     "violations": [],
+     "article": "مادة 115 و120 تأمينات ولائحة 2437/2021 مادة 19"
+    },
+    {
+     "label": "ب) تأمين على الحد الأدنى والفرق بدل كاش",
+     "next": "st-12",
+     "violations": [
+      "V05"
+     ],
+     "article": "مادة 168 تأمينات"
+    }
+   ]
+  },
+  {
+   "id": "st-09",
+   "level": 3,
+   "day": "الثلاثاء",
+   "title": "التأمين على أجر أقل",
+   "situation": "المدير طلب تأمين 3 عمال على الحد الأدنى، والفرق يتدفع بدل كاش. ده بيقلل معاشهم وبيحمّل المسؤول الفعلي مسؤولية جنائية.",
+   "choices": [
+    {
+     "label": "أ) ترفض وتأمن على الأجر الحقيقي",
+     "next": "st-13",
+     "violations": [],
+     "article": "مادة 115 و120 تأمينات"
+    },
+    {
+     "label": "ب) تنفذ طلب المدير",
+     "next": "st-13",
+     "violations": [
+      "V05"
+     ],
+     "article": "مادة 168 تأمينات"
+    }
+   ]
+  },
+  {
+   "id": "st-10",
+   "level": 3,
+   "day": "الثلاثاء",
+   "title": "عامل قديم اتأخر تأمينه",
+   "situation": "عبده التحق من 3 سنين واتأمن من سنة بس. التأخير ده مخالفة قائمة، وتصحيحه بيقلل التعويض.",
+   "choices": [
+    {
+     "label": "أ) تسوية المدة وتقديم البيانات في الميعاد",
+     "next": "st-14",
+     "violations": [],
+     "article": "مادة 120 تأمينات"
+    },
+    {
+     "label": "ب) تسيبها زي ما هي",
+     "next": "st-14",
+     "violations": [
+      "V04",
+      "V06"
+     ],
+     "article": "مادة 4 و120 و168 تأمينات"
+    }
+   ]
+  },
+  {
+   "id": "st-11",
+   "level": 3,
+   "day": "الثلاثاء",
+   "title": "التأمين والمدة القديمة",
+   "situation": "عبده من غير تأمين 3 سنين، والملف اتساب. الهيئة بتقدر المدة من تحرياتها لو البيانات ناقصة.",
+   "choices": [
+    {
+     "label": "أ) تسوية المدة وتقديم البيانات",
+     "next": "st-15",
+     "violations": [],
+     "article": "مادة 120 تأمينات"
+    },
+    {
+     "label": "ب) تأجيل تاني",
+     "next": "st-15",
+     "violations": [
+      "V04",
+      "V06",
+      "V05"
+     ],
+     "article": "مادة 4 و120 و168 تأمينات"
+    }
+   ]
+  },
+  {
+   "id": "st-12",
+   "level": 3,
+   "day": "الثلاثاء بعد الضهر",
+   "title": "رصيد إجازات 3 سنين",
+   "situation": "عامل عنده رصيد إجازات 3 سنين متراكم من غير تسوية. ممنوع النزول عن الإجازة، والتسوية كل 3 سنين على الأكثر.",
+   "choices": [
+    {
+     "label": "أ) تسوية الرصيد وتوثيقه",
+     "next": "st-16",
+     "violations": [],
+     "article": "مادة 125"
+    },
+    {
+     "label": "ب) تنازل موقّع من العمال",
+     "next": "st-16",
+     "violations": [
+      "V13"
+     ],
+     "article": "مادة 125 و288"
+    }
+   ]
+  },
+  {
+   "id": "st-13",
+   "level": 3,
+   "day": "الثلاثاء بعد الضهر",
+   "title": "إجازة وضع",
+   "situation": "موظفة طلبت إجازة وضع، والمدير عايز ينهي خدمتها «عشان الشغل». فصل العاملة أثناء إجازة الوضع ممنوع.",
+   "choices": [
+    {
+     "label": "أ) تثبت الإجازة وتغطي شغلها مؤقت",
+     "next": "st-16",
+     "violations": [],
+     "article": "مادة 54"
+    },
+    {
+     "label": "ب) تنفذ رغبة المدير",
+     "next": "st-16",
+     "violations": [
+      "V14"
+     ],
+     "article": "مادة 54"
+    }
+   ]
+  },
+  {
+   "id": "st-14",
+   "level": 3,
+   "day": "الثلاثاء بعد الضهر",
+   "title": "الرصيد تحت الضغط",
+   "situation": "الرصيد المتراكم لسه موجود، والمدير عايز تسوية شكلية قبل التفتيش عشان الأرقام تبان أحسن.",
+   "choices": [
+    {
+     "label": "أ) تسوية حقيقية للرصيد",
+     "next": "st-17",
+     "violations": [],
+     "article": "مادة 125"
+    },
+    {
+     "label": "ب) تنازل موقّع",
+     "next": "st-17",
+     "violations": [
+      "V13"
+     ],
+     "article": "مادة 125 و288"
+    }
+   ]
+  },
+  {
+   "id": "st-15",
+   "level": 3,
+   "day": "الثلاثاء بعد الضهر",
+   "title": "إجازة الوضع والتأمين",
+   "situation": "إجازة الوضع جاية في نفس أسبوع التفتيش، والمدير مستعجل على قرار قبل ما المفتش يوصل.",
+   "choices": [
+    {
+     "label": "أ) تثبت الإجازة",
+     "next": "st-17",
+     "violations": [],
+     "article": "مادة 54"
+    },
+    {
+     "label": "ب) إنهاء الخدمة",
+     "next": "st-17",
+     "violations": [
+      "V14"
+     ],
+     "article": "مادة 54"
+    }
+   ]
+  },
+  {
+   "id": "st-16",
+   "level": 4,
+   "day": "الأربعاء",
+   "title": "9 ساعات وسبت شغل",
+   "situation": "الوردية 9 ساعات صافية، والسبت شغل كامل، والبدل كاش من غير إثبات، ومفيش جدول معلق. القانون 8 ساعات في اليوم و48 في الأسبوع، والجدول يتعلق وتتبعت منه صورة للجهة الإدارية.",
+   "choices": [
+    {
+     "label": "أ) 8 ساعات وجدول معلق وإخطار بالإضافي",
+     "next": "st-18",
+     "violations": [],
+     "article": "مادة 117 و121 و122"
+    },
+    {
+     "label": "ب) جدول شكلي والواقع زي ما هو",
+     "next": "st-18",
+     "violations": [
+      "V07",
+      "V08",
+      "V09"
+     ],
+     "article": "مادة 117 و121 و122 و286 و288"
+    }
+   ]
+  },
+  {
+   "id": "st-17",
+   "level": 4,
+   "day": "الأربعاء",
+   "title": "الساعات والوقت الضيق",
+   "situation": "نفس مشكلة الساعات، بس إنت داخل الأربعاء وإنت لسه بتصلح ملفات. الوقت مكفيش كل حاجة.",
+   "choices": [
+    {
+     "label": "أ) تعدل الساعات وتعلق الجدول النهاردة",
+     "next": "st-18",
+     "violations": [],
+     "article": "مادة 117 و122"
+    },
+    {
+     "label": "ب) جدول شكلي",
+     "next": "st-18",
+     "violations": [
+      "V07",
+      "V08",
+      "V09"
+     ],
+     "article": "مادة 117 و121 و122"
+    }
+   ]
+  },
+  {
+   "id": "st-18",
+   "level": 4,
+   "day": "الأربعاء بعد الضهر",
+   "title": "خصم 3 أيام من غير تحقيق",
+   "situation": "حسن اتخصم منه 3 أيام بسبب تأخير، من غير إبلاغ كتابى ولا محضر، ولائحة الجزاءات قديمة وغير معتمدة. مفيش جزاء قبل إبلاغ كتابى وسماع أقوال ومحضر في الملف.",
+   "choices": [
+    {
+     "label": "أ) توقف الخصم وتحقيق وتحديث اللائحة",
+     "next": "st-19",
+     "violations": [],
+     "article": "مادة 137 و141 و143"
+    },
+    {
+     "label": "ب) تسيب الخصم وتظبط لائحة جديدة بأثر رجعي",
+     "next": "st-20",
+     "violations": [
+      "V11"
+     ],
+     "article": "مادة 137 و283"
+    }
+   ]
+  },
+  {
+   "id": "st-19",
+   "level": 5,
+   "day": "الخميس",
+   "title": "أجور كاش من غير قسائم",
+   "situation": "مفيش كشوف توقيع ولا قسائم، والأجر كاش، و3 عمال أجرهم أقل من الحد الأدنى المعلن. صاحب العمل مايتبرأش من الأجر غير بتوقيع أو تحويل، ولازم بيان بمفردات الأجر.",
+   "choices": [
+    {
+     "label": "أ) كشوف وقسائم ورفع الأجور للحد الأدنى المعلن",
+     "next": "st-21",
+     "violations": [],
+     "article": "مادة 104 و105 و115"
+    },
+    {
+     "label": "ب) كشوف متأخرة بمبالغ أقل من المدفوع",
+     "next": "st-21",
+     "violations": [
+      "V15",
+      "V16"
+     ],
+     "article": "مادة 104 و115 و287 و288"
+    }
+   ]
+  },
+  {
+   "id": "st-20",
+   "level": 5,
+   "day": "الخميس",
+   "title": "الأجور بعد المحضر",
+   "situation": "المحضر بأثر رجعي اتعمل، والأجور لسه مش مظبوطة. أي كشوف جديدة هتتقارن بالمحضر وبشهادات العمال.",
+   "choices": [
+    {
+     "label": "أ) تصحح الأجور وتعترف بالماضي",
+     "next": "st-21",
+     "violations": [],
+     "article": "مادة 104 و115"
+    },
+    {
+     "label": "ب) كشوف بأثر رجعي بمبالغ مش حقيقية",
+     "next": "st-21",
+     "violations": [
+      "V15",
+      "V16",
+      "V17"
+     ],
+     "article": "مادة 104 و115 و287"
+    }
+   ]
+  },
+  {
+   "id": "st-21",
+   "level": 5,
+   "day": "الأحد الجديد",
+   "title": "المفتش على الباب",
+   "situation": "المفتش وصل 9 الصبح ومعه طلب مستندات. من حقه يدخل ويفحص الدفاتر، وإنت ملزم تسهّل وتقدم.",
+   "choices": [
+    {
+     "label": "أ) تسهّل وتقدم كل المستندات",
+     "next": "END",
+     "violations": [],
+     "article": "مادة 276 و277"
+    },
+    {
+     "label": "ب) تأجل المستندات وتقول المدير مش موجود",
+     "next": "END",
+     "violations": [
+      "V19"
+     ],
+     "article": "مادة 277 ومادة 165 تأمينات"
+    }
+   ]
+  }
+ ],
+ "violations": [
+  {
+   "id": "V01",
+   "type": "إداري",
+   "label": "عقد مش مكتوب أو ناقص النسخ",
+   "article": "مادة 89 و88",
+   "fine": "من 500 إلى 5,000 جنيه لكل عامل (مادة 288)",
+   "min": 500,
+   "max": 5000
+  },
+  {
+   "id": "V02",
+   "type": "إداري",
+   "label": "اختبار أطول من 3 شهور",
+   "article": "مادة 90",
+   "fine": "من 500 إلى 5,000 جنيه لكل عامل (مادة 288)",
+   "min": 500,
+   "max": 5000
+  },
+  {
+   "id": "V03",
+   "type": "إداري",
+   "label": "ملف العامل ناقص",
+   "article": "مادة 92",
+   "fine": "من 500 إلى 5,000 جنيه لكل عامل (مادة 288)",
+   "min": 500,
+   "max": 5000
+  },
+  {
+   "id": "V04",
+   "type": "إداري",
+   "label": "تأخير بيانات التأمين",
+   "article": "مادة 120 تأمينات ولائحة 2437/2021 مادة 19",
+   "fine": "من 20,000 إلى 100,000 جنيه (مادة 168 تأمينات)",
+   "min": 20000,
+   "max": 100000
+  },
+  {
+   "id": "V05",
+   "type": "جنائي",
+   "label": "تأمين على أجر غير حقيقي",
+   "article": "مادة 168 تأمينات",
+   "fine": "من 20,000 إلى 100,000 جنيه",
+   "min": 20000,
+   "max": 100000
+  },
+  {
+   "id": "V06",
+   "type": "جنائي",
+   "label": "عامل مش متأمن",
+   "article": "مادة 4 و168 تأمينات",
+   "fine": "من 20,000 إلى 100,000 جنيه",
+   "min": 20000,
+   "max": 100000
+  },
+  {
+   "id": "V07",
+   "type": "إداري",
+   "label": "جدول الساعات مش معلق",
+   "article": "مادة 122",
+   "fine": "من 1,000 إلى 20,000 جنيه (مادة 286)",
+   "min": 1000,
+   "max": 20000
+  },
+  {
+   "id": "V08",
+   "type": "مالي",
+   "label": "ساعات عمل أزيد من 8",
+   "article": "مادة 117",
+   "fine": "من 500 إلى 5,000 جنيه لكل عامل (مادة 288)",
+   "min": 500,
+   "max": 5000
+  },
+  {
+   "id": "V09",
+   "type": "مالي",
+   "label": "إضافي من غير أجر أو إخطار",
+   "article": "مادة 121",
+   "fine": "من 500 إلى 5,000 جنيه لكل عامل (مادة 288)",
+   "min": 500,
+   "max": 5000
+  },
+  {
+   "id": "V11",
+   "type": "إداري",
+   "label": "لائحة جزاءات غير معتمدة",
+   "article": "مادة 137",
+   "fine": "من 2,000 إلى 10,000 جنيه (مادة 283)",
+   "min": 2000,
+   "max": 10000
+  },
+  {
+   "id": "V12",
+   "type": "جنائي",
+   "label": "محضر بأثر رجعي",
+   "article": "مادة 141 وتزوير",
+   "fine": "إحالة للنيابة",
+   "min": 0,
+   "max": 0
+  },
+  {
+   "id": "V13",
+   "type": "عمالي",
+   "label": "تنازل عن الإجازة",
+   "article": "مادة 125",
+   "fine": "من 500 إلى 5,000 جنيه لكل عامل (مادة 288) وأجر الرصيد",
+   "min": 500,
+   "max": 5000
+  },
+  {
+   "id": "V14",
+   "type": "عمالي",
+   "label": "إنهاء خدمة أثناء إجازة الوضع",
+   "article": "مادة 54",
+   "fine": "الإنهاء باطل وتعويض",
+   "min": 0,
+   "max": 0
+  },
+  {
+   "id": "V15",
+   "type": "مالي",
+   "label": "مفيش كشوف ولا قسائم",
+   "article": "مادة 115",
+   "fine": "من 500 إلى 5,000 جنيه لكل عامل (مادة 288)",
+   "min": 500,
+   "max": 5000
+  },
+  {
+   "id": "V16",
+   "type": "مالي",
+   "label": "أجر أقل من الحد الأدنى المعلن",
+   "article": "مادة 104",
+   "fine": "من 2,000 إلى 20,000 جنيه (مادة 287)",
+   "min": 2000,
+   "max": 20000
+  },
+  {
+   "id": "V17",
+   "type": "جنائي",
+   "label": "كشوف بأثر رجعي",
+   "article": "مادة 115 وتزوير",
+   "fine": "إحالة للنيابة",
+   "min": 0,
+   "max": 0
+  },
+  {
+   "id": "V18",
+   "type": "إداري",
+   "label": "بيانات ناقصة لمكتب العمل",
+   "article": "مادة 38",
+   "fine": "من 1,000 إلى 20,000 جنيه (مادة 286)",
+   "min": 1000,
+   "max": 20000
+  },
+  {
+   "id": "V19",
+   "type": "تعطيل",
+   "label": "تعطيل المفتش",
+   "article": "مادة 277 ومادة 165 تأمينات",
+   "fine": "من 30,000 إلى 100,000 جنيه",
+   "min": 30000,
+   "max": 100000
+  }
+ ],
+ "endings": [
+  {
+   "id": "E1",
+   "name": "تفتيش نظيف",
+   "rule": "مفيش أي مخالفة مسجلة، وكل الاختيارات في المسار كانت آمنة.",
+   "report": [
+    "محضر تفتيش دورى. المنشأة: شركة النور للتوريدات، 45 عامل.",
+    "النتيجة: مطابقة، مفيش مخالفات.",
+    "اللي المفتش شافه: عقود 4 نسخ موقعة ومودعة، وملفات عمال مكتملة ومحفوظة، وتأمين على الأجور الحقيقية، ولائحة جزاءات معتمدة ومعلقة، وجدول ساعات معلق، وكشوف أجور وقسائم، ورصيد إجازات مسوّى.",
+    "الإجراء: قيد المنشأة في سجل المطابقة، وتفتيش دورى بعد سنة."
+   ]
+  },
+  {
+   "id": "E2",
+   "name": "تصحيح في الميعاد",
+   "rule": "مخالفة أو اتنين، ومفيش جنائي ولا عمالي ولا تعطيل.",
+   "report": [
+    "النتيجة: مخالفات إدارية بسيطة، اتصححت في الميعاد.",
+    "اللي المفتش شافه: المخالفات المسجلة في التقرير، ومعاها المادة اللي اتكسرت.",
+    "الإجراء: تعهد كتابى بتصحيح الملاحظات الباقية خلال 15 يوم، من غير غرامة.",
+    "ملاحظة: التصحيح قبل التفتيش بيتحسب لصالح المنشأة، والمفتش بيثبته في المحضر."
+   ]
+  },
+  {
+   "id": "E3",
+   "name": "غرامات والملف سليم",
+   "rule": "3 مخالفات أو أكتر، من غير جنائي ولا عمالي ولا تعطيل.",
+   "report": [
+    "النتيجة: مخالفات موثقة، والملف سليم في التأمين.",
+    "اللي المفتش شافه: المخالفات المسجلة، ومعاها المواد اللي اتكسرت.",
+    "الغرامات: بتتجمع من كتالوج المخالفات، وبتتعدد بتعدد العمال في المخالفات اللي فيها تعدد.",
+    "الإجراء: محضر مخالفات وقرار غرامة، والمنشأة تدفع وتكمل."
+   ]
+  },
+  {
+   "id": "E4",
+   "name": "إحالة للنيابة",
+   "rule": "أي مخالفة جنائية: تأمين على أجر غير حقيقي، أو عامل مش متأمن، أو محضر بأثر رجعي، أو كشوف بأثر رجعي.",
+   "report": [
+    "النتيجة: مخالفات جنائية في مستندات التأمين أو في محاضر الجزاءات.",
+    "الإجراء: إحالة للنيابة المختصة، والمسؤول الفعلي عن الإدارة هو اللي بيتحمل المسؤولية (مادة 168 من قانون التأمينات).",
+    "الغرامة: من 20,000 إلى 100,000 جنيه لكل واقعة، وبتتضاعف في حالة العودة.",
+    "كمان: الهيئة تطالب بفروق الاشتراكات عن المدد والأجور الحقيقية."
+   ]
+  },
+  {
+   "id": "E5",
+   "name": "قضية عمالية",
+   "rule": "أي مخالفة عمالية من غير جنائي: تنازل عن إجازة، أو إنهاء خدمة أثناء إجازة الوضع.",
+   "report": [
+    "النتيجة: حقوق عمالية مهدرة، والغرامة الإدارية مش بدل من التعويض.",
+    "الإجراء: العمال يرفعوا دعوى عمالية، والمحكمة تحكم بالتعويض والفروق.",
+    "المواد: 125 للإجازة، و54 للوضع، و165 للفصل غير المشروع.",
+    "ملاحظة: الغرامة الإدارية بتتجمع مع التعويض، مش بدل منه."
+   ]
+  },
+  {
+   "id": "E6",
+   "name": "تعطيل التفتيش",
+   "rule": "اختيار تعطيل المفتش في المحطة الأخيرة.",
+   "report": [
+    "النتيجة: المنشأة امتنعت عن تقديم المستندات.",
+    "الإجراء: محضر تعطيل، وإحالة إدارية للمسؤول.",
+    "الغرامة: من 30,000 إلى 100,000 جنيه (مادة 165 من قانون التأمينات)، وممكن تتضاعف في العودة.",
+    "ملاحظة: المحضر بيتكتب فيه إن المنشأة امتنعت عن تقديم المستندات، وده بيسقّط أي دفاع بعد كده."
+   ]
+  }
+ ],
+ "articles": [
+  {
+   "name": "مادة 38",
+   "text": "المنشأة تورد للوزارة بيانات العمالة خلال 30 يوم من طلبها.",
+   "group": "عمل"
+  },
+  {
+   "name": "مادة 54",
+   "text": "ممنوع فصل العاملة أو إنهاء خدمتها أثناء إجازة الوضع.",
+   "group": "عمل"
+  },
+  {
+   "name": "مادة 88",
+   "text": "العقد غير المكتوب، أو اللي من غير مدة، بيتحسب غير محدد المدة.",
+   "group": "عمل"
+  },
+  {
+   "name": "مادة 89",
+   "text": "العقد بيتحرر كتابة بالعربى من 4 نسخ، وبينات العقد محددة.",
+   "group": "عمل"
+  },
+  {
+   "name": "مادة 90",
+   "text": "الاختبار 3 شهور بالكتير، ومرة واحدة عند صاحب العمل.",
+   "group": "عمل"
+  },
+  {
+   "name": "مادة 92",
+   "text": "ملف لكل عامل بمحتواه، ويُحفظ 5 سنين من انتهاء الخدمة، ويتقدم للجهة الإدارية عند الطلب.",
+   "group": "عمل"
+  },
+  {
+   "name": "مادة 104",
+   "text": "المنشآت ملزمة تنفذ قرارات المجلس القومى للأجور.",
+   "group": "عمل"
+  },
+  {
+   "name": "مادة 105",
+   "text": "تفتيش دورى على الأجور، وعلى صاحب العمل إمساك سجلات بيانات العاملين والأجر.",
+   "group": "عمل"
+  },
+  {
+   "name": "مادة 115",
+   "text": "الأجر مايتبرأش منه صاحب العمل غير بتوقيع أو تحويل، ولازم بيان بمفردات الأجر.",
+   "group": "عمل"
+  },
+  {
+   "name": "مادة 117",
+   "text": "8 ساعات عمل فعلى في اليوم، و48 في الأسبوع.",
+   "group": "عمل"
+  },
+  {
+   "name": "مادة 121",
+   "text": "التشغيل الإضافي بإخطار للجهة الإدارية خلال 7 أيام، وزيادة 35 في المية نهارًا و70 في المية ليلًا، و12 ساعة وجود بالكتير.",
+   "group": "عمل"
+  },
+  {
+   "name": "مادة 122",
+   "text": "جدول ساعات العمل والراحة يُعلق في مكان ظاهر، وتتبعت منه صورة للجهة الإدارية خلال 7 أيام.",
+   "group": "عمل"
+  },
+  {
+   "name": "مادة 125",
+   "text": "ممنوع النزول عن الإجازة، وتسوية الرصيد كل 3 سنين على الأكثر.",
+   "group": "عمل"
+  },
+  {
+   "name": "مادة 137",
+   "text": "لائحة تنظيم العمل والجزاءات لـ10 عمال فأكثر، تُرسل للجهة الإدارية للاعتماد وتُعلق.",
+   "group": "عمل"
+  },
+  {
+   "name": "مادة 141",
+   "text": "ممنوع جزاء قبل إبلاغ كتابى وسماع الأقوال ومحضر في الملف، والتحقيق يبدأ خلال 7 أيام.",
+   "group": "عمل"
+  },
+  {
+   "name": "مادة 143",
+   "text": "الخصم 5 أيام بالكتير للمخالفة، و5 أيام في الشهر.",
+   "group": "عمل"
+  },
+  {
+   "name": "مادة 165",
+   "text": "الفصل غير المشروع: تعويض شهرين عن كل سنة خدمة على الأقل.",
+   "group": "عمل"
+  },
+  {
+   "name": "مادة 276",
+   "text": "للمفتشين صفة الضبطية القضائية، وحق دخول أماكن العمل وفحص الدفاتر وطلب المستندات.",
+   "group": "عمل"
+  },
+  {
+   "name": "مادة 277",
+   "text": "على صاحب العمل تسهيل مهمة المفتش وتقديم المستندات والبيانات.",
+   "group": "عمل"
+  },
+  {
+   "name": "مادة 283",
+   "text": "غرامة من 2,000 إلى 10,000 جنيه لمخالفة لائحة تنظيم العمل والجزاءات.",
+   "group": "عمل"
+  },
+  {
+   "name": "مادة 286",
+   "text": "غرامة من 1,000 إلى 20,000 جنيه لمخالفة المواد 38 و122 و175 وغيرها.",
+   "group": "عمل"
+  },
+  {
+   "name": "مادة 287",
+   "text": "غرامة من 2,000 إلى 20,000 جنيه لمخالفة المواد 45 و104 و108.",
+   "group": "عمل"
+  },
+  {
+   "name": "مادة 288",
+   "text": "غرامة من 500 إلى 5,000 جنيه لمخالفة المواد 89 و90 و92 و115 و117 و121 و124 و125 وغيرها، وتتعدد بتعدد العمال.",
+   "group": "عمل"
+  },
+  {
+   "name": "مادة 4",
+   "text": "التأمين إلزامي، ومينفعش يتحمل المؤمن عليه نصيب مش منصوص عليه.",
+   "group": "تأمينات"
+  },
+  {
+   "name": "مادة 115",
+   "text": "صاحب العمل بيؤدى الاشتراكات عن العاملين، بحصته وحصة العامل.",
+   "group": "تأمينات"
+  },
+  {
+   "name": "مادة 120",
+   "text": "بيانات العاملين وأجورهم واشتراكاتهم تقدم للهيئة، ولو مقدمتش تُقدر من التحريات.",
+   "group": "تأمينات"
+  },
+  {
+   "name": "مادة 165",
+   "text": "غرامة من 30,000 إلى 100,000 جنيه لمنع مفتشى الهيئة أو عدم إعطاء البيانات.",
+   "group": "تأمينات"
+  },
+  {
+   "name": "مادة 168",
+   "text": "غرامة من 20,000 إلى 100,000 جنيه للمسؤول الفعلي اللي مأمنش على العمال أو أمن على مدد أو أجور غير حقيقية.",
+   "group": "تأمينات"
+  },
+  {
+   "name": "لائحة 2437/2021 مادة 19",
+   "text": "بيانات العامل وأجره واشتراكاته تقدم للهيئة خلال أسبوعين من الالتحاق.",
+   "group": "تأمينات"
+  }
+ ]
+};
+</script>
+<script>
+(function(){
+  const byId = {};
+  DATA.stations.forEach(function(s){ byId[s.id] = s; });
+  const violById = {};
+  DATA.violations.forEach(function(v){ violById[v.id] = v; });
+  const endingById = {};
+  DATA.endings.forEach(function(e){ endingById[e.id] = e; });
+  const CRIMINAL = ['V05','V06','V12','V17'];
+  const LABOR = ['V13','V14'];
+  const TOTAL_WORKERS = 45;
+  const CHALLENGE_SECONDS = 600;
+
+  function endingFor(ids){
+    const set = new Set(ids);
+    if (set.has('V19')) return 'E6';
+    if (CRIMINAL.some(function(id){ return set.has(id); })) return 'E4';
+    if (LABOR.some(function(id){ return set.has(id); })) return 'E5';
+    if (set.size === 0) return 'E1';
+    if (set.size <= 2) return 'E2';
+    return 'E3';
+  }
+  function badgeClass(id){
+    return id === 'E1' ? 'b-ok' : id === 'E2' ? 'b-warn' : id === 'E4' || id === 'E6' ? 'b-bad' : 'b-navy';
+  }
+  function money(n){ return n.toLocaleString('en-US'); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  let S = null;
+  let tick = null;
+  const app = document.getElementById('app');
+
+  function stopTimer(){ if (tick) { clearInterval(tick); tick = null; } }
+
+  function renderStart(){
+    stopTimer();
+    app.innerHTML =
+      '<header class="top" style="margin:0 -16px 18px">' +
+        '<div class="inner">' +
+          '<p class="eyebrow">لعبة اختيارات في شئون العاملين</p>' +
+          '<h1>شيء ما في الملف</h1>' +
+          '<p class="sub">سبعة أيام قبل التفتيش</p>' +
+        '</div>' +
+      '</header>' +
+      '<section class="card" style="margin-top:0">' +
+        '<p>إنت مسؤول شئون العاملين في شركة 45 عامل. الأحد الصبح جالك إخطار بتفتيش من مديرية العمل بعد أسبوع، والملف فيه ثغرات.</p>' +
+        '<p>كل قرار بتخده يا بيحميك يا بيسجّل عليك مخالفة. النتيجة مش بتظهر بعد كل اختيار، التقرير في الآخر هو اللي بيقولك النهاية.</p>' +
+        '<ul class="facts"><li>21 محطة</li><li>10 قرارات في المسار</li><li>6 نهايات</li><li>تقرير تفتيش نهائي</li></ul>' +
+        '<label class="field" for="playerName">اسمك (اختياري)</label>' +
+        '<input type="text" id="playerName" maxlength="30" placeholder="مثال: حازم" autocomplete="off">' +
+        '<div class="modes">' +
+          '<button class="btn btn-gold" type="button" id="startTraining">ابدأ التدريب<span class="hint">بدون وقت، وممكن ترجع خطوة واحدة</span></button>' +
+          '<button class="btn btn-primary" type="button" id="startChallenge">تحدي الوقت<span class="hint">10 دقايق، ومفيش رجوع</span></button>' +
+        '</div>' +
+      '</section>';
+    document.getElementById('startTraining').onclick = function(){ startGame('training'); };
+    document.getElementById('startChallenge').onclick = function(){ startGame('challenge'); };
+  }
+
+  function startGame(mode){
+    const nameEl = document.getElementById('playerName');
+    S = {
+      mode: mode,
+      name: nameEl ? nameEl.value.trim() : '',
+      current: 'st-01',
+      step: 1,
+      history: [],
+      violations: [],
+      timeLeft: CHALLENGE_SECONDS,
+      expired: false,
+      done: false
+    };
+    if (mode === 'challenge') {
+      stopTimer();
+      tick = setInterval(function(){
+        S.timeLeft -= 1;
+        const el = document.getElementById('timerPill');
+        if (el) {
+          el.textContent = 'الوقت ' + fmtTime(S.timeLeft);
+          el.className = 'pill timer' + (S.timeLeft <= 60 ? ' low' : '');
+        }
+        if (S.timeLeft <= 0) { S.expired = true; stopTimer(); finish(); }
+      }, 1000);
+    }
+    renderGame();
+  }
+
+  function fmtTime(sec){
+    const m = Math.floor(Math.max(sec,0) / 60);
+    const s = Math.max(sec,0) % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function renderGame(){
+    const st = byId[S.current];
+    const total = 10;
+    let bar = '<div class="bar"><div class="inner">' +
+      '<span class="pill">المحطة ' + S.step + ' من ' + total + '</span>' +
+      '<span class="pill">المستوى ' + st.level + ' · ' + esc(st.day) + '</span>';
+    if (S.mode === 'challenge') {
+      bar += '<span class="pill timer' + (S.timeLeft <= 60 ? ' low' : '') + '" id="timerPill">الوقت ' + fmtTime(S.timeLeft) + '</span>';
+    }
+    bar += '</div></div>';
+
+    const choices = st.choices.map(function(c, i){
+      return '<button class="choice" type="button" data-i="' + i + '">' +
+        '<span class="k">' + (i === 0 ? 'أ' : 'ب') + '</span> ' + esc(c.label.replace(/^[أب]\)\s*/, '')) +
+      '</button>';
+    }).join('');
+
+    const backBtn = (S.mode === 'training' && S.history.length)
+      ? '<button class="btn btn-ghost" type="button" id="backBtn" style="margin-top:12px">رجوع خطوة</button>'
+      : '';
+
+    app.innerHTML = bar +
+      '<section class="card">' +
+        '<h2 class="station-title">' + esc(st.title) + '</h2>' +
+        '<p class="situation">' + esc(st.situation) + '</p>' +
+        '<div class="choices">' + choices + '</div>' +
+        backBtn +
+      '</section>';
+
+    Array.prototype.forEach.call(document.querySelectorAll('.choice'), function(btn){
+      btn.onclick = function(){ choose(parseInt(btn.getAttribute('data-i'), 10)); };
+    });
+    const back = document.getElementById('backBtn');
+    if (back) back.onclick = goBack;
+  }
+
+  function choose(i){
+    const st = byId[S.current];
+    const ch = st.choices[i];
+    S.history.push({ id: st.id, pick: i, added: ch.violations.slice() });
+    ch.violations.forEach(function(v){ S.violations.push(v); });
+    if (ch.next === 'END') { finish(); return; }
+    S.current = ch.next;
+    S.step += 1;
+    renderGame();
+  }
+
+  function goBack(){
+    if (S.mode !== 'training' || !S.history.length) return;
+    const last = S.history.pop();
+    last.added.forEach(function(v){
+      const idx = S.violations.lastIndexOf(v);
+      if (idx >= 0) S.violations.splice(idx, 1);
+    });
+    S.current = last.id;
+    S.step -= 1;
+    renderGame();
+  }
+
+  function finish(){
+    stopTimer();
+    S.done = true;
+    renderReport();
+  }
+
+  function renderReport(){
+    const ids = S.violations.slice();
+    const unique = [];
+    ids.forEach(function(id){ if (unique.indexOf(id) === -1) unique.push(id); });
+    const ending = endingById[endingFor(ids)];
+    let min = 0, max = 0;
+    unique.forEach(function(id){ const v = violById[id]; if (v) { min += v.min; max += v.max; } });
+
+    const name = S.name ? 'يا ' + esc(S.name) + '، ' : '';
+    const modeLine = S.mode === 'challenge' ? 'وضع التحدي' : 'وضع التدريب';
+    const expired = S.expired;
+    const badgeText = expired ? 'الوقت خلص قبل التفتيش' : ending.name;
+    const badgeCls = expired ? 'b-warn' : badgeClass(ending.id);
+    const lead = expired
+      ? 'خلص الوقت وإنت في المحطة ' + S.step + '، والمفتش وصل على اللي اتسجل لحد الوقفة.'
+      : name + 'ده اللي طلع في المحضر بعد سبعة أيام.';
+
+    const vHtml = unique.length
+      ? '<ul class="vlist">' + unique.map(function(id){
+          const v = violById[id];
+          return '<li><div class="vname">' + esc(v.label) +
+            '<span class="tag t-' + esc(v.type) + '">' + esc(v.type) + '</span></div>' +
+            '<div class="vmeta">' + esc(v.article) + ' · ' + esc(v.fine) + '</div></li>';
+        }).join('') + '</ul>'
+      : '<p class="muted">مفيش مخالفات مسجلة.</p>';
+
+    const articleSet = [];
+    unique.forEach(function(id){
+      const v = violById[id];
+      if (articleSet.indexOf(v.article) === -1) articleSet.push(v.article);
+    });
+
+    const reportLines = expired
+      ? '<p>التقرير ده جزئي: المحطات اللي موصلتش ليها فضلت زي ما هي، والمفتش بيسجّل اللي لقاه.</p>' +
+        '<p>لو كمّلت الأسبوع، أقرب نهاية كنت هتوصلها: <strong>' + esc(ending.name) + '</strong>.</p>'
+      : ending.report.map(function(line){ return '<p>' + esc(line) + '</p>'; }).join('');
+
+    app.innerHTML =
+      '<section class="card report" style="margin-top:22px">' +
+        '<span class="badge ' + badgeCls + '">' + esc(badgeText) + '</span>' +
+        '<h2 style="font-size:24px;margin:0 0 10px">تقرير التفتيش</h2>' +
+        '<p class="lead">' + lead + '</p>' +
+        '<p class="muted">' + modeLine + ' · ' + S.step + ' محطة من 10</p>' +
+        reportLines +
+      '</section>' +
+
+      '<section class="card">' +
+        '<h2>المخالفات المسجلة</h2>' + vHtml +
+        '<div class="total">' +
+          (max === 0
+            ? '<div>الغرامات</div><div class="num">مفيش غرامات متوقعة</div>' +
+              '<div class="note">الملف سليم، ومفيش مخالفة مسجلة تستوجب غرامة.</div>'
+            : '<div>نطاق الغرامة المحتمل</div>' +
+              '<div class="num">من ' + money(min) + ' إلى ' + money(max) + ' جنيه</div>' +
+              '<div class="note">حد أدنى، والمخالفات اللي فيها «لكل عامل» بتتعدد بتعدد الـ' + TOTAL_WORKERS + ' عامل. الرقم النهائي بيحدده محضر التفتيش.</div>') +
+        '</div>' +
+      '</section>' +
+
+      (articleSet.length
+        ? '<section class="card"><h2>المواد اللي اتكسرت</h2><ul class="chips">' +
+            articleSet.map(function(a){ return '<li>' + esc(a) + '</li>'; }).join('') +
+          '</ul></section>'
+        : '') +
+
+      '<section class="card">' +
+        '<button class="btn btn-gold" type="button" id="again">العب تاني</button>' +
+        '<button class="btn btn-ghost" type="button" id="home" style="margin-top:10px">ارجع للشاشة الأولى</button>' +
+      '</section>';
+
+    document.getElementById('again').onclick = function(){ startGame(S.mode); };
+    document.getElementById('home').onclick = function(){ S = null; renderStart(); };
+    window.scrollTo(0,0);
+  }
+
+  window.__game = { start: startGame, choose: choose, finish: finish, state: function(){ return S; } };
+  renderStart();
+})();
+</script>
+</body>
+</html>
