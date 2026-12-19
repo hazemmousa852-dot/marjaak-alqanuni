@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شيء ما في الملف — سبعة أيام قبل التفتيش</title>
+<meta name="description" content="لعبة اختيارات في شئون العاملين: كل محطة فيديو، وكل قرار بيوديك لمحطة تانية أو لنهاية. النتيجة في تقرير التفتيش في الآخر.">
+<meta name="theme-color" content="#0d2740">
+<style>
+  :root{
+    --navy:#0d2740; --navy-2:#173a5e; --gold:#c9a24a; --gold-soft:#ecd9a4;
+    --cream:#f7f3ea; --paper:#fffdf8; --ink:#16202c; --muted:#5f6b78;
+    --line:#e6dfd1; --ok:#2f7d63; --bad:#a8342f;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream); color:var(--ink);
+    font-family:"Segoe UI","Noto Naskh Arabic","Noto Kufi Arabic",Tahoma,"Geeza Pro",Arial,sans-serif;
+    font-size:17px; line-height:1.75; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 40px}
+  header.top{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%); color:#fff; padding:22px 0 20px; border-bottom:4px solid var(--gold)}
+  header.top .inner{max-width:720px; margin:0 auto; padding:0 16px; display:flex; align-items:center; gap:14px; justify-content:space-between; flex-wrap:wrap}
+  .brand{display:flex; align-items:center; gap:10px; min-width:0}
+  .brand img{width:44px; height:44px; border-radius:50%; border:1px solid rgba(201,162,74,.55); background:#07121f}
+  .brand strong{display:block; font-size:1.02rem; line-height:1.35}
+  .brand small{display:block; color:#c8d6e2; font-size:.78rem}
+  .top a.back{color:var(--gold-soft); text-decoration:none; font-size:.86rem; border:1px solid rgba(201,162,74,.5); padding:6px 12px; border-radius:999px; white-space:nowrap}
+  .top a.back:hover{background:rgba(201,162,74,.14)}
+  .hero{background:linear-gradient(180deg,#0b2237 0%,#123452 100%); color:#fff; padding:30px 0 34px; border-bottom:1px solid rgba(201,162,74,.25)}
+  .hero .inner{max-width:720px; margin:0 auto; padding:0 16px}
+  .eyebrow{color:var(--gold-soft); font-size:.82rem; letter-spacing:.4px; margin:0 0 6px}
+  .hero h1{margin:0; font-size:1.9rem; line-height:1.35}
+  .hero p.sub{margin:10px 0 0; color:#d7e3ee; font-size:1rem}
+  .card{background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:20px; margin:20px 0; box-shadow:0 8px 24px rgba(16,32,48,.06)}
+  .pills{display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 0}
+  .pill{background:#eef3f7; color:#1d3b57; border:1px solid #dbe6ef; border-radius:999px; padding:5px 12px; font-size:.84rem}
+  .btn{display:block; width:100%; border:0; border-radius:14px; padding:15px 18px; font:inherit; font-weight:700; cursor:pointer; text-align:center; text-decoration:none}
+  .btn-gold{background:var(--gold); color:#20180a}
+  .btn-gold:hover{background:#d8b25c}
+  .btn-navy{background:var(--navy); color:#fff}
+  .btn-navy:hover{background:#16405f}
+  .btn-ghost{background:#fff; color:var(--navy); border:1px solid #cfd9e2}
+  .btn-ghost:hover{background:#f2f6f9}
+  .btn[disabled]{opacity:.45; cursor:not-allowed}
+  .stack>*+*{margin-top:10px}
+  .stage-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 12px}
+  .stage-num{font-size:.86rem; color:var(--muted)}
+  .stage-title{margin:0; font-size:1.24rem; line-height:1.5}
+  .player{position:relative; width:100%; aspect-ratio:16/9; background:#000; border-radius:14px; overflow:hidden; border:1px solid #0b2237}
+  .player iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+  .choices{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px}
+  @media (max-width:560px){ .choices{grid-template-columns:1fr} .hero h1{font-size:1.55rem} }
+  .choice{border:1.5px solid #cfd9e2; background:#fff; border-radius:14px; padding:14px 16px; font:inherit; font-weight:700; color:var(--navy); cursor:pointer; text-align:center}
+  .choice:hover:not([disabled]){border-color:var(--gold); background:#fffaf0}
+  .choice[disabled]{opacity:.5; cursor:not-allowed}
+  .choice small{display:block; font-weight:400; font-size:.8rem; color:var(--muted); margin-top:2px}
+  .wait{margin:14px 0 0; color:var(--muted); font-size:.9rem; text-align:center}
+  .skip{display:block; margin:12px auto 0; background:none; border:0; color:#6b7c8c; text-decoration:underline; font:inherit; font-size:.85rem; cursor:pointer}
+  .note{margin:18px 0 0; color:var(--muted); font-size:.82rem; text-align:center}
+  .badge{display:inline-block; border-radius:999px; padding:3px 10px; font-size:.78rem; font-weight:700}
+  .badge-end{background:#eaf3ee; color:#1f6b50; border:1px solid #cfe4da}
+  footer.site{background:#0b2237; color:#c8d6e2; padding:22px 0; margin-top:10px; font-size:.85rem}
+  footer.site .inner{max-width:720px; margin:0 auto; padding:0 16px; display:flex; gap:10px; justify-content:space-between; flex-wrap:wrap}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="inner">
+    <div class="brand">
+      <img src="https://hazem-moussa.eu.cc/brand/logo-96.webp" alt="Hazem Moussa" width="44" height="44">
+      <span><strong>شيء ما في الملف</strong><small>سبعة أيام قبل التفتيش — لعبة اختيارات</small></span>
+    </div>
+    <a class="back" href="../">رجوع لأدوات HR</a>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<footer class="site">
+  <div class="inner">
+    <span>لعبة تعليمية — المواد من قانون العمل 14/2025 والتأمينات 148/2019. السيناريو خيالي.</span>
+    <span>Hazem Moussa — HR &amp; Payroll Hub</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var STATIONS = {
+    s1: {n: 1, title: "الإخطار وصل", video: "TguqKq9NXs4", a: {label: "جرد كامل لكل الملفات من النهاردة", hint: "مش بيقفل حاجة. بيديك قايمة بكل اللي مفتوح.", next: "s2"}, b: {label: "تبدأ بالعقود والتأمينات بس", hint: "بيقفل العقود والتأمينات. ويفضل مفتوح: الملفات والباقي.", next: "s3"}},
+    s2: {n: 2, title: "العقد على نسخة واحدة", video: "K_927xmnHRM", a: {label: "تحرر 4 نسخ وتودعهم النهاردة", hint: "بيقفل العقد. ويفضل مفتوح: الاختبار والملفات والوقت.", next: "s4"}, b: {label: "نسخة للعامل والباقي بعد التفتيش", hint: "مش بيقفل العقد. العقد والاختبار والملفات بيفضلوا مفتوحين.", next: "s5"}},
+    s3: {n: 3, title: "عقد مش مكتوب", video: "5NrGsIjOvY4", a: {label: "تحرر عقد وتودع 4 نسخ قبل التفتيش", hint: "بيقفل العقد. ويفضل مفتوح: الملفات والساعات والأجور.", next: "s6"}, b: {label: "تسيبها لحد ما التفتيش يعدي", hint: "مش بيقفل العقد. العقد والملفات والساعات بيفضلوا مفتوحين.", next: "s7"}},
+    s4: {n: 4, title: "تحت الاختبار 6 شهور", video: "fPEX_jCiLac", a: {label: "تعدل البند وتثبت التعيين", hint: "بيقفل الاختبار. ويفضل مفتوح: الملفات والتأمين.", next: "s8"}, b: {label: "تسيبها 6 شهور", hint: "مش بيقفل الاختبار. الاختبار والملفات والتأمين بيفضلوا مفتوحين.", next: "s9"}},
+    s5: {n: 5, title: "الاختبار والملفات في يوم واحد", video: "u4gp7oTjhQo", a: {label: "تبدأ بالاختبار وتصلحه، والملفات تفضل ناقصة", hint: "بيقفل الاختبار. ويفضل مفتوح: الملفات.", next: "s10"}, b: {label: "تبدأ بالملفات وتصلحها، والاختبار يفضل 6 شهور", hint: "بيقفل الملفات. ويفضل مفتوح: الاختبار.", next: "s11"}},
+    s6: {n: 6, title: "12 ملف ناقص", video: "LMPoD34bXaE", a: {label: "تعيد بناء الملفات من الأصل", hint: "بيقفل الملفات. ويفضل مفتوح: الساعات والأجور.", next: "s12"}, b: {label: "ملفات شكلية بالبيانات الأساسية", hint: "بيقفل شكل الملفات بس. الساعات والأجور بيفضلوا مفتوحين، والملف ناقص من جوه.", next: "s13"}},
+    s7: {n: 7, title: "الملفات اللي اتأجلت", video: "81nByqh4b10", a: {label: "تكمل الملفات وتعيد بناءها", hint: "بيقفل الملفات. ويفضل مفتوح: العقد والساعات والأجور.", next: "s14"}, b: {label: "تسيبها وتظبط الورق السطحي", hint: "بيقفل الشكل بس. العقد والملفات والساعات بيفضلوا مفتوحين.", next: "s15"}},
+    s8: {n: 8, title: "عامل جديد لسه مش متأمن", video: "Eytf9H8oo5c", a: {label: "استمارة على الأجر الحقيقي في الميعاد", hint: "بيقفل التأمين في ميعاده. ومفيش حاجة بتفضل مفتوحة.", next: "e1"}, b: {label: "تأجيل استمارة التأمين لبعد التفتيش", hint: "مش بيقفل التأمين. التأمين بيفضل مفتوح، والمفتش بيسجله.", next: "e2"}},
+    s9: {n: 9, title: "التأمين على أجر أقل", video: "2tomnP1tIx4", a: {label: "ترفض وتأمن على الأجر الحقيقي", hint: "بيقفل التأمين صح. ويفضل مفتوح: بند الاختبار.", next: "e3"}, b: {label: "تنفذ طلب المدير", hint: "مش بيقفل التأمين. التأمين والاختبار بيفضلوا مفتوحين.", next: "e4"}},
+    s10: {n: 10, title: "رصيد إجازات 3 سنين", video: "YVINChpyE3c", a: {label: "تسوية الرصيد وتوثيقه", hint: "بيقفل الرصيد. ويفضل مفتوح: العقد والملفات.", next: "e5"}, b: {label: "تنازل موقّع من العمال", hint: "بيقفل الرصيد على الورق بس. العقد والملفات بيفضلوا مفتوحين.", next: "e6"}},
+    s11: {n: 11, title: "إجازة وضع", video: "9waPJwanxXA", a: {label: "تثبت الإجازة وتغطي شغلها مؤقت", hint: "بيقفل الإجازة. ويفضل مفتوح: العقد والاختبار.", next: "e7"}, b: {label: "تنفذ رغبة المدير", hint: "مش بيقفل الإجازة. الإجازة والعقد والاختبار بيفضلوا مفتوحين.", next: "e8"}},
+    s12: {n: 12, title: "9 ساعات وسبت شغل", video: "FspTMh6BNB8", a: {label: "8 ساعات وجدول معلق وإخطار بالإضافي", hint: "بيقفل الساعات. ومفيش حاجة بتفضل مفتوحة.", next: "e9"}, b: {label: "جدول شكلي والواقع زي ما هو", hint: "بيقفل الجدول على الورق بس. الساعات بتفضل مفتوحة.", next: "e10"}},
+    s13: {n: 13, title: "خصم 3 أيام من غير تحقيق", video: "BUpFYmaRB1M", a: {label: "توقف الخصم وتحقيق وتحديث اللائحة", hint: "بيقفل الخصم. ويفضل مفتوح: الملفات الشكلية.", next: "e11"}, b: {label: "تسيب الخصم وتظبط لائحة جديدة بأثر رجعي", hint: "بيقفل الخصم بورقة قديمة. الملفات الشكلية بتفضل مفتوحة.", next: "e12"}},
+    s14: {n: 14, title: "أجور كاش من غير قسائم", video: "Nq7pCxPIAYw", a: {label: "كشوف وقسائم ورفع الأجور للحد الأدنى المعلن", hint: "بيقفل الأجور. ويفضل مفتوح: العقد والملفات.", next: "e13"}, b: {label: "كشوف متأخرة بمبالغ أقل من المدفوع", hint: "مش بيقفل الأجور. الأجور والعقد والملفات بيفضلوا مفتوحين.", next: "e14"}},
+    s15: {n: 15, title: "المفتش على الباب", video: "-u5adWBMIEs", a: {label: "تسهّل وتقدم كل المستندات", hint: "مش بيقفل حاجة. بيقدم الورق زي ما هو، والمفتش بيسجل اللي ناقص.", next: "e15"}, b: {label: "تأجل المستندات وتقول المدير مش موجود", hint: "بيقفل الباب. ونقص الورق بيتحول لتعطيل.", next: "e16"}}
+  };
+
+  var ENDINGS = {
+    e1:  {n: 1,  title: "تفتيش نظيف",                    video: "MwyJD5YrabY", pair: "e2"},
+    e2:  {n: 2,  title: "تأمين متأخر",                   video: "dkJZ0HBvGjs", pair: "e1"},
+    e3:  {n: 3,  title: "اختبار طويل",                   video: "FsVjLkbsR-Q", pair: "e4"},
+    e4:  {n: 4,  title: "تأمين على ورق",                 video: "cuIO4FA-y6Q", pair: "e3"},
+    e5:  {n: 5,  title: "نسخة ناقصة",                    video: "b3B5E6JC7uQ", pair: "e6"},
+    e6:  {n: 6,  title: "رصيد مش مسوّى",                 video: "TuxyB9_YKR4", pair: "e5"},
+    e7:  {n: 7,  title: "اختبار وملفات",                 video: "dvDmJ4angnU", pair: "e8"},
+    e8:  {n: 8,  title: "إجازة وضع في العاصفة",          video: "oYoW5f3tB_E", pair: "e7"},
+    e9:  {n: 9,  title: "بداية متأخرة ونهاية نضيفة",      video: "KGrRdORKk4A", pair: "e10"},
+    e10: {n: 10, title: "تسع ساعات",                     video: "-YwoluDELiA", pair: "e9"},
+    e11: {n: 11, title: "ملفات شكلية",                   video: "w9mxiAzhRgU", pair: "e12"},
+    e12: {n: 12, title: "لائحة بأثر رجعي",               video: "SMIgCvwUAHI", pair: "e11"},
+    e13: {n: 13, title: "ورق متأخر",                     video: "KJBCdz1vquU", pair: "e14"},
+    e14: {n: 14, title: "أجور على الورق",                video: "7SfUPVxDED8", pair: "e13"},
+    e15: {n: 15, title: "التفتيش بيعدي",                 video: "upsvKOlOKyw", pair: "e16"},
+    e16: {n: 16, title: "الباب المقفول",                 video: "FnbzdKf8sbY", pair: "e15"}
+  };
+
+  var app = document.getElementById("app");
+  var player = null;
+  var apiReady = false;
+  var pendingVideo = null;
+  var current = null;      // station or ending key
+  var choicesUnlocked = false;
+  var skipTimer = null;
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;"}[c]; }); }
+
+  function youtubeUrl(id) { return "https://youtu.be/" + id; }
+
+  /* ---------- start screen ---------- */
+  function renderStart() {
+    destroyPlayer();
+    current = null;
+    app.innerHTML =
+      '<section class="card">' +
+        '<p class="eyebrow">لعبة اختيارات في شئون العاملين</p>' +
+        '<h2 class="stage-title" style="margin-top:4px">سبعة أيام قبل التفتيش</h2>' +
+        '<p>إنت مسؤول شئون العاملين في شركة 45 عامل. الأحد الصبح جالك إخطار بتفتيش من مديرية العمل بعد أسبوع.</p>' +
+        '<p>كل محطة فيديو: بيتعرض الموقف، وبعد ما الفيديو يخلص بتختار واحد من قرارين. كل قرار بيوديك لمحطة تانية أو لنهاية مختلفة.</p>' +
+        '<div class="pills"><span class="pill">15 محطة</span><span class="pill">16 نهاية</span><span class="pill">فيديو لكل محطة ونهاية</span></div>' +
+        '<div class="stack" style="margin-top:18px">' +
+          '<button class="btn btn-gold" id="startBtn" type="button">ابدأ اللعبة</button>' +
+        '</div>' +
+        '<p class="note">المواد من قانون العمل 14/2025 والتأمينات 148/2019. السيناريو خيالي.</p>' +
+      '</section>';
+    document.getElementById("startBtn").onclick = function () { go("s1"); };
+  }
+
+  /* ---------- station / ending screen ---------- */
+  function renderScene(key) {
+    current = key;
+    var isEnding = key.charAt(0) === "e";
+    var item = isEnding ? ENDINGS[key] : STATIONS[key];
+    choicesUnlocked = false;
+
+    var head =
+      '<div class="stage-head">' +
+        '<div>' +
+          '<div class="stage-num">' + (isEnding ? "النهاية " + item.n + " من 16" : "المحطة " + item.n + " من 15") + '</div>' +
+          '<h2 class="stage-title">' + esc(item.title) + '</h2>' +
+        '</div>' +
+        (isEnding ? '<span class="badge badge-end">نهاية</span>' : '') +
+      '</div>';
+
+    var actions;
+    if (isEnding) {
+      var pair = ENDINGS[item.pair];
+      actions =
+        '<div class="choices" style="grid-template-columns:1fr">' +
+          '<button class="choice" id="choiceA" type="button" disabled>العب تاني<small>من المحطة الأولى</small></button>' +
+          '<button class="choice" id="choiceB" type="button" disabled>شوف النهاية التانية<small>' + esc(pair.title) + '</small></button>' +
+        '</div>';
+    } else {
+      actions =
+        '<div class="choices">' +
+          '<button class="choice" id="choiceA" type="button" disabled>' + esc(item.a.label) + '<small>' + esc(item.a.hint) + '</small></button>' +
+          '<button class="choice" id="choiceB" type="button" disabled>' + esc(item.b.label) + '<small>' + esc(item.b.hint) + '</small></button>' +
+        '</div>';
+    }
+
+    app.innerHTML =
+      '<section class="card">' +
+        head +
+        '<div class="player"><div id="player"></div></div>' +
+        '<p class="wait" id="waitNote">الاختيارين هيتفعّلوا بعد ما الفيديو يخلص.</p>' +
+        actions +
+        '<button class="skip hidden" id="skipBtn" type="button">لو الفيديو مش بيفتح عندك، اضغط هنا لتفعيل الاختيارين</button>' +
+        '<p class="note">المواد من قانون العمل 14/2025 والتأمينات 148/2019. السيناريو خيالي.</p>' +
+      '</section>' +
+      '<section class="card" style="padding:14px 18px"><a class="btn btn-ghost" href="' + youtubeUrl(item.video) + '" target="_blank" rel="noopener noreferrer">شوف الفيديو على يوتيوب</a></section>';
+
+    document.getElementById("choiceA").onclick = function () {
+      if (!choicesUnlocked) return;
+      if (isEnding) { go("s1"); return; }
+      go(item.a.next);
+    };
+    document.getElementById("choiceB").onclick = function () {
+      if (!choicesUnlocked) return;
+      if (isEnding) { go(item.pair); return; }
+      go(item.b.next);
+    };
+    document.getElementById("skipBtn").onclick = function () { unlock("الفيديو ما اتشغّلش. اختار لما تكون جاهز."); };
+
+    mountPlayer(item.video);
+    window.scrollTo(0, 0);
+  }
+
+  function unlock(message) {
+    if (choicesUnlocked) return;
+    choicesUnlocked = true;
+    ["choiceA", "choiceB"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.disabled = false;
+    });
+    var wait = document.getElementById("waitNote");
+    if (wait) wait.textContent = message || "الفيديو خلص — اختار دلوقتي.";
+    var skip = document.getElementById("skipBtn");
+    if (skip) skip.classList.add("hidden");
+    if (skipTimer) { clearTimeout(skipTimer); skipTimer = null; }
+  }
+
+  /* ---------- youtube ---------- */
+  function destroyPlayer() {
+    if (skipTimer) { clearTimeout(skipTimer); skipTimer = null; }
+    if (player && player.destroy) { try { player.destroy(); } catch (e) {} }
+    player = null;
+  }
+
+  function mountPlayer(videoId) {
+    destroyPlayer();
+    if (!apiReady) { pendingVideo = videoId; return; }
+    player = new YT.Player("player", {
+      videoId: videoId,
+      playerVars: { rel: 0, playsinline: 1, modestbranding: 1, origin: location.origin },
+      events: {
+        onStateChange: function (ev) { if (ev.data === 0) unlock(); },
+        onError: function () { unlock("الفيديو مش متاح للتشغيل هنا — تقدر تفتحه على يوتيوب من تحت، والاختيارين اتفعّلوا."); }
+      }
+    });
+    skipTimer = setTimeout(function () {
+      var skip = document.getElementById("skipBtn");
+      if (skip && !choicesUnlocked) skip.classList.remove("hidden");
+    }, 12000);
+  }
+
+  window.onYouTubeIframeAPIReady = function () {
+    apiReady = true;
+    if (pendingVideo) { var v = pendingVideo; pendingVideo = null; mountPlayer(v); }
+  };
+
+  function go(key) { renderScene(key); }
+
+  renderStart();
+})();
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
