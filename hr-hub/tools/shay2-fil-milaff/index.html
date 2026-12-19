@@ -134,7 +134,9 @@
   var pendingVideo = null;
   var current = null;      // station or ending key
   var choicesUnlocked = false;
-  var skipTimer = null;
+  var playing = false;
+  var playWatchdog = null;
+  var apiWatchdog = null;
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;"}[c]; }); }
 
@@ -165,6 +167,8 @@
     var isEnding = key.charAt(0) === "e";
     var item = isEnding ? ENDINGS[key] : STATIONS[key];
     choicesUnlocked = false;
+    playing = false;
+    clearTimers();
 
     var head =
       '<div class="stage-head">' +
@@ -227,37 +231,74 @@
     });
     var wait = document.getElementById("waitNote");
     if (wait) wait.textContent = message || "الفيديو خلص — اختار دلوقتي.";
+    hideFallback();
+    clearTimers();
+  }
+
+  function clearTimers() {
+    if (playWatchdog) { clearTimeout(playWatchdog); playWatchdog = null; }
+    if (apiWatchdog) { clearTimeout(apiWatchdog); apiWatchdog = null; }
+  }
+
+  function showFallback(message) {
+    var skip = document.getElementById("skipBtn");
+    if (!skip) return;
+    if (message) skip.textContent = message;
+    skip.classList.remove("hidden");
+  }
+
+  function hideFallback() {
     var skip = document.getElementById("skipBtn");
     if (skip) skip.classList.add("hidden");
-    if (skipTimer) { clearTimeout(skipTimer); skipTimer = null; }
   }
 
   /* ---------- youtube ---------- */
   function destroyPlayer() {
-    if (skipTimer) { clearTimeout(skipTimer); skipTimer = null; }
+    clearTimers();
     if (player && player.destroy) { try { player.destroy(); } catch (e) {} }
     player = null;
   }
 
   function mountPlayer(videoId) {
     destroyPlayer();
+
+    /* مؤقت مستقل عن تحميل الـAPI: لو المشغّل ما اتحمّلش خالص، بيظهر بديل واضح بدل ما الاختيارين يقفلوا للأبد */
+    apiWatchdog = setTimeout(function () {
+      if (!apiReady && !choicesUnlocked) {
+        showFallback("المشغّل مش قادر يحمّل عندك. تقدر تفتح الفيديو على يوتيوب من تحت، أو تفعّل الاختيارين وتكمل.");
+      }
+    }, 8000);
+
+    /* مؤقت التشغيل: لو الفيديو ما بدأش خلال 15 ثانية، بيظهر لينك بديل — وأول ما التشغيل يبدأ بيتشال */
+    playWatchdog = setTimeout(function () {
+      if (!playing && !choicesUnlocked) {
+        showFallback("الفيديو مش بيبدأ عندك؟ تقدر تفعّل الاختيارين من هنا وتكمل.");
+      }
+    }, 15000);
+
     if (!apiReady) { pendingVideo = videoId; return; }
+
     player = new YT.Player("player", {
       videoId: videoId,
       playerVars: { rel: 0, playsinline: 1, modestbranding: 1, origin: location.origin },
       events: {
-        onStateChange: function (ev) { if (ev.data === 0) unlock(); },
+        onStateChange: function (ev) {
+          if (ev.data === 1) {            /* PLAYING: الفيديو شغال — مفيش fallback، والاختيارين لسه مقفولين */
+            playing = true;
+            if (playWatchdog) { clearTimeout(playWatchdog); playWatchdog = null; }
+            hideFallback();
+            return;
+          }
+          if (ev.data === 0) { unlock(); } /* ENDED: الفيديو خلص */
+        },
         onError: function () { unlock("الفيديو مش متاح للتشغيل هنا — تقدر تفتحه على يوتيوب من تحت، والاختيارين اتفعّلوا."); }
       }
     });
-    skipTimer = setTimeout(function () {
-      var skip = document.getElementById("skipBtn");
-      if (skip && !choicesUnlocked) skip.classList.remove("hidden");
-    }, 12000);
   }
 
   window.onYouTubeIframeAPIReady = function () {
     apiReady = true;
+    if (apiWatchdog) { clearTimeout(apiWatchdog); apiWatchdog = null; }
     if (pendingVideo) { var v = pendingVideo; pendingVideo = null; mountPlayer(v); }
   };
 
