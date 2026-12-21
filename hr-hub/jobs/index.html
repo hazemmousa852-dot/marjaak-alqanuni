@@ -24,6 +24,17 @@
   <title>وظائف وفرص عمل | حازم موسى</title>
   <link rel="stylesheet" href="../styles.css?v=20261101-contact">
   <link rel="stylesheet" href="../subpages.css?v=20261022">
+  <style>
+    /* صفحة الوظائف: قسم «من أين تبدأ؟» بمسارين واضحين */
+    .job-paths-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 18px; }
+    .job-paths-grid .cta-panel { grid-template-columns: 1fr; padding: clamp(26px, 3.4vw, 42px); }
+    .job-paths-grid .cta-panel h2 { font-size: clamp(23px, 2.7vw, 33px); }
+    .job-path-kicker { margin: 0 0 7px; font-size: .86rem; font-weight: 700; color: var(--gold); }
+    .job-paths-grid .cta-panel > div { display: flex; flex-direction: column; height: 100%; }
+    .job-path-stat { margin: 14px 0 0; font-weight: 700; color: var(--text); }
+    .job-path-actions { margin: auto 0 0; padding-top: 22px; }
+    @media (max-width: 860px) { .job-paths-grid { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body data-page="jobs">
   <a class="skip-link" href="#main" data-i18n="skip">انتقل إلى المحتوى</a>
@@ -31,10 +42,10 @@
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="../" aria-label="Hazem Moussa — HR & Payroll Hub"><img class="brand-logo" src="https://hazem-moussa.eu.cc/brand/logo-nav-96.webp?v=20261102-speed" width="46" height="46" alt="Hazem Moussa" decoding="async"><span class="brand-copy"><strong>Hazem Moussa</strong><small>HR &amp; Payroll Hub</small><span data-i18n="brandLine">معًا نحو بيئات عمل أفضل</span></span></a>
-      <nav class="desktop-nav" aria-label="التنقل الرئيسي" data-i18n-aria="navLabel"><a href="../gallery/" data-copy-ar="معرض الصور" data-copy-en="Photo gallery">معرض الصور</a><a href="../" data-i18n="navHome">الرئيسية</a><a href="../about/" data-i18n="navAbout">من أنا</a><a href="../tools/" data-i18n="navTools">الأدوات</a><a href="../training/" data-i18n="navKnowledge">التدريب</a><a href="../videos/" data-i18n="navVideos">فيديوهات مجانية</a><a class="active" href="./" data-i18n="navJobs">الوظائف</a></nav>
+      <nav class="desktop-nav" aria-label="التنقل الرئيسي" data-i18n-aria="navLabel"><a href="../gallery/" data-copy-ar="معرض الصور" data-copy-en="Photo gallery">معرض الصور</a><a href="../" data-i18n="navHome">الرئيسية</a><a href="../about/" data-i18n="navAbout">من أنا</a><a href="../tools/" data-i18n="navTools">الأدوات</a><a href="../training/" data-i18n="navKnowledge">التدريب</a><a href="../videos/" data-i18n="navVideos">فيديوهات مجانية</a><a class="active" href="./" data-i18n="navJobs">الوظائف والتوظيف</a></nav>
       <div class="header-actions"><a class="round-button search-jump" href="../tools/" aria-label="ابحث في الأدوات" data-i18n-aria="searchToolsAria"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg></a><button class="round-button theme-toggle" type="button" aria-label="تفعيل الوضع الفاتح" data-i18n-aria="themeAria" data-theme-toggle><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.3A8.5 8.5 0 0 1 8.7 4 8.5 8.5 0 1 0 20 15.3Z"></path></svg><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button><button class="language-toggle" type="button" aria-label="Switch to English">EN</button><a class="contact-button" href="../contact/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-8-8 18-2-7-8-3Z"></path><path d="m11 14 4-4"></path></svg><span data-i18n="contactNow">تواصل الآن</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="فتح القائمة" data-i18n-aria="menuAria"><span></span><span></span><span></span></button></div>
     </div>
-    <nav class="mobile-nav" id="mobileNav" aria-label="قائمة الهاتف" data-i18n-aria="mobileNavLabel" hidden><a href="../gallery/" data-copy-ar="معرض الصور" data-copy-en="Photo gallery">معرض الصور</a><a href="../" data-i18n="navHome">الرئيسية</a><a href="../about/" data-i18n="navAbout">من أنا</a><a href="../tools/" data-i18n="navTools">الأدوات</a><a href="../training/" data-i18n="navKnowledge">التدريب</a><a href="../videos/" data-i18n="navVideos">فيديوهات مجانية</a><a href="./" data-i18n="navJobs">الوظائف</a><a href="../../" data-i18n="navLegal">مرجعك القانوني</a><a href="../contact/" data-i18n="navContact">تواصل معي</a><div class="mobile-nav-utilities"><button class="mobile-theme-button" type="button" aria-label="تفعيل الوضع الفاتح" data-i18n-aria="themeAria" data-theme-toggle><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.3A8.5 8.5 0 0 1 8.7 4 8.5 8.5 0 1 0 20 15.3Z"></path></svg><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span data-i18n="themeControl">تغيير المظهر</span></button><a class="mobile-whatsapp-button" href="https://wa.me/201030006087" target="_blank" rel="noopener noreferrer" data-whatsapp-link><span data-i18n="mobileWhatsapp">تواصل عبر واتساب</span></a></div></nav>
+    <nav class="mobile-nav" id="mobileNav" aria-label="قائمة الهاتف" data-i18n-aria="mobileNavLabel" hidden><a href="../gallery/" data-copy-ar="معرض الصور" data-copy-en="Photo gallery">معرض الصور</a><a href="../" data-i18n="navHome">الرئيسية</a><a href="../about/" data-i18n="navAbout">من أنا</a><a href="../tools/" data-i18n="navTools">الأدوات</a><a href="../training/" data-i18n="navKnowledge">التدريب</a><a href="../videos/" data-i18n="navVideos">فيديوهات مجانية</a><a href="./" data-i18n="navJobs">الوظائف والتوظيف</a><a href="../../" data-i18n="navLegal">مرجعك القانوني</a><a href="../contact/" data-i18n="navContact">تواصل معي</a><div class="mobile-nav-utilities"><button class="mobile-theme-button" type="button" aria-label="تفعيل الوضع الفاتح" data-i18n-aria="themeAria" data-theme-toggle><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.3A8.5 8.5 0 0 1 8.7 4 8.5 8.5 0 1 0 20 15.3Z"></path></svg><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span data-i18n="themeControl">تغيير المظهر</span></button><a class="mobile-whatsapp-button" href="https://wa.me/201030006087" target="_blank" rel="noopener noreferrer" data-whatsapp-link><span data-i18n="mobileWhatsapp">تواصل عبر واتساب</span></a></div></nav>
   </header>
 
   <main class="page-main" id="main">
@@ -43,14 +54,27 @@
       <div class="jobs-visual" aria-hidden="true"><div class="jobs-board"><div class="jobs-board-head"><span><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"></path></svg></span>Selected Opportunities</div><div class="job-row"><div class="job-row-lines"><i></i><i></i></div><span></span></div><div class="job-row"><div class="job-row-lines"><i></i><i></i></div><span></span></div><div class="job-row"><div class="job-row-lines"><i></i><i></i></div><span></span></div></div></div>
     </div></section>
 
-    <section class="page-section" id="candidate-search" aria-labelledby="candidateSearchTitle">
-      <div class="shell cta-panel">
-        <div>
-          <h2 id="candidateSearchTitle" data-copy-ar="البحث عن مرشحين" data-copy-en="Find candidates">البحث عن مرشحين</h2>
-          <p data-copy-ar="ابحث في بنك السير الذاتية حسب المسمى الوظيفي أو التخصص والمستوى والمحافظة." data-copy-en="Search the CV bank by job title or specialty, level, and location.">ابحث في بنك السير الذاتية حسب المسمى الوظيفي أو التخصص والمستوى والمحافظة.</p>
-        </div>
-        <div class="jobs-cta-actions">
-          <a class="primary-cta" href="../cv-search/#search" data-copy-ar="ابحث عن مرشحين" data-copy-en="Search candidates">ابحث عن مرشحين</a>
+    <section class="page-section" id="start-here" aria-label="من أين تبدأ؟">
+      <div class="shell">
+        <p class="eyebrow" data-copy-ar="من أين تبدأ؟" data-copy-en="Where to start">من أين تبدأ؟</p>
+        <div class="job-paths-grid">
+          <article class="cta-panel">
+            <div>
+              <p class="job-path-kicker" data-copy-ar="للباحث عن شغل" data-copy-en="For job seekers">للباحث عن شغل</p>
+              <h2 data-copy-ar="بتبحث عن شغل؟" data-copy-en="Looking for a job?">بتبحث عن شغل؟</h2>
+              <p data-copy-ar="تابع صفحة الوظائف على Facebook: إعلانات مختارة ببيانات واضحة وطريقة تقديم مباشرة لكل فرصة." data-copy-en="Follow the jobs page on Facebook: selected openings with clear details and a direct application route for each one.">تابع صفحة الوظائف على Facebook: إعلانات مختارة ببيانات واضحة وطريقة تقديم مباشرة لكل فرصة.</p>
+              <p class="job-path-actions"><a class="primary-cta" href="https://www.facebook.com/will.help.you.to.work" target="_blank" rel="noopener noreferrer" data-copy-ar="تابع صفحة الوظائف" data-copy-en="Follow the jobs page">تابع صفحة الوظائف</a></p>
+            </div>
+          </article>
+          <article class="cta-panel" id="candidate-search">
+            <div>
+              <p class="job-path-kicker" data-copy-ar="للباحث عن موظف" data-copy-en="For employers">للباحث عن موظف</p>
+              <h2 data-copy-ar="بتبحث عن موظف؟" data-copy-en="Looking to hire?">بتبحث عن موظف؟</h2>
+              <p data-copy-ar="ابحث في بنك السير الذاتية حسب الوظيفة والمحافظة والمستوى، وافتح السيرة اللي تناسبك." data-copy-en="Search the CV bank by job, governorate and level, then open the CV that fits.">ابحث في بنك السير الذاتية حسب الوظيفة والمحافظة والمستوى، وافتح السيرة اللي تناسبك.</p>
+              <p class="job-path-stat" data-copy-ar="١٨٥٤ سيرة ذاتية — بحث بالوظيفة والمحافظة والمستوى" data-copy-en="1,854 CVs — search by job, governorate and level">١٨٥٤ سيرة ذاتية — بحث بالوظيفة والمحافظة والمستوى</p>
+              <p class="job-path-actions"><a class="primary-cta" href="../cv-search/#search" data-copy-ar="ابحث عن مرشحين" data-copy-en="Search candidates">ابحث عن مرشحين</a></p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
