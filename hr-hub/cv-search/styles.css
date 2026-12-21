@@ -4,3 +4,8 @@
 .source-note{font-size:.78rem;line-height:1.8;color:#b3c5cd;border-top:1px solid #294555;padding-top:10px}.archive-note{max-width:80ch;margin:10px 0 20px}.card h3{overflow-wrap:anywhere}
 
 .card h3.masked-name{color:var(--muted);letter-spacing:2px}
+/* hm-brand-logo 20261221 */
+.brand{display:flex;align-items:center;gap:12px}
+.brand .brand-logo{width:40px;height:40px;border-radius:50%;flex:0 0 auto;background:#071827;border:1px solid #c8a36566}
+.brand .brand-name{display:block;color:inherit;font-size:inherit;letter-spacing:normal;direction:inherit;line-height:1.6}
+@media(max-width:720px){.brand .brand-logo{width:34px;height:34px}}
