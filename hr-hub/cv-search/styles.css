@@ -2,3 +2,5 @@
 .registration-fields{min-inline-size:0;margin:0;padding:0;border:0}
 
 .source-note{font-size:.78rem;line-height:1.8;color:#b3c5cd;border-top:1px solid #294555;padding-top:10px}.archive-note{max-width:80ch;margin:10px 0 20px}.card h3{overflow-wrap:anywhere}
+
+.card h3.masked-name{color:var(--muted);letter-spacing:2px}
