@@ -7,6 +7,18 @@
   "start_url": "./",
   "display": "standalone",
   "background_color": "#fbfaf6",
-  "theme_color": "#143f38"
+  "theme_color": "#143f38",
+  "icons": [
+    {
+      "src": "https://hazem-moussa.eu.cc/brand/logo-192.webp",
+      "sizes": "192x192",
+      "type": "image/webp"
+    },
+    {
+      "src": "https://hazem-moussa.eu.cc/brand/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
-
