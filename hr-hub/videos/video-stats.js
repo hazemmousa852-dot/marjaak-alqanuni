@@ -16,7 +16,7 @@
 */
 (function () {
   var stats = {
-    updated: '2026-12-20',
+    updated: '2026-12-21',
     source: 'https://www.youtube.com/@hazemmosa/playlists',
     playlists: {
       'PLKQQ2bHv89gQ': { ar: 'شئون عاملين', en: 'Personnel Affairs', count: 5 },
@@ -28,7 +28,7 @@
       'PLMuBA6OLWhDw': { ar: 'شرح نماذج التأمينات', en: 'Social Insurance Forms Explained', count: 75 },
       'PLcEECbiKwLCM': { ar: 'قانون العمل والتأمينات', en: 'Labor Law and Insurance', count: 11 },
       'PLa1qAswKiIOI': { ar: 'ضريبة المرتبات', en: 'Payroll Tax', count: 3 },
-      'PLBd8COSotTi8': { ar: 'Excel For HR', en: 'Excel For HR', count: 142 }
+      'PLBd8COSotTi8': { ar: 'Excel For HR', en: 'Excel For HR', count: 154 }
     }
   };
 
