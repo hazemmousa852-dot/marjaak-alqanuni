@@ -25,7 +25,7 @@
     #hm-unified-header .hm-unified-inner {width:min(1240px,calc(100% - 40px));min-height:88px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;direction:rtl}
     #hm-unified-header a {text-decoration:none;color:inherit;font:inherit}
     #hm-unified-header .hm-unified-brand {display:flex;align-items:center;gap:16px;min-width:0}
-    #hm-unified-header img {display:block;width:64px;height:64px;flex:0 0 64px;object-fit:contain;border-radius:50%;border:1px solid #c8a36580;background:#071827}
+    #hm-unified-header img {display:block;width:76px;height:76px;flex:0 0 76px;object-fit:contain;border-radius:50%;border:1px solid #c8a36580;background:#071827}
     #hm-unified-header .hm-unified-copy {display:flex;flex-direction:column;gap:5px;text-align:right;direction:ltr;line-height:1.3}
     #hm-unified-header strong {display:block;color:#fff;font-family:Arial,Tahoma,sans-serif;font-size:25px;font-weight:700;white-space:nowrap}
     #hm-unified-header small {display:block;color:#c8a365;font-family:Arial,Tahoma,sans-serif;font-size:12px;letter-spacing:2.5px;white-space:nowrap}
@@ -36,7 +36,7 @@
     @media(max-width:640px) {
       #hm-unified-header .hm-unified-inner {width:calc(100% - 24px);min-height:76px;gap:10px}
       #hm-unified-header .hm-unified-brand {gap:9px}
-      #hm-unified-header img {width:48px;height:48px;flex-basis:48px}
+      #hm-unified-header img {width:56px;height:56px;flex-basis:56px}
       #hm-unified-header strong {font-size:17px}
       #hm-unified-header small {font-size:9px;letter-spacing:1.2px}
       #hm-unified-header .hm-unified-all {font-size:12px;gap:6px;padding:9px 11px;min-height:42px;border-radius:12px}
@@ -45,7 +45,7 @@
     @media(max-width:350px) {
       #hm-unified-header strong {font-size:15px}
       #hm-unified-header small {font-size:8px;letter-spacing:.7px}
-      #hm-unified-header img {width:40px;height:40px;flex-basis:40px}
+      #hm-unified-header img {width:46px;height:46px;flex-basis:46px}
       #hm-unified-header .hm-unified-all {padding:9px 8px;font-size:11px}
     }
     @media(prefers-reduced-motion:reduce) {#hm-unified-header .hm-unified-all {transition:none}}
@@ -56,7 +56,7 @@
   nav.id = 'hm-unified-header';
   nav.className = 'no-print print-hidden';
   nav.setAttribute('aria-label', 'أدوات حازم موسى للموارد البشرية');
-  nav.innerHTML = '<div class="hm-unified-inner"><a class="hm-unified-brand" href="'+hub+'" aria-label="Hazem Moussa — HR & Payroll Hub"><img src="'+logo+'" width="64" height="64" alt="شعار حازم موسى" decoding="async"><span class="hm-unified-copy"><strong>Hazem Moussa</strong><small>HR &amp; PAYROLL HUB</small></span></a><a class="hm-unified-all" href="'+hub+'"><span class="hm-unified-label">كل أدوات HR</span><span class="hm-unified-arrow" aria-hidden="true">↗</span></a></div>';
+  nav.innerHTML = '<div class="hm-unified-inner"><a class="hm-unified-brand" href="'+hub+'" aria-label="Hazem Moussa — HR & Payroll Hub"><img src="'+logo+'" width="76" height="76" alt="شعار حازم موسى" decoding="async"><span class="hm-unified-copy"><strong>Hazem Moussa</strong><small>HR &amp; PAYROLL HUB</small></span></a><a class="hm-unified-all" href="'+hub+'"><span class="hm-unified-label">كل أدوات HR</span><span class="hm-unified-arrow" aria-hidden="true">↗</span></a></div>';
   document.head.appendChild(css);
   root.setAttribute('data-hm-unified-header','1');
   body.insertBefore(nav,body.firstChild);
