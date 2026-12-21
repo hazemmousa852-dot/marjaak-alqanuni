@@ -29,7 +29,7 @@
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
  function safeCvUrl(value){try{const u=new URL(value);return u.protocol==='https:'&&['drive.google.com','docs.google.com'].includes(u.hostname)&&!u.username&&!u.password?u.href:null;}catch{return null;}}
  function safeRequestLink(value){if(!value)return true;try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password;}catch{return false;}}
- function setRows(){rows=(isDemo?demos:publicRows).map(r=>({...r,search:normalize([r.name,r.job,r.level,r.governorate,r.specialty,r.original_role_title,r.academic_specialty,...(r.role_search_terms||[])].join(' '))}));
+ function setRows(){rows=(isDemo?demos:publicRows).map(r=>({...r,search:normalize([r.job,r.level,r.governorate,r.specialty,r.original_role_title,r.academic_specialty,...(r.role_search_terms||[])].join(' '))}));
   for(const field of Object.keys(labels)){const select=$(field);select.replaceChildren(new Option(labels[field],''));for(const v of [...new Set(rows.map(r=>filterValue(r,field)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar')))select.add(new Option(v,v));select.disabled=!rows.length;}
   $('demo-notice').hidden=!isDemo;$('demo-toggle').textContent=isDemo?'العودة للدليل العام':'جرّب أمثلة خيالية';$('demo-toggle').setAttribute('aria-pressed',String(isDemo));
   $('mode-description').textContent=isDemo?'أمثلة خيالية لتجربة البحث فقط. لا تواصل ولا ملفات حقيقية.':'فهرس ملفات من أرشيف بنك حازم. البيانات مستخرجة آليًا، وتصنيف المجلد غير متحقق. ليست مراجعة مهنية أو إثباتًا لحداثة السيرة.';
