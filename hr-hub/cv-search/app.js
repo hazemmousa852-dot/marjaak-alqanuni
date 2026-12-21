@@ -15,6 +15,7 @@
  ]);
  function filterValue(row,field){
   if(field==='job')return jobCategories.get(row.job)??row.job;
+  if(field==='level'&&row.level==='أقدم')return 'مشرف';
   if(field==='level'&&/^management[,،]?$/i.test(row.level.trim()))return 'Management';
   return row[field];
  }
