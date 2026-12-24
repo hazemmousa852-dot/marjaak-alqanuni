@@ -127,8 +127,28 @@
   let activeVideo = '';
   let activeLaw = 'all';
 
+  /** 1,2,3,4 → "1–4" بدل ما نكتب كل رقم */
+  const compressNumbers = (numbers) => {
+    if (!numbers || !numbers.length) return '';
+    const sorted = [...numbers].sort((a, b) => a - b);
+    const parts = [];
+    let start = sorted[0];
+    let prev = sorted[0];
+    for (let i = 1; i <= sorted.length; i += 1) {
+      const current = sorted[i];
+      if (current === prev + 1) {
+        prev = current;
+        continue;
+      }
+      parts.push(start === prev ? String(start) : start + '–' + prev);
+      start = current;
+      prev = current;
+    }
+    return parts.join(lang() === 'ar' ? '، ' : ', ');
+  };
+
   const articleLabel = (entry) => {
-    const nums = entry.articles.length ? entry.articles.join(lang() === 'ar' ? ' و' : ', ') : '';
+    const nums = compressNumbers(entry.articles);
     if (!nums) return entry.article || '';
     return (entry.articles.length > 1 ? t('articlesMany') : t('article')) + ' ' + nums;
   };
@@ -192,7 +212,7 @@
     if (!el.tableBody) return;
     el.tableBody.innerHTML = list.map((entry) => `
       <tr>
-        <td class="mi-col-num" data-label="${escapeHtml(t('colArticle'))}">${escapeHtml(entry.articles.join('، ') || '—')}</td>
+        <td class="mi-col-num" data-label="${escapeHtml(t('colArticle'))}">${escapeHtml(compressNumbers(entry.articles) || '—')}</td>
         <td data-label="${escapeHtml(t('colTopic'))}"><span class="mi-law-badge">${escapeHtml(lawLabel(entry.law))}</span> ${escapeHtml(entry.topic)}</td>
         <td class="mi-col-ep" data-label="${escapeHtml(t('colEpisode'))}">${escapeHtml(String(entry.n))}</td>
         <td class="mi-col-link" data-label="${escapeHtml(t('colVideo'))}">
@@ -334,10 +354,16 @@
     renderStats();
     setLanguageTexts();
 
-    // ?q= بيفتح الصفحة على نتيجة جاهزة (لينك مشارَك)
+    // ?q= و ?law= بيفتحوا الصفحة على نتيجة جاهزة (لينك مشارَك)
     try {
-      const initial = new URLSearchParams(location.search).get('q');
+      const params = new URLSearchParams(location.search);
+      const initial = params.get('q');
       if (initial && el.search) el.search.value = initial;
+      const law = params.get('law');
+      if (law === 'labor' || law === 'insurance') {
+        activeLaw = law;
+        syncLawButtons();
+      }
     } catch {
       /* ignore */
     }
