@@ -36,6 +36,21 @@ const SERIES = [
   }
 ];
 
+/*
+  تصحيحات مؤقتة لحلقات عنوانها على يوتيوب لسه مش متظبط (زي الحلقات اللي
+  اتنشرت وهي مسودة). بتتطبّق بس لو العنوان مطلّعش رقم مادة، فأول ما العنوان
+  يتصلح على يوتيوب التصحيح بيتشال لوحده من غير تدخل.
+*/
+const OVERRIDES = {
+  // الحلقة 2 من سلسلة التأمينات: عنوانها الحالي «شرح قانون التأمينات ١٤٨/٢٠١٩»
+  // بدل «الحلقة 2: المادة 1 — التعريفات».
+  o06_VmHD2No: {
+    article: 'المادة 1',
+    articles: [1],
+    topic: 'المادة 1 — التعريفات (18 تعريفًا)'
+  }
+};
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const digitMap = { '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4', '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9' };
@@ -222,7 +237,17 @@ for (const config of SERIES) {
   if (!videos.length) throw new Error('مفيش فيديوهات مقروءة من القائمة ' + config.playlistId);
   const parsed = dedupe(
     videos
-      .map((v, i) => ({ ...parseEntry(v.title, i, config.law), id: v.id }))
+      .map((v, i) => {
+        const entry = { ...parseEntry(v.title, i, config.law), id: v.id };
+        const fix = OVERRIDES[v.id];
+        if (fix && entry.articles.length === 0) {
+          entry.article = fix.article;
+          entry.articles = fix.articles;
+          entry.topic = fix.topic;
+          entry.corrected = true;
+        }
+        return entry;
+      })
       .sort((a, b) => a.n - b.n)
   );
   series.push({
