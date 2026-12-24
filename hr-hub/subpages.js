@@ -71,6 +71,16 @@
   };
 
   const pages = {
+    materials: {
+      ar: {
+        materialsTitle: 'فهرس شروحات المواد | حازم موسى',
+        materialsDescription: 'فهرس قابل للبحث لشروحات مواد قانون العمل 14/2025 وقانون التأمينات 148/2019: اكتب رقم المادة أو كلمة من الموضوع ووصل لحلقة الشرح على يوتيوب في ثانية.'
+      },
+      en: {
+        materialsTitle: 'Law Article Video Index | Hazem Moussa',
+        materialsDescription: 'A searchable index of the Labor Law 14/2025 and Social Insurance 148/2019 article explainers, each linked to its video on YouTube.'
+      }
+    },
     home: {
       ar: {
         pageTitle: 'حازم موسى | HR & Payroll Hub',
