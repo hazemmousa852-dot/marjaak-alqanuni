@@ -15,7 +15,7 @@
       lawAll: 'الكل',
       lawLabor: 'قانون العمل',
       lawInsurance: 'التأمينات',
-      statusAll: '{episodes} حلقة · {articles} مادة في الفهرس',
+      statusAll: '{episodes} حلقة في الجدول · {articles} مادة برقم فريد',
       statusFound: '{count} نتيجة من {episodes} حلقة',
       article: 'المادة',
       articlesMany: 'المواد',
@@ -37,7 +37,7 @@
       lawAll: 'All',
       lawLabor: 'Labor Law',
       lawInsurance: 'Social Insurance',
-      statusAll: '{episodes} episodes · {articles} articles indexed',
+      statusAll: '{episodes} episodes in the table · {articles} unique article numbers',
       statusAllOne: '{episodes} episodes · 1 article indexed',
       statusFound: '{count} results out of {episodes} episodes',
       statusFoundOne: '1 result out of {episodes} episodes',
@@ -99,13 +99,8 @@
   const escapeHtml = (value = '') =>
     String(value).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
-  const arabicNumber = (value) => {
-    try {
-      return Number(value).toLocaleString('ar-EG', { useGrouping: false });
-    } catch {
-      return String(value);
-    }
-  };
+  // أرقام لاتينية زي باقي الموقع («279 مادة»، «16 أداة») — أوضح في القراءة
+  const arabicNumber = (value) => String(value);
 
   const lang = () => (document.documentElement.lang === 'en' ? 'en' : 'ar');
   const fmtNumber = (value) => (lang() === 'ar' ? arabicNumber(value) : String(value));
