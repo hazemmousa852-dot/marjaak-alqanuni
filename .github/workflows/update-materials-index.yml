@@ -1,0 +1,35 @@
+name: تحديث فهرس شروحات المواد
+
+on:
+  schedule:
+    - cron: '42 3 * * *' # كل يوم 03:42 UTC = 05:42 بتوقيت القاهرة
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-materials-index
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: بناء الفهرس من قوائم يوتيوب
+        run: node scripts/build-materials-index.mjs
+      - name: كوميت لو فيه تغيير
+        run: |
+          if git diff --quiet -- data/materials-index.json; then
+            echo "الفهرس مطابق — مفيش تعديل."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/materials-index.json
+          git commit -m "تحديث فهرس شروحات المواد تلقائيًا"
+          git push
