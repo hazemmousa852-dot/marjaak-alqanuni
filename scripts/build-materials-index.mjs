@@ -95,7 +95,9 @@ function collect(node, videos, tokens) {
     const lv = node.lockupViewModel;
     const id = lv.contentId;
     const title = lv?.metadata?.lockupMetadataViewModel?.title?.content || '';
-    if (id && /^[\w-]{11}$/.test(id) && title) videos.push({ id, title });
+    // ممكن الفيديو ييجي من غير عنوان (زي اللي بيتقرأ من قائمة المشاهدة
+    // لاحقًا)، فبنسجله بالـ id والعنوان بيتجاب بعدين من oEmbed.
+    if (id && /^[\w-]{11}$/.test(id)) videos.push({ id, title });
   }
   if (node.playlistVideoRenderer) {
     const r = node.playlistVideoRenderer;
@@ -147,15 +149,36 @@ async function playlistFromPage(playlistId) {
   }
 
   const seen = new Set();
-  return videos.filter((v) => {
+  const unique = videos.filter((v) => {
     if (seen.has(v.id)) return false;
     seen.add(v.id);
     return true;
   });
+  // تكميل العناوين الناقصة من oEmbed (من غير مفتاح API)، عشان حلقة موجودة
+  // في القائمة متضيعش من الفهرس.
+  for (const video of unique) {
+    if (video.title) continue;
+    try {
+      const metaRes = await fetch(
+        'https://www.youtube.com/oembed?format=json&url=' +
+          encodeURIComponent('https://www.youtube.com/watch?v=' + video.id),
+        { headers: { 'user-agent': UA } }
+      );
+      if (metaRes.ok) {
+        const meta = await metaRes.json();
+        video.title = meta.title || '';
+      }
+    } catch (err) {
+      // سيبها من غير عنوان؛ هتتشال من الفهرس
+    }
+    await sleep(200);
+  }
+  return unique;
 }
 
 /** يستخرج عبارة المادة وأرقامها من عنوان الحلقة */
-const ARTICLE_PHRASE = /(?:المادة|المادتان|المادتين|المواد)\s+([0-9\u0660-\u0669][0-9\u0660-\u0669\s،,و\-–]*)/u;
+const ARTICLE_PHRASE =
+ /(?:المادة|المادتان|المادتين|المواد)\s+([0-9\u0660-\u0669][0-9\u0660-\u0669\s،,و\-–إلىحت]*)/u;
 
 function parseArticles(title) {
   // أرقام المواد من عنوان الحلقة قبل النقطتين؛ ولو العنوان ملهوش مادة
@@ -188,8 +211,23 @@ function parseEpisode(title) {
   return match ? Number(match[1]) : null;
 }
 
+/**
+ * عناوين الحلقات بتيجي بشكلين: «الحلقة 3: المادة 2 — ... | اسم السلسلة»
+ * (اسم السلسلة في الآخر)، و«اسم السلسلة | المادة ٣ و٤ — ...» (المادة في
+ * الآخر). بنختار الجزء اللي فيه المادة أو رقم الحلقة؛ ولو مفيش، بنشيل آخر
+ * جزء زي الأول (اسم السلسلة أو القناة).
+ */
+function episodeTitle(title) {
+  const parts = title.split('|').map((part) => part.trim()).filter(Boolean);
+  if (parts.length < 2) return title.trim();
+  const last = parts[parts.length - 1];
+  const hasArticle = new RegExp(ARTICLE_PHRASE.source, 'u').test(toAsciiDigits(last));
+  const hasEpisode = /الحلقة\s*[0-9\u0660-\u0669]/u.test(last);
+  return hasArticle || hasEpisode ? last : parts.slice(0, -1).join(' | ');
+}
+
 function parseEntry(title, index, law) {
-  const clean = title.replace(/\s*\|\s*[^|]*$/u, '').trim();
+  const clean = episodeTitle(title);
   const sep = clean.indexOf(':');
   const head = sep === -1 ? clean : clean.slice(0, sep);
   const topic = sep === -1 ? clean : clean.slice(sep + 1).trim();
@@ -248,6 +286,9 @@ for (const config of SERIES) {
         }
         return entry;
       })
+      // الفهرس بتاع شروحات المواد، فالفيديوهات اللي ملهاش مادة (شورتس
+      // ونصايح عامة) مبتدخلش معاه.
+      .filter((entry) => entry.articles.length > 0)
       .sort((a, b) => a.n - b.n)
   );
   series.push({
@@ -260,7 +301,10 @@ for (const config of SERIES) {
     count: parsed.length,
     videos: parsed
   });
-  console.log(config.titleAr + ': ' + parsed.length + ' حلقة (' + videos.length + ' فيديو في القائمة)');
+  console.log(
+    config.titleAr + ': ' + parsed.length + ' حلقة (' + videos.length + ' فيديو في القائمة، ' +
+      (videos.length - parsed.length) + ' منهم مش حلقة شرح مادة)'
+  );
   await sleep(400);
 }
 
