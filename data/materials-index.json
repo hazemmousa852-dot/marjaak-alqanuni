@@ -1868,7 +1868,7 @@
    "titleAr": "شرح قانون التأمينات الاجتماعية 148 لسنة 2019",
    "titleEn": "Social Insurance Law 148/2019 Explained",
    "url": "https://www.youtube.com/playlist?list=PLIkWHdkIV428",
-   "count": 82,
+   "count": 83,
    "videos": [
     {
      "n": 1,
@@ -2839,6 +2839,17 @@
      ],
      "topic": "المادة ١٤٤ — المقاول واشتراكات الأعمال",
      "title": "المادة ١٤٤ — المقاول واشتراكات الأعمال"
+    },
+    {
+     "n": 83,
+     "id": "c8UM9pvTK8k",
+     "law": "insurance",
+     "article": "المادة 145",
+     "articles": [
+      145
+     ],
+     "topic": "المادة ١٤٥ — بيانات الجهات والبنوك",
+     "title": "المادة ١٤٥ — بيانات الجهات والبنوك"
     }
    ]
   }
