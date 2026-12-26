@@ -1868,7 +1868,7 @@
    "titleAr": "شرح قانون التأمينات الاجتماعية 148 لسنة 2019",
    "titleEn": "Social Insurance Law 148/2019 Explained",
    "url": "https://www.youtube.com/playlist?list=PLIkWHdkIV428",
-   "count": 92,
+   "count": 93,
    "videos": [
     {
      "n": 1,
@@ -2950,6 +2950,17 @@
      ],
      "topic": "المادة ١٥٥ — أموال الصندوقين والحقوق والالتزامات",
      "title": "المادة ١٥٥ — أموال الصندوقين والحقوق والالتزامات"
+    },
+    {
+     "n": 93,
+     "id": "gswqJqvEqvM",
+     "law": "insurance",
+     "article": "المادة 156",
+     "articles": [
+      156
+     ],
+     "topic": "المادة ١٥٦ — أجر أو دخل التسوية",
+     "title": "المادة ١٥٦ — أجر أو دخل التسوية"
     }
    ]
   }
