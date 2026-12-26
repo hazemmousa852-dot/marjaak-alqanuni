@@ -1868,7 +1868,7 @@
    "titleAr": "شرح قانون التأمينات الاجتماعية 148 لسنة 2019",
    "titleEn": "Social Insurance Law 148/2019 Explained",
    "url": "https://www.youtube.com/playlist?list=PLIkWHdkIV428",
-   "count": 67,
+   "count": 69,
    "videos": [
     {
      "n": 1,
@@ -2666,6 +2666,28 @@
      ],
      "topic": "المادة ١٢١ — سداد الاشتراكات",
      "title": "المادة ١٢١ — سداد الاشتراكات"
+    },
+    {
+     "n": 68,
+     "id": "zLKaaZMuZm4",
+     "law": "insurance",
+     "article": "المادة 122",
+     "articles": [
+      122
+     ],
+     "topic": "المادة ١٢٢ — العقد الموقوف والأجر غير الكافي",
+     "title": "المادة ١٢٢ — العقد الموقوف والأجر غير الكافي"
+    },
+    {
+     "n": 69,
+     "id": "vC9PueUkaVA",
+     "law": "insurance",
+     "article": "المادة 123",
+     "articles": [
+      123
+     ],
+     "topic": "المادة ١٢٣ — وسائل الهيئة في التحصيل",
+     "title": "المادة ١٢٣ — وسائل الهيئة في التحصيل"
     }
    ]
   }
