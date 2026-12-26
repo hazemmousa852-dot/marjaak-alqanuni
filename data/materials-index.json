@@ -1868,7 +1868,7 @@
    "titleAr": "شرح قانون التأمينات الاجتماعية 148 لسنة 2019",
    "titleEn": "Social Insurance Law 148/2019 Explained",
    "url": "https://www.youtube.com/playlist?list=PLIkWHdkIV428",
-   "count": 85,
+   "count": 86,
    "videos": [
     {
      "n": 1,
@@ -2872,6 +2872,17 @@
      ],
      "topic": "المادة ١٤٧ — تقادم حقوق الهيئة",
      "title": "المادة ١٤٧ — تقادم حقوق الهيئة"
+    },
+    {
+     "n": 86,
+     "id": "U0l2J1LYSfA",
+     "law": "insurance",
+     "article": "المادة 148",
+     "articles": [
+      148
+     ],
+     "topic": "المادة ١٤٨ — لجان فحص المنازعات",
+     "title": "المادة ١٤٨ — لجان فحص المنازعات"
     }
    ]
   }
