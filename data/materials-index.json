@@ -1868,7 +1868,7 @@
    "titleAr": "شرح قانون التأمينات الاجتماعية 148 لسنة 2019",
    "titleEn": "Social Insurance Law 148/2019 Explained",
    "url": "https://www.youtube.com/playlist?list=PLIkWHdkIV428",
-   "count": 80,
+   "count": 81,
    "videos": [
     {
      "n": 1,
@@ -2817,6 +2817,17 @@
      ],
      "topic": "المادة ١٤٢ — بيان العاملين قبل المعاش",
      "title": "المادة ١٤٢ — بيان العاملين قبل المعاش"
+    },
+    {
+     "n": 81,
+     "id": "fFxmD8XqE7E",
+     "law": "insurance",
+     "article": "المادة 143",
+     "articles": [
+      143
+     ],
+     "topic": "المادة ١٤٣ — دخول محال العمل والاطلاع",
+     "title": "المادة ١٤٣ — دخول محال العمل والاطلاع"
     }
    ]
   }
