@@ -1868,7 +1868,7 @@
    "titleAr": "شرح قانون التأمينات الاجتماعية 148 لسنة 2019",
    "titleEn": "Social Insurance Law 148/2019 Explained",
    "url": "https://www.youtube.com/playlist?list=PLIkWHdkIV428",
-   "count": 73,
+   "count": 74,
    "videos": [
     {
      "n": 1,
@@ -2714,6 +2714,18 @@
     },
     {
      "n": 72,
+     "id": "ONk1IxIfPXg",
+     "law": "insurance",
+     "article": "المادتان 127 و132",
+     "articles": [
+      127,
+      132
+     ],
+     "topic": "المادتان ١٢٧ و١٣٢ — تقدير الحقوق وضمانات التحصيل",
+     "title": "المادتان ١٢٧ و١٣٢ — تقدير الحقوق وضمانات التحصيل"
+    },
+    {
+     "n": 73,
      "id": "Zj41piXLsG0",
      "law": "insurance",
      "article": "المادتان 128 و129",
@@ -2725,7 +2737,7 @@
      "title": "المادتان ١٢٨ و١٢٩ — مستندات الصرف وميعاد الطلب"
     },
     {
-     "n": 73,
+     "n": 74,
      "id": "h8MrJxLRdss",
      "law": "insurance",
      "article": "المادتان 130 و131",
