@@ -1868,7 +1868,7 @@
    "titleAr": "شرح قانون التأمينات الاجتماعية 148 لسنة 2019",
    "titleEn": "Social Insurance Law 148/2019 Explained",
    "url": "https://www.youtube.com/playlist?list=PLIkWHdkIV428",
-   "count": 87,
+   "count": 88,
    "videos": [
     {
      "n": 1,
@@ -2895,6 +2895,17 @@
      ],
      "topic": "المادتان ١٤٩ و١٥٠ — رأي مجلس الدولة وصرف المعاشات",
      "title": "المادتان ١٤٩ و١٥٠ — رأي مجلس الدولة وصرف المعاشات"
+    },
+    {
+     "n": 88,
+     "id": "TV60A8XXlSg",
+     "law": "insurance",
+     "article": "المادة 151",
+     "articles": [
+      151
+     ],
+     "topic": "المادة ١٥١ — إهمال كسر الجنيه",
+     "title": "المادة ١٥١ — إهمال كسر الجنيه"
     }
    ]
   }
