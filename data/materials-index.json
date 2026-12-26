@@ -1868,7 +1868,7 @@
    "titleAr": "شرح قانون التأمينات الاجتماعية 148 لسنة 2019",
    "titleEn": "Social Insurance Law 148/2019 Explained",
    "url": "https://www.youtube.com/playlist?list=PLIkWHdkIV428",
-   "count": 83,
+   "count": 84,
    "videos": [
     {
      "n": 1,
@@ -2850,6 +2850,17 @@
      ],
      "topic": "المادة ١٤٥ — بيانات الجهات والبنوك",
      "title": "المادة ١٤٥ — بيانات الجهات والبنوك"
+    },
+    {
+     "n": 84,
+     "id": "1GjNhUraYyE",
+     "law": "insurance",
+     "article": "المادة 146",
+     "articles": [
+      146
+     ],
+     "topic": "المادة ١٤٦ — أصحاب المعاشات اللي بيشتغلوا",
+     "title": "المادة ١٤٦ — أصحاب المعاشات اللي بيشتغلوا"
     }
    ]
   }
