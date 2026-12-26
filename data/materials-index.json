@@ -1868,7 +1868,7 @@
    "titleAr": "شرح قانون التأمينات الاجتماعية 148 لسنة 2019",
    "titleEn": "Social Insurance Law 148/2019 Explained",
    "url": "https://www.youtube.com/playlist?list=PLIkWHdkIV428",
-   "count": 90,
+   "count": 91,
    "videos": [
     {
      "n": 1,
@@ -2928,6 +2928,17 @@
      ],
      "topic": "المادة ١٥٣ — السنة المالية وموارد المعهد",
      "title": "المادة ١٥٣ — السنة المالية وموارد المعهد"
+    },
+    {
+     "n": 91,
+     "id": "PXZg2Bea1Qc",
+     "law": "insurance",
+     "article": "المادة 154",
+     "articles": [
+      154
+     ],
+     "topic": "المادة ١٥٤ — نقل العاملين لديوان عام الهيئة",
+     "title": "المادة ١٥٤ — نقل العاملين لديوان عام الهيئة"
     }
    ]
   }
