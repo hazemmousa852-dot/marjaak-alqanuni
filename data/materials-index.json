@@ -1868,7 +1868,7 @@
    "titleAr": "شرح قانون التأمينات الاجتماعية 148 لسنة 2019",
    "titleEn": "Social Insurance Law 148/2019 Explained",
    "url": "https://www.youtube.com/playlist?list=PLIkWHdkIV428",
-   "count": 65,
+   "count": 67,
    "videos": [
     {
      "n": 1,
@@ -2644,6 +2644,28 @@
      ],
      "topic": "المادة ١١٩ — الإعارات والإجازات والبعثات",
      "title": "المادة ١١٩ — الإعارات والإجازات والبعثات"
+    },
+    {
+     "n": 66,
+     "id": "85I6A8BXFXw",
+     "law": "insurance",
+     "article": "المادة 120",
+     "articles": [
+      120
+     ],
+     "topic": "المادة ١٢٠ — بيانات العاملين والأجور",
+     "title": "المادة ١٢٠ — بيانات العاملين والأجور"
+    },
+    {
+     "n": 67,
+     "id": "GObOn7YtPCc",
+     "law": "insurance",
+     "article": "المادة 121",
+     "articles": [
+      121
+     ],
+     "topic": "المادة ١٢١ — سداد الاشتراكات",
+     "title": "المادة ١٢١ — سداد الاشتراكات"
     }
    ]
   }
