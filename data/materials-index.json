@@ -1868,7 +1868,7 @@
    "titleAr": "شرح قانون التأمينات الاجتماعية 148 لسنة 2019",
    "titleEn": "Social Insurance Law 148/2019 Explained",
    "url": "https://www.youtube.com/playlist?list=PLIkWHdkIV428",
-   "count": 89,
+   "count": 90,
    "videos": [
     {
      "n": 1,
@@ -2917,6 +2917,17 @@
      ],
      "topic": "المادة ١٥٢ — المعهد القومي للتأمين الاجتماعي",
      "title": "المادة ١٥٢ — المعهد القومي للتأمين الاجتماعي"
+    },
+    {
+     "n": 90,
+     "id": "XklYzguCyT0",
+     "law": "insurance",
+     "article": "المادة 153",
+     "articles": [
+      153
+     ],
+     "topic": "المادة ١٥٣ — السنة المالية وموارد المعهد",
+     "title": "المادة ١٥٣ — السنة المالية وموارد المعهد"
     }
    ]
   }
