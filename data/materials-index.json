@@ -1868,7 +1868,7 @@
    "titleAr": "شرح قانون التأمينات الاجتماعية 148 لسنة 2019",
    "titleEn": "Social Insurance Law 148/2019 Explained",
    "url": "https://www.youtube.com/playlist?list=PLIkWHdkIV428",
-   "count": 93,
+   "count": 94,
    "videos": [
     {
      "n": 1,
@@ -2961,6 +2961,17 @@
      ],
      "topic": "المادة ١٥٦ — أجر أو دخل التسوية",
      "title": "المادة ١٥٦ — أجر أو دخل التسوية"
+    },
+    {
+     "n": 94,
+     "id": "fPIcfD597Us",
+     "law": "insurance",
+     "article": "المادة 157",
+     "articles": [
+      157
+     ],
+     "topic": "المادة ١٥٧ — المكافأة عن المدة السابقة",
+     "title": "المادة ١٥٧ — المكافأة عن المدة السابقة"
     }
    ]
   }
