@@ -1868,7 +1868,7 @@
    "titleAr": "شرح قانون التأمينات الاجتماعية 148 لسنة 2019",
    "titleEn": "Social Insurance Law 148/2019 Explained",
    "url": "https://www.youtube.com/playlist?list=PLIkWHdkIV428",
-   "count": 104,
+   "count": 105,
    "videos": [
     {
      "n": 1,
@@ -3082,6 +3082,17 @@
      ],
      "topic": "المادة ١٦٧ — عقوبات الموظف والمسئول",
      "title": "المادة ١٦٧ — عقوبات الموظف والمسئول"
+    },
+    {
+     "n": 105,
+     "id": "N8Cp4YvlTfg",
+     "law": "insurance",
+     "article": "المادة 168",
+     "articles": [
+      168
+     ],
+     "topic": "المادة ١٦٨ — عدم الاشتراك وتحميل النفقات",
+     "title": "المادة ١٦٨ — عدم الاشتراك وتحميل النفقات"
     }
    ]
   }
