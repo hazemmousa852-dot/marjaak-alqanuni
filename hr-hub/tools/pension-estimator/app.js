@@ -24,7 +24,7 @@
   function setLimits() {
     const year=Number(value('event').slice(0,4)), l=E.limits[year];
     $('minWage').value=l?l[0]:''; $('maxWage').value=l?l[1]:'';
-    $('limitsNote').textContent=l?'حدود سنة '+year+' — يمكنك مراجعتها مع المصدر الرسمي.':'لا توجد حدود تلقائية لهذه السنة؛ أدخل الحدين من مصدر مراجع.';
+    $('limitsNote').textContent=l?(year===2027?'حدود سنة 2027 — من رسالة الهيئة القومية للتأمين الاجتماعي بتاريخ ٢٩/١١/٢٠٢٦، بدون قرار منشور؛ راجعها مع المصدر الرسمي قبل الاعتماد.':'حدود سنة '+year+' — يمكنك مراجعتها مع المصدر الرسمي.'):'لا توجد حدود تلقائية لهذه السنة؛ أدخل الحدين من مصدر مراجع.';
     agePreview();
   }
   function conditions() {
@@ -81,7 +81,7 @@
     }
     if(d.wageMode==='periods') d.rows.forEach((row,i)=>inputSnapshot.push(['فترة أجور '+(i+1),row.from+' ← '+row.to+' | '+money(Number(row.wage))]));
     const title=r.payment==='lump'?'تعويض إصابة دفعة واحدة':'المعاش الشهري التقديري';
-    $('resultContent').innerHTML=`<p class="eyebrow">${esc(labels[kind])} · تقرير تقديري</p><div class="result-amount"><small>${title}</small><strong>${esc(money(r.amount))}</strong><p>مبلغ حسابي مشروط — ليس قرار صرف أو تسوية رسمية</p></div><div class="status ${r.eligible?'':'fail'}"><b>${r.eligible?'اجتاز الفحص المبدئي وفق المدخلات':'لم يجتز الفحص المبدئي'}</b><br>${r.eligible?'الاعتماد النهائي على مراجعة الهيئة والمستندات.':'راجع الشروط أدناه؛ المبلغ المعروض لا يعني استحقاق صرفه.'}</div><h3>كيف وصلنا للرقم؟</h3><p class="formula">${esc(formula)}</p><dl class="breakdown">${breakdown}</dl><h3>فحص الشروط</h3><ul class="checks">${checks}</ul><h3>افتراضات وحدود النتيجة</h3><ul class="result-notes">${notes}</ul><details class="report-inputs"><summary>المدخلات المستخدمة في التقرير</summary><dl class="breakdown">${inputSnapshot.map(([k,v])=>entry(k,v)).join('')}</dl></details><p class="muted">قانون ١٤٨ لسنة ٢٠١٩ · جدول ٥ · القواعد مراجعة في ١ نوفمبر ٢٠٢٦<br>تقرير حُسب في ${esc(new Date().toLocaleString('ar-EG',{timeZone:'Africa/Cairo'}))}. <a class="no-print" href="#sources">المصادر</a></p>`;
+    $('resultContent').innerHTML=`<p class="eyebrow">${esc(labels[kind])} · تقرير تقديري</p><div class="result-amount"><small>${title}</small><strong>${esc(money(r.amount))}</strong><p>مبلغ حسابي مشروط — ليس قرار صرف أو تسوية رسمية</p></div><div class="status ${r.eligible?'':'fail'}"><b>${r.eligible?'اجتاز الفحص المبدئي وفق المدخلات':'لم يجتز الفحص المبدئي'}</b><br>${r.eligible?'الاعتماد النهائي على مراجعة الهيئة والمستندات.':'راجع الشروط أدناه؛ المبلغ المعروض لا يعني استحقاق صرفه.'}</div><h3>كيف وصلنا للرقم؟</h3><p class="formula">${esc(formula)}</p><dl class="breakdown">${breakdown}</dl><h3>فحص الشروط</h3><ul class="checks">${checks}</ul><h3>افتراضات وحدود النتيجة</h3><ul class="result-notes">${notes}</ul><details class="report-inputs"><summary>المدخلات المستخدمة في التقرير</summary><dl class="breakdown">${inputSnapshot.map(([k,v])=>entry(k,v)).join('')}</dl></details><p class="muted">قانون ١٤٨ لسنة ٢٠١٩ · جدول ٥ · القواعد مراجعة في ٢٧ ديسمبر ٢٠٢٦<br>تقرير حُسب في ${esc(new Date().toLocaleString('ar-EG',{timeZone:'Africa/Cairo'}))}. <a class="no-print" href="#sources">المصادر</a></p>`;
     show('emptyResult',false);show('result',true);$('result').focus({preventScroll:true});$('result').scrollIntoView({behavior:'smooth',block:'start'});
   }
   document.querySelectorAll('[data-kind]').forEach(button=>button.addEventListener('click',()=>{
@@ -97,7 +97,7 @@
   form.addEventListener('submit',event=>{
     event.preventDefault();try{for(const id of ['birth','event',...(['disability','death'].includes(kind)&&value('cause')!=='injury'&&value('timing')!=='during'?['endDate']:[])]){if(!value(id))throw Error('أدخل '+({birth:'تاريخ الميلاد',event:'تاريخ الواقعة',endDate:'تاريخ انتهاء الخدمة'})[id]+' كتاريخ صحيح بصيغة يوم / شهر / سنة، مثل 25/12/1980.');}const d=read();render(E.estimate(d),d);show('errors',false);}catch(error){invalidate();$('errors').textContent=error.message;show('errors',true);$('errors').focus();}
   });
-  form.addEventListener('reset',()=>{setTimeout(()=>{kind='normal';document.querySelectorAll('[data-kind]').forEach(b=>{b.classList.toggle('active',b.dataset.kind===kind);b.setAttribute('aria-pressed',String(b.dataset.kind===kind));});$('wageRows').replaceChildren();addPeriod();setDate('event',new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'}));conditionNames.forEach(id=>{if($(id))$(id).checked=false;});setLimits();sync();invalidate();},0);});
+  form.addEventListener('reset',()=>{setTimeout(()=>{kind='normal';document.querySelectorAll('[data-kind]').forEach(b=>{b.classList.toggle('active',b.dataset.kind===kind);b.setAttribute('aria-pressed',String(b.dataset.kind===kind));});$('wageRows').replaceChildren();addPeriod();setDate('event','2027-01-01');conditionNames.forEach(id=>{if($(id))$(id).checked=false;});setLimits();sync();invalidate();},0);});
   $('sample').addEventListener('click',()=>{
     // Explicit fictional input: avoids presenting made-up inflation or pre-2020 values as official.
     setDate('birth',kind==='early'?'1971-11-01':kind==='normal'?'1966-11-01':'1980-11-01');setDate('event','2026-11-01');$('retirementAge').value='60';setLimits();
@@ -110,5 +110,5 @@
     const message='افهم حساب معاشك خطوة بخطوة، وافحص شروط المعاش المبكر مبدئيًا مع حاسبة حازم موسى. نتائج تقديرية تعليمية.';
     try{if(navigator.share){await navigator.share({title:'حاسبة المعاش التقديري | حازم موسى',text:message,url});$('shareStatus').textContent='';}else{await navigator.clipboard.writeText(message+'\n'+url);$('shareStatus').textContent='تم نسخ رسالة المشاركة والرابط.';}}catch(e){if(e.name!=='AbortError')$('shareStatus').textContent='يمكنك نسخ رابط الأداة من شريط العنوان.';}
   });
-  setDate('event',new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'}));addPeriod();setLimits();sync();
+  setDate('event','2027-01-01');addPeriod();setLimits();sync();
 })();
