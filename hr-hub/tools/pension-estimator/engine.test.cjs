@@ -58,6 +58,12 @@ test('reject missing input, impossible dates/months, negative values and excess 
   assert.throws(()=>calc({prePension:-1}));assert.throws(()=>calc({postMonths:1.5}));
   assert.throws(()=>calc({wageMode:'periods',rows:[],inflation:10}));
 });
+test('2027 subscription-wage limits follow the NOSI letter (3,200–19,300)',()=>{
+  assert.deepEqual(E.limits[2027],[3200,19300]);
+  const r=calc({kind:'normal',birth:'1966-11-01',event:'2027-01-01',retirementAge:60,minWage:3200,maxWage:19300,preMonths:420,preWage:19300,prePension:15000});
+  assert.ok(r.amount>0);
+  assert.throws(()=>calc({kind:'normal',birth:'1966-11-01',event:'2027-12-01',wageMode:'periods',rows:[{from:'2027-01',to:'2027-06',wage:20000}]}),/الحد الأقصى/);
+});
 test('caps are applied and year-dependent duration transitions are observed',()=>{
   const r=calc({kind:'normal',birth:'1966-11-01',preMonths:420,preWage:16700,prePension:13360});assert.equal(r.amount,13360);
   const d={event:'2024-12-01',minWage:2000,maxWage:12600,postMonths:60,preMonths:180,prePension:5000};
