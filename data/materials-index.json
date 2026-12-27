@@ -1868,7 +1868,7 @@
    "titleAr": "شرح قانون التأمينات الاجتماعية 148 لسنة 2019",
    "titleEn": "Social Insurance Law 148/2019 Explained",
    "url": "https://www.youtube.com/playlist?list=PLIkWHdkIV428",
-   "count": 102,
+   "count": 103,
    "videos": [
     {
      "n": 1,
@@ -3060,6 +3060,17 @@
      ],
      "topic": "المادة ١٦٥ — عقوبة التعطيل والبيانات",
      "title": "المادة ١٦٥ — عقوبة التعطيل والبيانات"
+    },
+    {
+     "n": 103,
+     "id": "atCL4n39spo",
+     "law": "insurance",
+     "article": "المادة 166",
+     "articles": [
+      166
+     ],
+     "topic": "المادة ١٦٦ — أموال الهيئة والبيانات",
+     "title": "المادة ١٦٦ — أموال الهيئة والبيانات"
     }
    ]
   }
