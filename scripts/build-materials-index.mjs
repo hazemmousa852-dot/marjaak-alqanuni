@@ -37,6 +37,14 @@ const SERIES = [
 ];
 
 /*
+  قناة حازم على يوتيوب. بنقرأ منها قائمة الرفع (UU…) اللي يوتيوب مرتبها
+  الأحدث الأول، فمكان الفيديو فيها هو ترتيب نشره بالنسبة لباقي فيديوهات
+  القناة. ده اللي بيحكم إزالة التكرار، لأن صفحة قائمة التشغيل بتعرض تاريخ
+  نسبي بس («قبل يومين») وبيبقى زي بعضه للنسخ اللي اتشالت في نفس اليوم.
+*/
+const CHANNEL_ID = 'UC7VBygGqrmgL7I8598kephA';
+
+/*
   تصحيحات مؤقتة لحلقات عنوانها على يوتيوب لسه مش متظبط (زي الحلقات اللي
   اتنشرت وهي مسودة). بتتطبّق بس لو العنوان مطلّعش رقم مادة، فأول ما العنوان
   يتصلح على يوتيوب التصحيح بيتشال لوحده من غير تدخل.
@@ -55,6 +63,45 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const digitMap = { '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4', '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9' };
 const toAsciiDigits = (s) => String(s).replace(/[٠-٩]/g, (d) => digitMap[d]);
+
+/** يلاقي نص «قبل ٣ أيام» / «قبل 8 ساعات» جوه بيانات الفيديو */
+function findRelativeText(node) {
+  if (!node || typeof node !== 'object') return null;
+  if (Array.isArray(node)) {
+    for (const item of node) {
+      const found = findRelativeText(item);
+      if (found) return found;
+    }
+    return null;
+  }
+  for (const value of Object.values(node)) {
+    if (typeof value === 'string' && /^(قبل|منذ)\s/.test(value)) return value;
+    const found = findRelativeText(value);
+    if (found) return found;
+  }
+  return null;
+}
+
+/** يحوّل «قبل 8 ساعات» / «قبل يومين» لعمر تقريبي بالساعات (احتياطي بس) */
+const AGE_UNITS = [
+  [/ساع|hour/, 1],
+  [/يوم|أيام|day/, 24],
+  [/أسبوع|أسابيع|week/, 24 * 7],
+  [/شهر|أشهر|month/, 24 * 30],
+  [/سن|year/, 24 * 365]
+];
+
+function relAgeHours(text) {
+  if (!text) return null;
+  const ascii = toAsciiDigits(String(text));
+  const numberMatch = ascii.match(/\d+/);
+  let count = numberMatch ? Number(numberMatch[0]) : 1;
+  if (/يومين|ساعتين|أسبوعين|شهرين|سنتين/.test(ascii)) count = 2;
+  for (const [pattern, hours] of AGE_UNITS) {
+    if (pattern.test(ascii)) return count * hours;
+  }
+  return null;
+}
 
 /** يقرأ var ytInitialData من صفحة يوتيوب */
 function readInitialData(html) {
@@ -97,12 +144,13 @@ function collect(node, videos, tokens) {
     const title = lv?.metadata?.lockupMetadataViewModel?.title?.content || '';
     // ممكن الفيديو ييجي من غير عنوان (زي اللي بيتقرأ من قائمة المشاهدة
     // لاحقًا)، فبنسجله بالـ id والعنوان بيتجاب بعدين من oEmbed.
-    if (id && /^[\w-]{11}$/.test(id)) videos.push({ id, title });
+    if (id && /^[\w-]{11}$/.test(id)) videos.push({ id, title, rel: findRelativeText(lv.metadata) });
   }
   if (node.playlistVideoRenderer) {
     const r = node.playlistVideoRenderer;
     const title = r?.title?.runs?.[0]?.text || r?.title?.simpleText || '';
-    if (r.videoId && title) videos.push({ id: r.videoId, title });
+    const rel = r?.publishedTimeText?.runs?.[0]?.text || r?.publishedTimeText?.simpleText || null;
+    if (r.videoId && title) videos.push({ id: r.videoId, title, rel });
   }
   const token = node?.continuationItemViewModel?.continuationCommand?.innertubeCommand?.continuationCommand?.token;
   if (token) tokens.push(token);
@@ -232,32 +280,49 @@ function parseEntry(title, index, law) {
   const head = sep === -1 ? clean : clean.slice(0, sep);
   const topic = sep === -1 ? clean : clean.slice(sep + 1).trim();
   const phrase = toAsciiDigits(clean).match(ARTICLE_PHRASE);
+  const ep = parseEpisode(title);
   return {
-    n: parseEpisode(title) ?? index + 1,
+    n: ep ?? index + 1,
     id: '',
     law,
     article: phrase ? phrase[0].replace(/\s+/g, ' ').trim() : head.trim(),
     articles: parseArticles(title),
     topic: topic || head,
-    title: clean
+    title: clean,
+    // للاستخدام الداخلي في إزالة التكرار بس (بيتشال قبل ما الملف يتكتب).
+    ep,
+    rel: null
   };
 }
 
 /**
  * يشيل النسخ المكرّرة: نفس العنوان بيظهر أكتر من مرة لما تتعاد الحلقة
- * بنسخة مصحّحة (زي دفعة التصحيح)، وبنعرض أحدث نسخة (اللي في آخر القائمة)
- * بدل ما الزائر يشوف الحلقة مرتين. الحلقة القديمة لو اتشالت من القائمة
- * مفيش حاجة بتتغير.
+ * بنسخة مصحّحة (زي دفعة التصحيح)، وبنعرض أحدث نسخة نشرًا بدل ما الزائر
+ * يشوف الحلقة مرتين.
+ *
+ * الأحدث مش معناها آخر واحدة في القائمة: ترتيب القوائم مختلف (قائمة
+ * التأمينات الأحدث فوق، وقانون العمل الحلقات المصححة اتضافت في الآخر)،
+ * فبنعتمد على ترتيب النشر في قائمة رفع القناة. ولو العنوان فيه رقم حلقة
+ * مختلف، رقم الحلقة هو اللي يحكم زي الأول.
  */
-function dedupe(list) {
+function dedupe(list, publishRank) {
   const byTitle = new Map();
   list.forEach((item) => {
     const key = toAsciiDigits(item.title).replace(/\s+/g, ' ').trim();
-    const existing = byTitle.get(key);
-    if (!existing || item.n >= existing.n) byTitle.set(key, item);
+    const group = byTitle.get(key);
+    if (group) group.push(item);
+    else byTitle.set(key, [item]);
+  });
+  const kept = [...byTitle.values()].map((group) => {
+    const winner = group.reduce((best, item) => (isNewer(item, best, publishRank) ? item : best));
+    if (group.length > 1) {
+      const dropped = group.filter((item) => item !== winner).map((item) => item.id);
+      console.log('مكرر: «' + winner.title + '» — اخترنا ' + winner.id + ' وسيبنا ' + dropped.join(', '));
+    }
+    return winner;
   });
   const order = (item) => (item.articles.length ? item.articles[0] : item.n);
-  const kept = [...byTitle.values()].sort((a, b) => {
+  kept.sort((a, b) => {
     const diff = order(a) - order(b);
     if (diff !== 0) return diff;
     return a.n - b.n;
@@ -265,18 +330,71 @@ function dedupe(list) {
   // ترقيم الحلقة = ترتيبها في القائمة بعد شيل المكرر
   kept.forEach((item, index) => {
     item.n = index + 1;
+    delete item.ep;
+    delete item.rel;
   });
   return kept;
 }
 
-const series = [];
+/** أي النسختين أحدث نشرًا؟ */
+function isNewer(candidate, current, publishRank) {
+  // رقم الحلقة في العنوان (لو موجود ومختلف) هو الفاصل زي الأول.
+  if (candidate.ep != null && current.ep != null && candidate.ep !== current.ep) {
+    return candidate.ep > current.ep;
+  }
+  const rankA = publishRank.get(candidate.id);
+  const rankB = publishRank.get(current.id);
+  // قائمة الرفع مرتبة الأحدث الأول، فالرقم الأصغر هو الأحدث.
+  if (rankA != null && rankB != null && rankA !== rankB) return rankA < rankB;
+  const ageA = relAgeHours(candidate.rel);
+  const ageB = relAgeHours(current.rel);
+  if (ageA != null && ageB != null && ageA !== ageB) return ageA < ageB;
+  // آخر حل: نفس السلوك القديم (اللي رقمه أكبر).
+  return candidate.n > current.n;
+}
+
+/** ترتيب النشر لفيديوهات القناة: قائمة الرفع مرتبة الأحدث الأول */
+async function uploadsOrder() {
+  const playlistId = 'UU' + CHANNEL_ID.slice(2);
+  const videos = await playlistFromPage(playlistId);
+  if (!videos.length) throw new Error('قائمة الرفع فاضية');
+  const rank = new Map();
+  videos.forEach((video, index) => {
+    if (!rank.has(video.id)) rank.set(video.id, index);
+  });
+  return rank;
+}
+
+const loaded = [];
 for (const config of SERIES) {
   const videos = await playlistFromPage(config.playlistId);
   if (!videos.length) throw new Error('مفيش فيديوهات مقروءة من القائمة ' + config.playlistId);
+  loaded.push({ config, videos });
+  await sleep(400);
+}
+
+// قائمة الرفع مطلوبة بس لو فيه عناوين مكررة في نفس السلسلة.
+const hasDuplicates = loaded.some(({ videos }) => {
+  const seen = new Set();
+  return videos.some((video) => {
+    const key = toAsciiDigits(video.title).replace(/\s+/g, ' ').trim();
+    if (seen.has(key)) return true;
+    seen.add(key);
+    return false;
+  });
+});
+const publishRank = hasDuplicates ? await uploadsOrder().catch((err) => {
+  // لو قائمة الرفع مش متاحة، بنكمل بالتاريخ النسبي وبالترتيب القديم.
+  console.log('مقدرتش أقرأ قائمة الرفع: ' + err.message + ' — هكمل بالتاريخ النسبي');
+  return new Map();
+}) : new Map();
+
+const series = [];
+for (const { config, videos } of loaded) {
   const parsed = dedupe(
     videos
       .map((v, i) => {
-        const entry = { ...parseEntry(v.title, i, config.law), id: v.id };
+        const entry = { ...parseEntry(v.title, i, config.law), id: v.id, rel: v.rel || null };
         const fix = OVERRIDES[v.id];
         if (fix && entry.articles.length === 0) {
           entry.article = fix.article;
@@ -289,7 +407,8 @@ for (const config of SERIES) {
       // الفهرس بتاع شروحات المواد، فالفيديوهات اللي ملهاش مادة (شورتس
       // ونصايح عامة) مبتدخلش معاه.
       .filter((entry) => entry.articles.length > 0)
-      .sort((a, b) => a.n - b.n)
+      .sort((a, b) => a.n - b.n),
+    publishRank
   );
   series.push({
     key: config.key,
@@ -305,7 +424,6 @@ for (const config of SERIES) {
     config.titleAr + ': ' + parsed.length + ' حلقة (' + videos.length + ' فيديو في القائمة، ' +
       (videos.length - parsed.length) + ' منهم مش حلقة شرح مادة)'
   );
-  await sleep(400);
 }
 
 const today = new Intl.DateTimeFormat('en-CA', {
