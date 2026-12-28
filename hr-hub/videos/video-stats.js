@@ -16,15 +16,15 @@
 */
 (function () {
   var stats = {
-    updated: '2026-12-27',
+    updated: '2026-12-28',
     source: 'https://www.youtube.com/@hazemmosa/playlists',
     playlists: {
       'PLKQQ2bHv89gQ': { ar: 'شئون عاملين', en: 'Personnel Affairs', count: 5 },
       'PLLleq_5YAFnU': { ar: 'إجراءات HR', en: 'HR Procedures', count: 3 },
       'PLdLhyGr1UGuQ': { ar: 'ادوات ال HR', en: 'HR Tools', count: 22 },
       'PLVXs_jcxkrVU': { ar: 'نصائح HR', en: 'HR Tips', count: 5 },
-      'PLAn3-xK8b6yg': { ar: 'قانون العمل ببساطة', en: 'Labor Law Made Simple', count: 52 },
-      'PLIWC3g77NU1s': { ar: 'التأمينات الاجتماعية ببساطة', en: 'Social Insurance Made Simple', count: 126 },
+      'PLAn3-xK8b6yg': { ar: 'قانون العمل ببساطة', en: 'Labor Law Made Simple', count: 53 },
+      'PLIWC3g77NU1s': { ar: 'التأمينات الاجتماعية ببساطة', en: 'Social Insurance Made Simple', count: 136 },
       'PLMuBA6OLWhDw': { ar: 'شرح نماذج التأمينات', en: 'Social Insurance Forms Explained', count: 75 },
       'PLcEECbiKwLCM': { ar: 'قانون العمل والتأمينات', en: 'Labor Law and Insurance', count: 11 },
       'PLa1qAswKiIOI': { ar: 'ضريبة المرتبات', en: 'Payroll Tax', count: 3 },
