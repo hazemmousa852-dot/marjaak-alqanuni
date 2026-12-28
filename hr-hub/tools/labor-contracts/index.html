@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071f36" />
+    <title>منشئ عقد العمل المصري | Arabic & English</title>
+    <meta name="description" content="إنشاء عقد عمل مصري بالعربية أو بالعربية والإنجليزية مع صفحات منسقة للطباعة." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=20261125-compact" />
+  </head>
+  <body>
+    <header class="legacy-header">
+      <div class="cream-bar">
+        <div class="tool-identity"><span class="legacy-logo light">HM<img src="https://hazemmousa852-dot.github.io/marjaak-alqanuni/brand/logo-512.png" alt="" onerror="this.style.display='none'" /></span><div><strong>منشئ عقود العمل</strong><small>مُعد وفق قانون العمل المصري رقم ١٤ لسنة ٢٠٢٥</small></div></div>
+        <nav><a href="#contractForm">بيانات العقد</a><a href="#pages">معاينة العقد</a><button id="resetTopBtn" type="button">إعادة البدء ↶</button></nav>
+      </div>
+    </header>
+
+    <section class="legacy-hero">
+      <div class="hero-copy">
+        <span class="public-badge">⚖ أداة عامة مجانية — تُتاح لأي صاحب عمل أو عامل في مصر</span>
+        <h1>حرّر عقد عمل موثّقًا <em>بحسب قانون العمل المصري الجديد</em></h1>
+        <p>تُبنى بنود العقد الفردي على أحكام قانون العمل الصادر بالقانون رقم (١٤) لسنة ٢٠٢٥ — من مسمى الوظيفة ومدة العقد إلى الأجر والإجازات. حرّر بيانات الطرفين بالعربية والإنجليزية، ووثّق الشعار، واطبع العقد كاملًا.</p>
+        <div class="hero-language-actions" aria-label="ابدأ حسب لغة العقد">
+          <button type="button" data-select-language="ar">ابدأ عقدًا بالعربية فقط</button>
+          <button type="button" data-select-language="bilingual">ابدأ عقدًا عربيًا وإنجليزيًا</button>
+        </div>
+        <div class="hero-points"><span>✍ بنود واضحة ومرقمة</span><span>▣ صفحات A4 موزعة حسب المحتوى</span></div>
+      </div>
+      <div class="hero-contract" aria-hidden="true">
+        <div class="law-stamp">القانون رقم ١٤ / ٢٠٢٥</div>
+        <div class="paper-mock">
+          <i></i><h2>عقد عمل فردي</h2><small>وفق قانون العمل رقم (١٤) لسنة ٢٠٢٥</small>
+          <p>بين كلٍ من السيد: ........................ وشركة: ........................</p>
+          <p>البند (١): يعمل الطرف الثاني بوظيفة ....................</p>
+          <p>البند (٢): مدة العقد ............ وينتهي بنهاية يوم ............</p>
+          <p>البند (٣): الأجر الشهري ............ جنيه مصري</p>
+          <b>✍</b>
+        </div>
+        <span class="end-note">تاريخ النهاية يُحسب تلقائيًا</span>
+      </div>
+    </section>
+
+    <main class="app-shell">
+      <aside class="form-panel" aria-label="بيانات العقد">
+        <div class="form-heading">
+          <p class="eyebrow">بيانات العقد</p>
+          <h1>حرّر بيانات العقد بالعربية والإنجليزية</h1>
+          <p>حافظنا على شكل النموذج الأصلي، مع إضافة حقول إنجليزية مستقلة حتى يظهر كل جانب بلغته الصحيحة.</p>
+        </div>
+
+        <form id="contractForm">
+          <section class="form-section">
+            <div class="section-title"><span>01</span><h2>بيانات العقد</h2></div>
+            <fieldset class="contract-types" aria-label="نوع العقد">
+              <legend>اختر نوع العقد</legend>
+              <div class="contract-type-grid">
+                <label class="contract-type-card"><input type="radio" name="contractType" value="fixed" checked /><span><strong>عقد محدد المدة</strong><small lang="en" dir="ltr">Fixed-term contract</small></span></label>
+                <label class="contract-type-card"><input type="radio" name="contractType" value="unlimited" /><span><strong>عقد غير محدد المدة</strong><small lang="en" dir="ltr">Indefinite-term contract</small></span></label>
+                <label class="contract-type-card"><input type="radio" name="contractType" value="project" /><span><strong>عقد لإنجاز عمل معين</strong><small lang="en" dir="ltr">Specific project contract</small></span></label>
+                <label class="contract-type-card"><input type="radio" name="contractType" value="training" /><span><strong>عقد تدريب تجريبي</strong><small lang="en" dir="ltr">Training agreement</small></span></label>
+                <label class="contract-type-card"><input type="radio" name="contractType" value="consultant" /><span><strong>تعاقد مع استشاري</strong><small lang="en" dir="ltr">Consultancy agreement</small></span></label>
+              </div>
+            </fieldset>
+            <div class="fields two">
+              <label>رقم العقد<input name="contractNumber" maxlength="24" placeholder="EC-2026-001" /></label>
+              <label>تاريخ تحرير العقد<input name="contractDate" type="date" /></label>
+              <label>تاريخ بدء العمل<input name="startDate" type="date" /></label>
+              <label data-duration-field>مدة العقد بالسنوات<input name="durationYears" type="number" min="0" max="30" value="1" /></label>
+              <label data-duration-field>الأشهر الإضافية<input name="durationMonths" type="number" min="0" max="11" value="0" /></label>
+              <label>لغة تحرير العقد
+                <select name="languageMode">
+                  <option value="ar">عربي فقط — بعرض الصفحة</option>
+                  <option value="bilingual">عربي + إنجليزي — جنبًا إلى جنب</option>
+                </select>
+              </label>
+
+              <label class="span-2 checkbox-label" data-probation-field><input name="probation" type="checkbox" checked /> نعم، يُحدد للعامل فترة اختبار (٣ أشهر)</label>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="section-title"><span>02</span><h2>صاحب العمل</h2></div>
+            <div class="language-card arabic-card">
+              <div class="language-tag">البيانات العربية</div>
+              <label>اسم الشركة / صاحب العمل<input name="employerNameAr" maxlength="90" placeholder="مثال: شركة النيل للتجارة" /></label>
+              <label>العنوان<input name="employerAddressAr" maxlength="140" placeholder="العنوان بالتفصيل" /></label>
+              <label>الصفة القانونية للممثل<input name="employerRepTitleAr" maxlength="70" placeholder="مثال: المدير العام" /></label>
+            </div>
+            <div class="language-card english-card" dir="ltr">
+              <div class="language-tag">English data</div>
+              <label>Company / employer name<input name="employerNameEn" maxlength="90" placeholder="e.g. Nile Trading Company" /></label>
+              <label>Address<input name="employerAddressEn" maxlength="140" placeholder="Full address in English" /></label>
+              <label>Representative title<input name="employerRepTitleEn" maxlength="70" placeholder="e.g. General Manager" /></label>
+            </div>
+            <div class="fields two compact">
+              <label>السجل التجاري<input name="commercialRegister" maxlength="32" /></label>
+              <label>الرقم الضريبي<input name="taxNumber" maxlength="32" /></label>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="section-title"><span>03</span><h2>العامل</h2></div>
+            <div class="language-card arabic-card">
+              <div class="language-tag">البيانات العربية</div>
+              <label>اسم العامل<input name="employeeNameAr" maxlength="90" placeholder="الاسم الرباعي" /></label>
+              <label>عنوان الإقامة<input name="employeeAddressAr" maxlength="140" /></label>
+              <label>المسمى الوظيفي<input name="jobTitleAr" maxlength="70" placeholder="مثال: محاسب" /></label>
+              <label>المؤهل<input name="qualificationAr" maxlength="90" placeholder="مثال: بكالوريوس تجارة" /></label>
+              <label>الإدارة / القسم<input name="departmentAr" maxlength="70" placeholder="مثال: الإدارة المالية" /></label>
+            </div>
+            <div class="language-card english-card" dir="ltr">
+              <div class="language-tag">English data</div>
+              <label>Employee full name<input name="employeeNameEn" maxlength="90" placeholder="Full name in English" /></label>
+              <label>Residential address<input name="employeeAddressEn" maxlength="140" /></label>
+              <label>Job title<input name="jobTitleEn" maxlength="70" placeholder="e.g. Accountant" /></label>
+              <label>Qualification<input name="qualificationEn" maxlength="90" placeholder="e.g. Bachelor of Commerce" /></label>
+              <label>Department<input name="departmentEn" maxlength="70" placeholder="e.g. Finance Department" /></label>
+            </div>
+            <div class="fields two compact">
+              <label>الرقم القومي<input name="nationalId" inputmode="numeric" maxlength="14" /></label>
+              <label>الرقم التأميني<input name="insuranceNumber" inputmode="numeric" maxlength="20" /></label>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="section-title"><span>04</span><h2>العمل والأجر</h2></div>
+            <div class="language-card arabic-card">
+              <div class="language-tag">البيانات العربية</div>
+              <label>مكان العمل<input name="workLocationAr" maxlength="120" placeholder="مثال: الفرع الرئيسي — القاهرة" /></label>
+              <label>وصف العمل<input name="jobDescriptionAr" maxlength="220" placeholder="وصف موجز للمهام الأساسية" /></label>
+            </div>
+            <div class="language-card english-card" dir="ltr">
+              <div class="language-tag">English data</div>
+              <label>Work location<input name="workLocationEn" maxlength="120" placeholder="e.g. Head Office — Cairo" /></label>
+              <label>Job description<input name="jobDescriptionEn" maxlength="220" placeholder="Brief description of core duties" /></label>
+            </div>
+            <div class="fields two compact">
+              <label>الأجر الشهري الإجمالي (جنيه)<input name="salary" type="number" min="0" step="1" /></label>
+              <label>طريقة أداء الأجر<select name="paymentMethod"><option value="bank">تحويل بنكي</option><option value="cash">نقدًا</option></select></label>
+              <label>موعد أداء الأجر<input name="paymentDay" type="number" min="1" max="28" value="1" /></label>
+              <label>ساعات العمل اليومية<input name="dailyHours" type="number" min="1" max="8" value="8" /></label>
+            </div>
+            <div class="benefits-fields" data-benefits-fields>
+              <strong>البند (١٢) — البدلات والمزايا الأخرى</strong>
+              <label>المزايا الأخرى — بالعربية<textarea name="benefitsAr" lang="ar" dir="rtl" maxlength="140" placeholder="مثال: بدل انتقال ووجبة، أو لا توجد"></textarea></label>
+              <label dir="ltr" lang="en">Other allowances and benefits — English<textarea name="benefitsEn" lang="en" dir="ltr" maxlength="140" placeholder="e.g. Transport allowance and meal, or None"></textarea></label>
+              <small>يظهر كل نص في الجانب الخاص بلغته في البند (١٢).</small>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="section-title"><span>05</span><h2>الشعار والتوقيع</h2></div>
+            <label class="upload-field">شعار الشركة (اختياري)<input id="logoInput" type="file" accept="image/png,image/jpeg,image/webp" /><span>PNG أو JPG — حتى 2MB</span></label>
+          </section>
+        </form>
+
+        <p class="wage-note">الحد الأدنى الشهري لأجور القطاع الخاص ٧٬٠٠٠ جنيه حتى نهاية ديسمبر ٢٠٢٦، و٨٬٥٠٠ جنيه اعتبارًا من ١ يناير ٢٠٢٧.</p>
+        <p id="validationMessage" role="alert"></p>
+        <div class="sticky-actions">
+          <button id="generateBtn" class="btn primary wide" type="button">تحديث معاينة العقد</button>
+          <button id="editClausesBtn" class="btn ghost wide" type="button">تحرير البنود</button>
+          <button id="saveBtn" class="btn ghost wide" type="button">حفظ البيانات في هذا المتصفح</button>
+          <button id="printBtn" class="btn print wide" type="button">طباعة العقد / حفظ PDF</button>
+          <button id="wordBtn" class="btn print wide" type="button">تنزيل Word</button>
+          <button id="resetBtn" class="btn text" type="button">مسح البيانات</button>
+        </div>
+        <section id="clauseEditor" class="clause-editor" hidden>
+          <div class="section-title"><span>✎</span><h2>تحرير نصوص البنود</h2></div>
+          <p>التعديلات تظهر في المعاينة والطباعة وملف Word. العناوين والأرقام ثابتة.</p>
+          <div id="clauseFields"></div>
+          <button id="restoreClausesBtn" class="btn text" type="button">استعادة النصوص الأصلية</button>
+        </section>
+      </aside>
+
+      <section class="preview-panel" aria-label="معاينة العقد">
+        <div class="preview-toolbar">
+          <div><strong>معاينة العقد</strong><span id="previewDescription">صفحات A4 حسب المحتوى</span></div>
+          <span id="statusBadge" class="status-badge">المعاينة جاهزة</span>
+        </div>
+        <div id="pages" class="pages"></div>
+      </section>
+    </main>
+
+    <footer class="site-disclaimer" dir="rtl">هذا النموذج من إعداد حازم موسى كنموذج استرشادي فقط، وليس صيغة رسمية معتمدة، ويجب مراجعته واعتماده قانونياً قبل الاستخدام. الموقع: <a href="https://hazem-moussa.s.gy/MfGVQg" dir="ltr">https://hazem-moussa.s.gy/MfGVQg</a></footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="jszip.min.js"></script>
+    <script src="app.js?v=20261125-compact-balance"></script>
+  <script src="https://hazemmousa852-dot.github.io/marjaak-alqanuni/hr-hub/tool-header.js?v=20261101"></script>
+  </body>
+</html>
+
