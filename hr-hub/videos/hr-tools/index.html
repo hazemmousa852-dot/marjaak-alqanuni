@@ -46,6 +46,22 @@
         </div>
       </div>
     </section>
+    <section class="video-search-band" aria-labelledby="videoSearchTitle" data-video-search>
+      <div class="shell">
+        <div class="video-search-inner">
+          <h2 id="videoSearchTitle" data-copy-ar="ابحث في كل فيديوهات الموقع" data-copy-en="Search all the site's videos">ابحث في كل فيديوهات الموقع</h2>
+          <p class="video-search-hint" data-video-search-hint data-copy-ar="البحث بيشتغل في كل فيديوهات الموقع، مش في الصفحة دي بس." data-copy-en="The search covers every video on the site, not just this page.">البحث بيشتغل في كل فيديوهات الموقع، مش في الصفحة دي بس.</p>
+          <label class="tool-search">
+            <span class="sr-only" data-copy-ar="اكتب كلمة من عنوان الفيديو" data-copy-en="Type a word from the video title">اكتب كلمة من عنوان الفيديو</span>
+            <input type="search" id="videoSearchInput" autocomplete="off" spellcheck="false" placeholder="مثال: بصمة، إجازات، تأمينات…" data-video-search-input aria-controls="videoSearchResults">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
+          </label>
+          <p class="video-search-status" data-video-search-status role="status" aria-live="polite" hidden></p>
+          <div class="video-search-results" id="videoSearchResults" data-video-search-results hidden></div>
+        </div>
+      </div>
+    </section>
+
     <section class="page-section alt" aria-labelledby="plListTitle">
       <div class="shell">
         <h2 id="plListTitle" data-copy-ar="فيديوهات القائمة بالترتيب" data-copy-en="Playlist videos in order">فيديوهات القائمة بالترتيب</h2>
