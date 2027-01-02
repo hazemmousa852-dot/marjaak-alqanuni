@@ -1,0 +1,61 @@
+name: migrate-tools-domain
+on:
+  push:
+    paths: ['.github/workflows/migrate-tools-domain.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: migrate-tools-domain
+  cancel-in-progress: false
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: migrate
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,urllib.request as u
+          H='https://hazemmousa852-dot.github.io/'
+          S={'attendance-intelligence':'hm-attendance-intelligence/','net-gross-calculator':'Payroll-Net-Gross-Calculator/','leave-calculator':'Leave-Balance-Calculator/','labor-law-search':'Search_14_2025/','insurance-law-search':'search_148_2019/','labor-law-game':'labor-law-game/','company-audit':'Company_Evaluation/','industrial-guide':'industrial-labor-guide/','cv-builder':''}
+          F={'attendance-intelligence':'index.html app.js styles.css tool-identity.css assets/HM_Attendance_Inputs_Template.xlsx assets/logo.png vendor/xlsx.full.min.js vendor/SHEETJS-LICENSE.txt','net-gross-calculator':'index.html payroll-rules.js tool-identity.css og-payroll-2027.png','leave-calculator':'index.html tool-identity.css','labor-law-search':'index.html tool-identity.css','insurance-law-search':'index.html tool-identity.css','labor-law-game':'index.html risedge-logo.svg tool-identity.css','company-audit':'index.html assets/enhancements.css assets/enhancements.js assets/index-Bi-HzhBt.css assets/index-MLyRD6YX.js assets/tool-identity.css','industrial-guide':'index.html assets/index-C0_Psf4y.css assets/index-BSgzXcbI.js','cv-builder':'index.html assets/index-Boc2sOAZ.css assets/index-vElj3hoW.js vendor/docx.umd.js tool-identity.css'}
+          B='https://riseedge-cv-builder-ats.vercel.app/'
+          for k,f in F.items():
+              base=B if k=='cv-builder' else H+S[k]
+              for n in f.split():
+                  p='hr-hub/tools/%s/%s'%(k,n); d=os.path.dirname(p)
+                  if d: os.makedirs(d,exist_ok=True)
+                  open(p,'wb').write(u.urlopen(base+n,timeout=180).read())
+          def sub(p,a,b):
+              s=open(p,encoding='utf-8',errors='surrogateescape').read(); o=s.replace(a,b)
+              if o!=s: open(p,'w',encoding='utf-8',errors='surrogateescape').write(o)
+          N='https://hazem-moussa.eu.cc/'
+          for p,a,b in [('hr-hub/tools/company-audit/index.html','/Company_Evaluation/assets/','./assets/'),('hr-hub/tools/company-audit/index.html','href="/Company_Evaluation/"','href="./"'),('hr-hub/tools/industrial-guide/index.html','/industrial-labor-guide/assets/','./assets/'),('hr-hub/tools/cv-builder/index.html','"/assets/','"./assets/'),('hr-hub/tools/cv-builder/index.html','"/vendor/','"./vendor/'),('hr-hub/tools/cv-builder/index.html','"/tool-identity.css','"./tool-identity.css')]:
+              sub(p,a,b)
+          P={'hr-hub/tools/index.html':'./','hr-hub/index.html':'tools/','hr-hub/about/index.html':'../tools/','hr-hub/forms/index.html':'../tools/'}
+          for p,pre in P.items():
+              for k,r in S.items():
+                  if r: sub(p,H+r,pre+k+'/')
+          sub('hr-hub/tools/attendance-payroll/index.html',H+'hm-attendance-intelligence/','../attendance-intelligence/')
+          sub('hr-hub/tools/index.html','https://riseedge-cv-builder-ats.vercel.app/','./cv-builder/')
+          for dp,_,fs in os.walk('.'):
+              if '.git' in dp: continue
+              for f in fs:
+                  if f.endswith(('.html','.js','.css','.xml','.svg')):
+                      p=os.path.join(dp,f)
+                      sub(p,H+'marjaak-alqanuni/',N)
+                      sub(p,H+'labor-law-game/',N+'hr-hub/tools/labor-law-game/')
+                      sub(p,'hazemmousa852-dot.github.io/labor-law-game',N+'hr-hub/tools/labor-law-game')
+                      sub(p,H+'Payroll-Net-Gross-Calculator/',N+'hr-hub/tools/net-gross-calculator/')
+                      sub(p,B,N+'hr-hub/tools/cv-builder/')
+          print('migrated')
+          PY
+          grep -rn 'hazemmousa852-dot.github.io' --include='*.html' --include='*.js' --include='*.css' --include='*.xml' . | grep -v 'stuk.github.io' | grep -v 'index (3).html' || echo "no leftovers"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "Move HR tools to hazem-moussa.eu.cc"
+          git push
