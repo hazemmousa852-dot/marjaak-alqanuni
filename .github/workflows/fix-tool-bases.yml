@@ -1,0 +1,22 @@
+name: fix-tool-bases
+on:
+  push:
+    paths: ['.github/workflows/fix-tool-bases.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          sed -i 's#/industrial-labor-guide/#/hr-hub/tools/industrial-guide/#g' hr-hub/tools/industrial-guide/assets/index-BSgzXcbI.js
+          sed -i 's#/Company_Evaluation/#/hr-hub/tools/company-audit/#g' hr-hub/tools/company-audit/assets/index-MLyRD6YX.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "Fix SPA base paths for moved tools"
+          git push
