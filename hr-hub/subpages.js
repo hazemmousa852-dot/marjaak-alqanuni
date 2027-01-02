@@ -192,7 +192,7 @@
     tools: {
       ar: {
         pageTitle: 'أدوات الموارد البشرية | حازم موسى',
-        pageDescription: '16 أداة مجانية وعملية للحضور والمرتبات والإجازات والعقود والتأمينات والتدقيق والبحث القانوني والتطوير المهني، من تطوير حازم موسى.',
+        pageDescription: '17 أداة مجانية وعملية للحضور والمرتبات والإجازات والعقود والتأمينات والتدقيق والبحث القانوني والتطوير المهني، من تطوير حازم موسى.',
         attendancePayrollTitle: 'من البصمة للراتب',
         attendancePayrollDesc: 'ابدأ بالبصمة وبيانات الأجور، وراجع الحضور قبل ترحيله إلى مسير الرواتب وقسائم الراتب في ملف Excel مترابط.',
         attendancePayrollBenefit1: '١٠ أوراق تشمل الحضور والمسير وقسيمة الراتب وسجل المراجعة',
@@ -213,7 +213,7 @@
         pensionBenefit1: 'بلوغ السن والمبكر والعجز والوفاة في حسابات مستقلة',
         pensionBenefit2: 'فصل المدد قبل وبعد ٢٠٢٠ ومدخلات يدوية واضحة',
         pensionBenefit3: 'شرح النتيجة وطباعة تقرير تقديري أو حفظه PDF',
-        toolsProof1: '16 أداة مجانية + اسأل حازم',
+        toolsProof1: '17 أداة مجانية + اسأل حازم',
         toolsProof2: 'استخدام مجاني',
         toolsProof3: 'تعمل من المتصفح',
         toolsSectionEyebrow: 'جاهزة للاستخدام',
@@ -331,7 +331,7 @@
         pensionBenefit1: 'Separate retirement, early retirement, disability and death calculations',
         pensionBenefit2: 'Distinct pre/post-2020 periods and clear manual inputs',
         pensionBenefit3: 'Explained results and a printable report / Save as PDF',
-        toolsProof1: '16 free tools + Ask Hazem',
+        toolsProof1: '17 free tools + Ask Hazem',
         toolsProof2: 'Free to use',
         toolsProof3: 'Browser based',
         toolsSectionEyebrow: 'Ready to use',
@@ -1476,4 +1476,3 @@
 
   mountFloatingContact();
 })();
-
