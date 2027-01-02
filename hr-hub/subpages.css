@@ -3181,3 +3181,140 @@ body[data-page="videos"] .featured-video-card + .featured-video-card {
     height: 24px;
   }
 }
+
+/* ===== خانة البحث في الفيديوهات (videos-search.js) ===== */
+.video-search-band {
+  padding-block: 26px 4px;
+}
+
+.video-search-inner {
+  display: grid;
+  gap: 10px;
+  padding: 20px 22px 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+}
+
+.video-search-inner h2 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.video-search-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.video-search-band .tool-search {
+  width: 100%;
+  max-width: 640px;
+  margin-top: 4px;
+}
+
+.video-search-status {
+  margin: 2px 2px 0;
+  color: var(--text-soft);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.video-search-results {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+  max-height: min(64vh, 620px);
+  overflow-y: auto;
+  padding-inline-end: 4px;
+}
+
+.video-search-result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(8, 28, 44, .55);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color .18s ease, transform .18s ease;
+}
+
+html[data-theme="light"] .video-search-result {
+  background: rgba(255, 255, 255, .82);
+}
+
+.video-search-result:hover,
+.video-search-result:focus-visible {
+  border-color: rgba(242, 185, 75, .55);
+  transform: translateY(-1px);
+}
+
+.video-search-thumb {
+  flex: 0 0 auto;
+  width: 112px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--navy-800);
+}
+
+.video-search-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-search-text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.video-search-text strong {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.55;
+}
+
+.video-search-topic {
+  color: var(--accent-text);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.video-search-play {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-inline-start: auto;
+  border: 1px solid rgba(242, 185, 75, .4);
+  border-radius: 50%;
+  color: var(--gold);
+}
+
+.video-search-play svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+@media (max-width: 640px) {
+  .video-search-inner {
+    padding: 16px;
+  }
+
+  .video-search-thumb {
+    width: 84px;
+  }
+
+  .video-search-text strong {
+    font-size: 13px;
+  }
+}

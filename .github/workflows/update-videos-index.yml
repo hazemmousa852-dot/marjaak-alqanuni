@@ -1,0 +1,47 @@
+name: تحديث فهرس فيديوهات الموقع
+
+on:
+  push:
+    branches: [main]
+    # بيتشغّل بعد أي ميرج بيلمس صفحات الفيديوهات أو سكريبت الفهرس،
+    # عشان الفهرس يتحدّث فورًا مش يستنى الـcron.
+    # videos-index.json نفسه مستثنى عن قصد: الوركفلو بيكوميته، فلو دخل
+    # في المسارات هيعيد تشغيل نفسه من غير داعي.
+    paths:
+      - 'hr-hub/videos/index.html'
+      - 'hr-hub/videos/**/index.html'
+      - 'hr-hub/videos/videos-search.js'
+      - 'scripts/build-videos-index.mjs'
+      - '.github/workflows/update-videos-index.yml'
+  schedule:
+    - cron: '17 3 * * *' # كل يوم 03:17 UTC = 05:17 بتوقيت القاهرة
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-videos-index
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: بناء فهرس الفيديوهات من قوائم يوتيوب
+        run: node scripts/build-videos-index.mjs
+      - name: كوميت لو فيه تغيير
+        run: |
+          if git diff --quiet -- hr-hub/videos/videos-index.json; then
+            echo "الفهرس مطابق — مفيش تعديل."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hr-hub/videos/videos-index.json
+          git commit -m "تحديث فهرس فيديوهات الموقع تلقائيًا"
+          git push
