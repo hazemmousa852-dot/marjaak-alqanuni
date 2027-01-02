@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-label="اختبار ذاتي: أسئلة وخيارات ونتيجة">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2237"/><stop offset="1" stop-color="#123a5a"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2d59b"/><stop offset="1" stop-color="#c8a365"/></linearGradient>
+  </defs>
+  <rect width="960" height="640" fill="#0b2237"/>
+  <circle cx="820" cy="90" r="180" fill="#123a5a" opacity=".55"/>
+  <circle cx="120" cy="560" r="150" fill="#0f3049" opacity=".7"/>
+  <g transform="translate(150 110)">
+    <rect x="0" y="0" width="660" height="420" rx="28" fill="#102a42" stroke="#2f4a63" stroke-width="2"/>
+    <rect x="40" y="42" width="330" height="26" rx="13" fill="#c8a365" opacity=".85"/>
+    <rect x="40" y="96" width="520" height="16" rx="8" fill="#33506b"/>
+    <g>
+      <rect x="40" y="150" width="580" height="56" rx="14" fill="#0d2437" stroke="#2f4a63"/>
+      <circle cx="72" cy="178" r="11" fill="#5c9fff"/>
+      <rect x="98" y="170" width="330" height="16" rx="8" fill="#3d5a76"/>
+    </g>
+    <g>
+      <rect x="40" y="222" width="580" height="56" rx="14" fill="#143a30" stroke="#2f6b52"/>
+      <circle cx="72" cy="250" r="11" fill="#41d083"/>
+      <path d="m66 250 5 5 9-10" stroke="#0b2237" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="98" y="242" width="270" height="16" rx="8" fill="#4f7a68"/>
+    </g>
+    <g>
+      <rect x="40" y="294" width="580" height="56" rx="14" fill="#0d2437" stroke="#2f4a63"/>
+      <circle cx="72" cy="322" r="11" fill="#8aa4bd"/>
+      <rect x="98" y="314" width="380" height="16" rx="8" fill="#3d5a76"/>
+    </g>
+    <text x="600" y="196" font-family="Cairo, Tahoma, Arial, sans-serif" font-size="34" fill="url(#gold)" text-anchor="middle">؟</text>
+  </g>
+  <g transform="translate(660 380)">
+    <circle cx="0" cy="0" r="96" fill="#102a42" stroke="url(#gold)" stroke-width="6"/>
+    <text x="0" y="16" font-family="Cairo, Tahoma, Arial, sans-serif" font-size="46" font-weight="700" fill="#f2d59b" text-anchor="middle">85%</text>
+  </g>
+</svg>
