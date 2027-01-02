@@ -40,7 +40,7 @@ function trackingUrl_(token){return 'https://hazem-moussa.eu.cc/hr-hub/ask/?toke
 // The response iframe may only talk to these site origins. A postMessage whose
 // target origin does not match the parent page is dropped by the browser, so
 // listing several origins is safe: only the one serving the page receives it.
-const ALLOWED_ORIGINS_ = ['https://hazem-moussa.eu.cc','https://hazemmousa852-dot.github.io'];
+const ALLOWED_ORIGINS_ = ['https://hazem-moussa.eu.cc'];
 function doPost(e){
  const p=e&&e.parameter||{};let response={type:'ask-hazem-response',requestId:String(p.requestId||''),ok:false};
  try{
