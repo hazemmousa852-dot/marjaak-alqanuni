@@ -1,6 +1,18 @@
 name: تحديث فهرس فيديوهات الموقع
 
 on:
+  push:
+    branches: [main]
+    # بيتشغّل بعد أي ميرج بيلمس صفحات الفيديوهات أو سكريبت الفهرس،
+    # عشان الفهرس يتحدّث فورًا مش يستنى الـcron.
+    # videos-index.json نفسه مستثنى عن قصد: الوركفلو بيكوميته، فلو دخل
+    # في المسارات هيعيد تشغيل نفسه من غير داعي.
+    paths:
+      - 'hr-hub/videos/index.html'
+      - 'hr-hub/videos/**/index.html'
+      - 'hr-hub/videos/videos-search.js'
+      - 'scripts/build-videos-index.mjs'
+      - '.github/workflows/update-videos-index.yml'
   schedule:
     - cron: '17 3 * * *' # كل يوم 03:17 UTC = 05:17 بتوقيت القاهرة
   workflow_dispatch:
