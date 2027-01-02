@@ -5,7 +5,7 @@ const STORAGE_KEY = 'egypt-employment-contract-bilingual-v2';
 let logoData = '';
 let clauseOverrides = {};
 const disclaimer = 'هذا النموذج من إعداد حازم موسى كنموذج استرشادي فقط، وليس صيغة رسمية معتمدة، ويجب مراجعته واعتماده قانونياً قبل الاستخدام. الموقع:';
-const profile = 'https://hazem-moussa.s.gy/MfGVQg';
+const profile = 'https://hazem-moussa.eu.cc';
 const translation = 'ترجمة إنجليزية استرشادية، والعبرة بالنص العربي';
 
 
@@ -516,4 +516,3 @@ window.addEventListener('beforeprint', () => {
 window.addEventListener('afterprint', () => document.body.classList.remove('blocked-print'));
 render();
 if (document.fonts?.ready) document.fonts.ready.then(render);
-

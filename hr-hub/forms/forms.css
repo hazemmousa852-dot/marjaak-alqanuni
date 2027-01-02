@@ -71,3 +71,17 @@ summary{cursor:pointer;color:var(--gold)}
   .paper{font-size:11pt}
   .letterhead,h3{break-after:avoid}
 }
+
+/* site header inside the forms tool */
+.site-top{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:var(--panel)}
+.site-top-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-block:10px}
+.site-brand{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:700}
+.site-brand img{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--control)}
+.site-brand-copy{display:flex;flex-direction:column;line-height:1.3;text-align:start}
+.site-brand-copy strong{font-size:16px;letter-spacing:.2px}
+.site-brand-copy small{color:var(--muted);font-size:10px;letter-spacing:1.6px;font-weight:600}
+.site-nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px}
+.site-nav a{color:var(--muted);text-decoration:none;padding:8px 2px;border-bottom:2px solid transparent;white-space:nowrap}
+.site-nav a:hover,.site-nav a:focus-visible{color:var(--gold);border-bottom-color:var(--gold)}
+@media(max-width:900px){.site-nav{order:3;width:100%;gap:12px;overflow-x:auto;padding-bottom:6px}}
+@media print{.site-top{display:none!important}}
