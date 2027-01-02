@@ -33,6 +33,51 @@ const PLAYLISTS = [
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/*
+  الفيديو الواحد ممكن يكون في أكتر من قائمة (زي فيديوهات التأمينات اللي
+  بتتضاف لقائمة قانون العمل كمان). الفهرس بيعرض كل فيديو مرة واحدة بس،
+  باسم القائمة الأقرب له، عشان البحث ما يعرضش نفس الفيديو مرتين.
+
+  القايمة دي مظبوطة بالإيد للفيديوهات المتكررة المعروفة. أي فيديو متكرر
+  جديد مش موجود هنا بيتحط بأول قائمة في ترتيب PLAYLISTS فوق، والوركفلو
+  بيكتب في اللوج إنه محتاج يتظبط.
+*/
+const HOME_PLAYLIST = {
+  c082dbErH5s: 'PLKQQ2bHv89gQ', // نموذج 111 وأهميته للشركة والموظف → شئون عاملين
+  kNjc6NMDzc0: 'PLdLhyGr1UGuQ', // مكتبة نماذج شؤون العاملين (شرح أداة) → ادوات ال HR
+  NtMxY04FWNE: 'PLLleq_5YAFnU', // خلاص السنة الجديدة على الأبواب → إجراءات HR
+  R8PvqP4ulC8: 'PLIWC3g77NU1s', // زيادة اشتراكات التأمينات → التأمينات الاجتماعية ببساطة
+  pyyQB2oekrc: 'PLIWC3g77NU1s', // زيادة اشتراكات التأمينات (النسخة القديمة) → التأمينات
+  GbF4yF8JdkM: 'PLAn3-xK8b6yg', // الحد الأدنى للأجور 8500 → قانون العمل ببساطة
+  '3KWscOv9zeQ': 'PLAn3-xK8b6yg' // سؤال بيرسونال؟ اختار القانون الصح → قانون العمل ببساطة
+};
+
+/** ترتيب أفضلية الصف عند تكرار نفس الفيديو في أكتر من قائمة */
+function homeRank(row) {
+  const home = HOME_PLAYLIST[row[0]];
+  if (home) return row[2] === home ? -1 : 999;
+  return PLAYLISTS.findIndex((p) => p.id === row[2]);
+}
+
+/** يشيل التكرار بالـid ويسيب صف واحد لكل فيديو */
+function dedupeById(rows) {
+  const order = [];
+  const best = new Map();
+  for (const row of rows) {
+    const current = best.get(row[0]);
+    if (!current) {
+      best.set(row[0], row);
+      order.push(row[0]);
+      continue;
+    }
+    if (homeRank(row) < homeRank(current)) best.set(row[0], row);
+    if (!HOME_PLAYLIST[row[0]]) {
+      console.log('مكرر من غير قائمة بيت محددة: ' + row[0] + ' «' + row[1] + '» — ظبطه في HOME_PLAYLIST');
+    }
+  }
+  return order.map((id) => best.get(id));
+}
+
 function readInitialData(html) {
   const marker = 'var ytInitialData = ';
   const start = html.indexOf(marker);
@@ -198,14 +243,17 @@ const today = new Intl.DateTimeFormat('en-CA', {
   day: '2-digit'
 }).format(new Date());
 
+const uniqueVideos = dedupeById(videos);
+const duplicates = videos.length - uniqueVideos.length;
+
 const payload = {
   updated: today,
   source: 'https://www.youtube.com/@hazemmosa/playlists',
   note: 'مولّد بـ scripts/build-videos-index.mjs — متعدّلوش بإيدك.',
   playlists: Object.fromEntries(PLAYLISTS.map((p) => [p.id, { ar: p.ar, en: p.en, page: p.page }])),
-  videos
+  videos: uniqueVideos
 };
 
 await writeFile(OUT, JSON.stringify(payload) + '\n', 'utf8');
 console.log(report.join('\n'));
-console.log('إجمالي الفيديوهات: ' + videos.length);
+console.log('إجمالي الفيديوهات: ' + uniqueVideos.length + (duplicates ? ' (اتشال ' + duplicates + ' صف مكرر)' : ''));
