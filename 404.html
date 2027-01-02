@@ -1,6 +1,19 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<script>
+/* أدوات على مسار الموقع: إعادة توجيه مسارات التطبيقات أحادية الصفحة (SPA) إلى جذرها */
+(function () {
+  try {
+    var m = location.pathname.match(/^\/hr-hub\/tools\/industrial-guide(\/.*)?$/);
+    if (!m) return;
+    var path = (m[1] || "").replace(/\/$/, "");
+    sessionStorage.setItem("spa_restore_path", path || "/");
+    sessionStorage.setItem("spa_restore_search", location.search || "");
+    location.replace("/hr-hub/tools/industrial-guide/");
+  } catch (e) {}
+})();
+</script>
 <link rel="icon" href="https://hazem-moussa.eu.cc/brand/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="https://hazem-moussa.eu.cc/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="https://hazem-moussa.eu.cc/brand/apple-touch-icon.png">
